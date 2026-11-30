@@ -34,6 +34,7 @@ export function parseCliArgs(argv = process.argv.slice(2)) {
   const flags = {
     dryRun: false,
     skipLine: false,
+    skipIfDoneToday: false,
     promptOnly: false,
     imageMode: false,
     wildcard: false,
@@ -47,6 +48,7 @@ export function parseCliArgs(argv = process.argv.slice(2)) {
     const arg = argv[i];
     if (arg === "--dry-run") flags.dryRun = true;
     else if (arg === "--skip-line") flags.skipLine = true;
+    else if (arg === "--skip-if-done-today") flags.skipIfDoneToday = true;
     else if (arg === "--prompt-only") flags.promptOnly = true;
     else if (arg === "--image-mode") flags.imageMode = true;
     else if (arg === "--wildcard") flags.wildcard = true;
