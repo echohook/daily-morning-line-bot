@@ -13,15 +13,25 @@ on:
         options:
           - ""
           - editorial_film_cafe
-          - taiwan_retro_morning
           - classical_oil_humor
-          - woodblock_modern_ukiyo
           - claymation_miniature
-          - isometric_diorama
           - risograph_indie_comic
-          - ligne_claire_euro_comic
+          - new_yorker_cartoon
+          - anime_90s_cel
+          - needle_felt_crochet
+          - brick_miniature
+          - vinyl_swiss_graphic
+          - ceramic_pottery_art
+          - woodblock_modern_ukiyo
           - cozy_pixel_art
-          - embroidery_papercut_craft
+          - embroidery_papercut
+          - stained_glass_mosaic
+          - tilt_shift_city
+      wildcard:
+        description: "強制觸發『AI 原創驚喜日』（自由發明 30 天內未出現的全新媒材）"
+        required: false
+        type: boolean
+        default: false
       custom_text:
         description: "自訂融入場景的繁中文字（留空則預設「早安」）"
         required: false
@@ -66,6 +76,9 @@ jobs:
           GREETING_MODE: ${{ vars.GREETING_MODE || 'simple' }}
         run: |
           ARGS=""
+          if [ "${{ inputs.wildcard }}" = "true" ]; then
+            ARGS="$ARGS --wildcard"
+          fi
           if [ -n "${{ inputs.style }}" ]; then
             ARGS="$ARGS --style=${{ inputs.style }}"
           fi
