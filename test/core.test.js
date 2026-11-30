@@ -1,13 +1,20 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { ADULT_STYLES, DIEGETIC_CARRIERS, selectStyleAndCarrier } from "../src/styles.js";
+import {
+  ADULT_STYLES,
+  DIEGETIC_CARRIERS,
+  selectStyleAndCarrier,
+  shouldTriggerWildcard,
+} from "../src/styles.js";
 import { describeWeatherCode, getTaipeiDateInfo, resolveGreetingText } from "../src/context.js";
 import { buildBaseImagePrompt } from "../src/gemini.js";
 import { buildLinePushPayload, buildPromptPushPayload } from "../src/line.js";
 import { parseCliArgs } from "../src/config.js";
 
-test("all styles and scene seeds reference valid diegetic carriers", () => {
-  assert.ok(ADULT_STYLES.length >= 6);
+test("all 15 styles have unique medium families and valid diegetic carriers", () => {
+  assert.equal(ADULT_STYLES.length, 15);
+  const mediums = new Set(ADULT_STYLES.map((s) => s.medium));
+  assert.equal(mediums.size, 15, "Every preset style should represent a distinct medium family");
   for (const style of ADULT_STYLES) {
     assert.ok(style.compatibleCarriers.length > 0, `${style.id} needs carriers`);
     for (const carrierId of style.compatibleCarriers) {
@@ -23,24 +30,25 @@ test("all styles and scene seeds reference valid diegetic carriers", () => {
   }
 });
 
-test("5 consecutive days always produce 5 completely different visual mediums", () => {
+test("12 consecutive days always produce 12 completely different visual mediums", () => {
   const history = {
     records: [
       { date: "2026-11-30", styleId: "editorial_film_cafe", carrierId: "cafe_receipt_line" },
       { date: "2026-11-30", styleId: "kinfolk_still_life", carrierId: "sunlit_wall_shadow" },
+      { date: "2026-11-30", medium: "miniature_3d", styleId: "claymation_miniature", carrierId: "toast_strawberry_jam" },
     ],
   };
 
   const pickedMediums = [];
-  for (let day = 1; day <= 5; day += 1) {
+  for (let day = 1; day <= 12; day += 1) {
     const pick = selectStyleAndCarrier(history);
-    // First run after two photo styles must NEVER be photo
     if (day === 1) {
-      assert.notEqual(pick.style.medium, "photo");
+      assert.notEqual(pick.style.medium, "film_photo");
+      assert.notEqual(pick.style.medium, "claymation");
     }
     pickedMediums.push(pick.style.medium);
     history.records.push({
-      date: `2026-12-0${day}`,
+      date: `2026-12-${String(day).padStart(2, "0")}`,
       medium: pick.style.medium,
       theme: pick.theme,
       styleId: pick.style.id,
@@ -48,8 +56,33 @@ test("5 consecutive days always produce 5 completely different visual mediums", 
     });
   }
 
-  // All 5 consecutive runs must use 5 distinct medium families!
-  assert.equal(new Set(pickedMediums).size, 5, `Expected 5 distinct mediums, got: ${pickedMediums.join(", ")}`);
+  assert.equal(
+    new Set(pickedMediums).size,
+    12,
+    `Expected 12 distinct mediums across 12 consecutive days, got: ${pickedMediums.join(", ")}`
+  );
+});
+
+test("wildcard trigger avoids back-to-back days and triggers after 3 preset days", () => {
+  assert.equal(
+    shouldTriggerWildcard({ records: [{ isWildcard: true }] }, { randomFn: () => 0 }),
+    false
+  );
+  assert.equal(
+    shouldTriggerWildcard(
+      { records: [{ isWildcard: false }, { isWildcard: false }, { isWildcard: false }] },
+      { randomFn: () => 0.99 }
+    ),
+    true
+  );
+  assert.equal(
+    shouldTriggerWildcard({ records: [{ isWildcard: true }] }, { forcedWildcard: true }),
+    true
+  );
+  assert.equal(
+    shouldTriggerWildcard({ records: [] }, { forcedWildcard: true, forcedStyleId: "cozy_pixel_art" }),
+    false
+  );
 });
 
 test("forcedStyleId picks exact style and throws on invalid style", () => {
