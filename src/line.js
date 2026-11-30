@@ -51,20 +51,27 @@ export function buildPromptPushPayload({
   weather,
   style,
   carrier,
+  occasion = null,
   brief,
 }) {
   const weatherLine = `${weather.city} ${weather.weatherZh}${
     weather.tempC !== null ? ` ${weather.tempC}°C` : ""
   }`;
-  const headerMsg = [
+  const headerLines = [
     `☀️ ${dateInfo.dateStr}（${dateInfo.weekdayZh}）今日早安圖靈感`,
+  ];
+  if (occasion) {
+    headerLines.push(`🏮 特別日子：${occasion.nameZh}（${occasion.kindZh}）`);
+  }
+  headerLines.push(
     `🎨 風格：${style.nameZh}【${style.mediumZh}】`,
     `🔍 彩蛋：${carrier.nameZh}`,
     `🌤️ 天氣：${weatherLine}`,
     "",
-    "👇 直接長按複製「下一則訊息」貼進 Gemini Pro App 就能生圖！",
-  ].join("\n");
+    "👇 直接長按複製「下一則訊息」貼進 Gemini Pro App 就能生圖！"
+  );
 
+  const headerMsg = headerLines.join("\n");
   const copyablePrompt = `請幫我生成一張 1:1 正方形圖片（不要加任何浮動標題字）：\n\n${brief.imagePrompt}`;
 
   return {
@@ -83,6 +90,7 @@ export async function pushPromptToLine({
   weather,
   style,
   carrier,
+  occasion = null,
   brief,
 }) {
   const payload = buildPromptPushPayload({
@@ -91,6 +99,7 @@ export async function pushPromptToLine({
     weather,
     style,
     carrier,
+    occasion,
     brief,
   });
   return pushMessagesToLine(channelAccessToken, payload);
