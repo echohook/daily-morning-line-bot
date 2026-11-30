@@ -10,6 +10,7 @@ import { describeWeatherCode, getTaipeiDateInfo, resolveGreetingText } from "../
 import { buildBaseImagePrompt } from "../src/gemini.js";
 import { buildLinePushPayload, buildPromptPushPayload } from "../src/line.js";
 import { parseCliArgs } from "../src/config.js";
+import { detectSpecialOccasion } from "../src/holidays.js";
 
 test("all 15 styles have unique medium families and valid diegetic carriers", () => {
   assert.equal(ADULT_STYLES.length, 15);
@@ -181,4 +182,37 @@ test("CLI args parser and weather code mapper work correctly", () => {
 
   assert.equal(describeWeatherCode(61).isRainy, true);
   assert.equal(describeWeatherCode(0).isRainy, false);
+});
+
+test("detects Taiwan lunar holidays, 24 solar terms, and international holidays accurately", () => {
+  // 2026 & 2028 Lunar holidays
+  assert.equal(detectSpecialOccasion("2026-02-16")?.nameZh, "除夕");
+  assert.equal(detectSpecialOccasion("2026-02-17")?.nameZh, "農曆春節（大年初一）");
+  assert.equal(detectSpecialOccasion("2026-06-19")?.nameZh, "端午節");
+  assert.equal(detectSpecialOccasion("2026-09-25")?.nameZh, "中秋節");
+  assert.equal(detectSpecialOccasion("2028-01-25")?.nameZh, "除夕");
+  assert.equal(detectSpecialOccasion("2028-01-26")?.nameZh, "農曆春節（大年初一）");
+
+  // 24 Solar terms (Taipei timezone)
+  assert.equal(detectSpecialOccasion("2026-04-05")?.nameZh, "清明節");
+  assert.equal(detectSpecialOccasion("2026-12-07")?.nameZh, "大雪");
+  assert.equal(detectSpecialOccasion("2026-12-22")?.nameZh, "冬至");
+
+  // International & Taiwan Gregorian holidays
+  assert.equal(detectSpecialOccasion("2026-10-31")?.nameZh, "萬聖節");
+  assert.equal(detectSpecialOccasion("2026-11-26")?.nameZh, "感恩節");
+  assert.equal(detectSpecialOccasion("2026-12-25")?.nameZh, "聖誕節");
+
+  // Regular weekday returns null
+  assert.equal(detectSpecialOccasion("2026-11-30"), null);
+
+  // Holiday locks into tailored preferredMediums & preferredCarriers & disables random wildcard
+  const xmas = detectSpecialOccasion("2026-12-25");
+  const pick = selectStyleAndCarrier(
+    { records: [] },
+    { preferredMediums: xmas.preferredMediums, preferredCarriers: xmas.preferredCarriers }
+  );
+  assert.ok(xmas.preferredMediums.includes(pick.style.medium));
+  assert.ok(xmas.preferredCarriers.includes(pick.carrier.id));
+  assert.equal(shouldTriggerWildcard({ records: [] }, { occasion: xmas, randomFn: () => 0 }), false);
 });
