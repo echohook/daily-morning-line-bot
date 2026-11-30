@@ -25,6 +25,19 @@
       "carrierId": "toast_strawberry_jam",
       "greetingText": "早安",
       "sceneTitleZh": "熊熊吐司早安"
+    },
+    {
+      "date": "2026-11-30",
+      "mode": "image",
+      "source": "desktop_local",
+      "isWildcard": false,
+      "medium": "wool_felt",
+      "theme": "animal_wit",
+      "styleId": "needle_felt_crochet",
+      "carrierId": "wooden_shop_sign",
+      "greetingText": "早安",
+      "sceneTitleZh": "手工羊毛氈／毛線鉤織微縮攝影",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/2026-11-30_needle_felt_crochet.jpg"
     }
   ]
 }
