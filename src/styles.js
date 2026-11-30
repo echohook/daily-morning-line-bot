@@ -596,10 +596,17 @@ function resolveRecordMedium(record) {
  * Decide whether today should trigger an AI Wildcard Day (~every 3rd day, never back-to-back).
  */
 export function shouldTriggerWildcard(history, options = {}) {
-  const { forcedWildcard = false, forcedStyleId = null, wildcardEnabled = true, randomFn = Math.random } =
-    options;
+  const {
+    forcedWildcard = false,
+    forcedStyleId = null,
+    occasion = null,
+    wildcardEnabled = true,
+    randomFn = Math.random,
+  } = options;
   if (forcedStyleId) return false;
   if (forcedWildcard) return true;
+  // On holidays or 24 solar terms, prioritize tailored seasonal mediums instead of random wildcards
+  if (occasion) return false;
   if (!wildcardEnabled) return false;
 
   const records = history?.records || [];
@@ -621,7 +628,12 @@ export function shouldTriggerWildcard(history, options = {}) {
  *   3. Diegetic Text Carrier cooldown (avoid repeating last 8 runs' carriers)
  */
 export function selectStyleAndCarrier(history, options = {}) {
-  const { forcedStyleId = null, randomFn = Math.random } = options;
+  const {
+    forcedStyleId = null,
+    preferredMediums = null,
+    preferredCarriers = null,
+    randomFn = Math.random,
+  } = options;
   const records = history?.records || [];
 
   const recentMediums = new Set(records.slice(-12).map(resolveRecordMedium).filter(Boolean));
@@ -636,6 +648,17 @@ export function selectStyleAndCarrier(history, options = {}) {
       const validIds = ADULT_STYLES.map((s) => s.id).join(", ");
       throw new Error(`找不到風格 "${forcedStyleId}"。可用風格：${validIds}`);
     }
+  } else if (Array.isArray(preferredMediums) && preferredMediums.length > 0) {
+    // Holiday / 24 Solar Term mode: prioritize mediums crafted to fit the occasion,
+    // while still avoiding the immediately preceding medium if possible.
+    const preferredSet = new Set(preferredMediums);
+    const matching = ADULT_STYLES.filter((s) => preferredSet.has(s.medium));
+    let pool = matching.filter((s) => !recentMediums.has(s.medium));
+    if (pool.length === 0 && lastMedium) {
+      pool = matching.filter((s) => s.medium !== lastMedium);
+    }
+    if (pool.length === 0) pool = matching.length > 0 ? matching : ADULT_STYLES;
+    chosenStyle = pool[Math.floor(randomFn() * pool.length)];
   } else {
     let pool = ADULT_STYLES.filter((s) => !recentMediums.has(s.medium));
     if (pool.length === 0 && lastMedium) {
@@ -667,7 +690,16 @@ export function selectStyleAndCarrier(history, options = {}) {
 
   const chosenSeedObj = seedPool[Math.floor(randomFn() * seedPool.length)];
 
-  const compatibleCarriers = chosenSeedObj.carriers
+  // If a holiday/solar term specifies preferredCarriers, intersect with style's compatible carriers
+  // (or use occasion's preferredCarriers directly) so e.g. Winter Solstice never gets strawberry toast!
+  let baseCarrierIds = chosenSeedObj.carriers;
+  if (Array.isArray(preferredCarriers) && preferredCarriers.length > 0) {
+    const styleSet = new Set(chosenStyle.compatibleCarriers);
+    const matched = preferredCarriers.filter((id) => styleSet.has(id) && DIEGETIC_CARRIERS[id]);
+    baseCarrierIds = matched.length > 0 ? matched : preferredCarriers.filter((id) => DIEGETIC_CARRIERS[id]);
+  }
+
+  const compatibleCarriers = baseCarrierIds
     .map((id) => DIEGETIC_CARRIERS[id])
     .filter(Boolean);
   const freshCarriers = compatibleCarriers.filter((c) => !recentCarrierIds.has(c.id));
