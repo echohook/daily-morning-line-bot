@@ -13,13 +13,15 @@ on:
         options:
           - ""
           - editorial_film_cafe
-          - classical_oil_humor
-          - claymation_miniature
-          - risograph_indie_comic
-          - kinfolk_still_life
-          - woodblock_modern_ukiyo
-          - isometric_diorama_pixel
           - taiwan_retro_morning
+          - classical_oil_humor
+          - woodblock_modern_ukiyo
+          - claymation_miniature
+          - isometric_diorama
+          - risograph_indie_comic
+          - ligne_claire_euro_comic
+          - cozy_pixel_art
+          - embroidery_papercut_craft
       custom_text:
         description: "自訂融入場景的繁中文字（留空則預設「早安」）"
         required: false
