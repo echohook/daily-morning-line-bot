@@ -7,6 +7,14 @@
       "carrierId": "cafe_receipt_line",
       "greetingText": "早安",
       "sceneTitleZh": "35mm 底片街角咖啡光影"
+    },
+    {
+      "date": "2026-11-30",
+      "mode": "prompt",
+      "styleId": "kinfolk_still_life",
+      "carrierId": "sunlit_wall_shadow",
+      "greetingText": "早安",
+      "sceneTitleZh": "日系生活雜誌晨光靜物攝影"
     }
   ]
 }
