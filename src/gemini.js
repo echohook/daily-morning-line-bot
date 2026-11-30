@@ -76,7 +76,7 @@ Selected Art Style (${style.id}): ${style.artDirection}
 Scene Inspiration: ${sceneSeed}
 Required Physical Text Carrier (${carrier.id}): ${carrier.promptInstruction}
 Exact Traditional Chinese Text to Embed: 「${greetingText}」
-Recent past scenes to avoid repeating: ${recentSummaries.length ? recentSummaries.join(" | ") : "None"}
+Past 30 days history (MUST create a fresh visual variation, different subject/details from these): ${recentSummaries.length ? recentSummaries.join(" | ") : "None"}
 
 Write a vivid, cohesive, tactile 1:1 image prompt where 「${greetingText}」 looks 100% physically part of the scene and is completely accurate and legible.`;
 
@@ -86,7 +86,7 @@ Write a vivid, cohesive, tactile 1:1 image prompt where 「${greetingText}」 lo
       contents: [{ role: "user", parts: [{ text: userPrompt }] }],
       generationConfig: {
         responseMimeType: "application/json",
-        temperature: 0.9,
+        temperature: 0.95,
       },
     });
 
@@ -108,6 +108,80 @@ Write a vivid, cohesive, tactile 1:1 image prompt where 「${greetingText}」 lo
     sceneTitleZh: style.nameZh,
     captionZh: `今日風格：${style.nameZh}｜文字彩蛋：${carrier.nameZh}`,
     imagePrompt: buildBaseImagePrompt(params),
+  };
+}
+
+/**
+ * Wildcard Mode: AI invents a brand-new visual medium, subject, and physical text carrier
+ * never seen in the past 30 days — enabling 365 days of fresh surprises!
+ */
+export async function draftWildcardBrief(config, params) {
+  const { dateInfo, weather, greetingText, recentSummaries = [] } = params;
+
+  const systemPrompt = `You are a visionary creative director for an avant-garde yet warm morning art app made for cultured adults aged 30+ in Taiwan.
+Today is a WILDCARD SURPRISE DAY! Invent a COMPLETELY ORIGINAL visual art medium, unexpected subject/composition, and clever physical diegetic text carrier that does NOT overlap with any medium, style, or carrier from the past 30 days.
+
+Creative inspiration directions (pick something genuinely unexpected, never generic):
+- Macro cyanotype sun-print art, vintage Japanese matchbox label illustration, retro cassette tape J-card photography, vintage airline boarding pass on a sunlit tray, roasted coffee beans / sesame seeds / pasta letters spelling the greeting in tactile flat-lay, brass desk flip-clock, architectural blueprint sketch, retro enamel pin on denim/linen, miniature paper origami world, vintage Polaroid snapshot pinned to corkboard, botanical watercolor field journal, vintage hotel key tag, kinetic sand zen garden, vintage letterpress metal type blocks, retro neon diner sign in morning rain, porcelain chopstick rest, miniature terrarium in a glass jar, etc.
+
+IRONCLAD RULES:
+1. Target audience is 30+ adults: high artistic craft, editorial taste, subtle wit or calm beauty. STRICTLY NO childish kawaii cartoon look, NO cliché scenic sunrise/lotus/flower greeting card backgrounds.
+2. DIEGETIC TEXT ONLY: The exact Traditional Chinese characters 「${greetingText}」 must be physically part of a real object inside the artwork — NEVER a floating title, top header, poster banner, or digital overlay.
+3. Ensure the object gives crisp, high-contrast, unmistakable Traditional Chinese strokes for 「${greetingText}」.
+
+Return valid JSON only with these exact keys:
+- "medium_id": short lowercase snake_case english medium tag (e.g. "cyanotype_print", "matchbox_art", "letterpress_blocks")
+- "medium_zh": concise Traditional Chinese medium name (4-8 chars, e.g. "藍曬日光顯影", "復古火柴盒插畫", "活版鉛字印刷")
+- "style_name_zh": evocative Traditional Chinese style name (8-16 chars)
+- "carrier_name_zh": concise Traditional Chinese description of where 「${greetingText}」 is hidden
+- "scene_title_zh": short poetic or witty Traditional Chinese title (under 14 chars)
+- "caption_zh": one understated Traditional Chinese sentence describing today's surprise style & text placement
+- "image_prompt": detailed English prompt for a 1:1 square image generation model with strict diegetic text rules for 「${greetingText}」 and anti-cliché guardrails.`;
+
+  const userPrompt = `Today: ${dateInfo.dateStr} (${dateInfo.weekdayZh}, ${dateInfo.season})
+Mood: ${dateInfo.weekdayMood}
+Weather in ${weather.city}: ${weather.weatherZh}${weather.tempC !== null ? ` (${weather.tempC}°C)` : ""} — ${weather.weatherCue}
+Exact Traditional Chinese Text to Embed: 「${greetingText}」
+Past 30 days history to STRICTLY AVOID repeating:
+${recentSummaries.length ? recentSummaries.join("\n") : "None yet"}
+
+Invent a fresh, delightful, museum-or-magazine-worthy 1:1 concept for today!`;
+
+  const data = await callGemini(config.geminiApiKey, config.geminiTextModel, {
+    systemInstruction: { parts: [{ text: systemPrompt }] },
+    contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+    generationConfig: {
+      responseMimeType: "application/json",
+      temperature: 1.0,
+    },
+  });
+
+  const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+  const parsed = JSON.parse(rawText);
+  if (!parsed?.image_prompt || !parsed?.medium_zh) {
+    throw new Error("Wildcard JSON 缺少必要欄位");
+  }
+
+  return {
+    isWildcard: true,
+    style: {
+      id: `wildcard_${parsed.medium_id || "original"}`,
+      medium: `wildcard_${parsed.medium_id || "original"}`,
+      mediumZh: `✨AI原創・${parsed.medium_zh}`,
+      nameZh: parsed.style_name_zh || parsed.medium_zh,
+    },
+    carrier: {
+      id: `wildcard_carrier_${parsed.medium_id || "original"}`,
+      nameZh: parsed.carrier_name_zh || "場景物理物件",
+    },
+    theme: "wildcard_original",
+    brief: {
+      sceneTitleZh: parsed.scene_title_zh || parsed.medium_zh,
+      captionZh:
+        parsed.caption_zh ||
+        `✨ 今日驚喜原創：${parsed.style_name_zh || parsed.medium_zh}｜彩蛋：${parsed.carrier_name_zh}`,
+      imagePrompt: parsed.image_prompt,
+    },
   };
 }
 
