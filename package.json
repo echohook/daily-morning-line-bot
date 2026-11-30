@@ -1,0 +1,16 @@
+{
+  "name": "daily-morning-line-bot",
+  "version": "1.0.0",
+  "description": "30+ 大人系質感每日早安圖自動生成與 LINE 推播系統（零相依套件、支援 GitHub Actions 免費排程）",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dry-run": "node src/index.js --dry-run",
+    "local-gen": "node src/index.js --skip-line",
+    "test-line": "node src/line.js --test",
+    "test": "node --test test/*.test.js"
+  }
+}
