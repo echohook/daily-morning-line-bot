@@ -2,16 +2,15 @@ import fs from "node:fs";
 import path from "node:path";
 
 /**
- * 30+ 大人系質感早安圖風格池（6 大視覺媒材 × 10 種鮮明風格）
- * 系統強制不同媒材大類輪替（連續至少 4 天不重複同媒材），且避免每天都只出現咖啡題材。
+ * 30+ 大人系質感早安圖風格池（15 大截然不同視覺媒材，連續 12 天以上絕不重複同媒材！）
+ * 再搭配每週 2~3 次「AI 原創驚喜日（Wildcard Mode）」，達成連發一整年天天猜不到明天畫風。
  */
 export const ADULT_STYLES = [
-  // === 1. photo（寫實底片攝影）===
   {
     id: "editorial_film_cafe",
-    medium: "photo",
-    mediumZh: "底片攝影",
-    nameZh: "35mm 底片街角咖啡光影",
+    medium: "film_photo",
+    mediumZh: "35mm 底片攝影",
+    nameZh: "35mm 底片街角晨光攝影",
     artDirection:
       "Authentic 35mm Kodak Portra 400 film photography, Japanese lifestyle magazine editorial aesthetic (Kinfolk / POPEYE / BRUTUS), subtle film grain, golden morning sunlight casting delicate foliage shadows across glass and wood, refined understated tones.",
     sceneSeeds: [
@@ -24,50 +23,21 @@ export const ADULT_STYLES = [
       {
         theme: "plants_home",
         scene:
-          "quiet sunlit bookstore entrance in early morning light with warm amber interior lamps, potted olive trees outside, and a vintage wooden chalkboard sign",
-        carriers: ["cafe_window_paint_marker", "tabletop_chalkboard"],
+          "early morning sunlight filtering through vintage Taiwanese decorative iron window grilles onto a warm terrazzo windowsill with potted ferns and a handmade ceramic teacup",
+        carriers: ["terrazzo_ceramic_cup", "desk_sticky_note"],
       },
     ],
     compatibleCarriers: [
       "cafe_window_paint_marker",
       "sunlit_counter_shadow",
-      "tabletop_chalkboard",
-    ],
-  },
-  {
-    id: "taiwan_retro_morning",
-    medium: "photo",
-    mediumZh: "底片攝影",
-    nameZh: "35mm 底片台味質感晨間",
-    artDirection:
-      "Cinematic 35mm analog film photography (inspired by Edward Yang gentle morning light and modern Taiwanese lifestyle magazines), nostalgic yet refined aesthetic, vintage window iron grilles, terrazzo tiles, soft natural morning light — tasteful and artistic, never tacky.",
-    sceneSeeds: [
-      {
-        theme: "plants_home",
-        scene:
-          "early morning sunlight filtering through vintage Taiwanese decorative iron window grilles onto a warm terrazzo windowsill with potted ferns and a handmade ceramic teacup",
-        carriers: ["terrazzo_ceramic_cup", "desk_sticky_note"],
-      },
-      {
-        theme: "food_craft",
-        scene:
-          "a cozy sunlit corner of a modern-retro Taipei breakfast counter with warm wood, steam rising from a freshly cooked egg pancake plate, and a minimalist menu card",
-        carriers: ["cafe_receipt_line", "tabletop_chalkboard"],
-      },
-    ],
-    compatibleCarriers: [
       "terrazzo_ceramic_cup",
       "desk_sticky_note",
-      "cafe_receipt_line",
-      "tabletop_chalkboard",
     ],
   },
-
-  // === 2. fine_art（古典油畫／版畫藝術）===
   {
     id: "classical_oil_humor",
-    medium: "fine_art",
-    mediumZh: "古典藝術／版畫",
+    medium: "oil_painting",
+    mediumZh: "古典油畫",
     nameZh: "17 世紀古典油畫 × 擬人化動物反差幽默",
     artDirection:
       "Authentic 17th-century Dutch Golden Age classical oil painting on canvas (inspired by Rembrandt and Vermeer), rich visible impasto brushstrokes, subtle aged canvas weave, dramatic warm morning chiaroscuro window lighting, deep olive-umber and warm ochre museum palette. Zero cartoon elements; deadpan fine-art wit for adults 30+.",
@@ -82,13 +52,7 @@ export const ADULT_STYLES = [
         theme: "animal_wit",
         scene:
           "a solemn, exhausted Shiba Inu in a vintage tailored wool coat sitting at an antique wooden desk in morning window light beside a small aged cream letter card and brass spectacles",
-        carriers: ["vintage_handwritten_note", "curved_ceramic_mug"],
-      },
-      {
-        theme: "animal_wit",
-        scene:
-          "a regal, half-awake capybara dressed in a velvet morning robe sitting beside a vintage linen hardcover book and an antique brass alarm clock in chiaroscuro sunrise light",
-        carriers: ["antique_book_cover", "vintage_handwritten_note"],
+        carriers: ["vintage_handwritten_note", "antique_book_cover"],
       },
     ],
     compatibleCarriers: [
@@ -98,34 +62,9 @@ export const ADULT_STYLES = [
     ],
   },
   {
-    id: "woodblock_modern_ukiyo",
-    medium: "fine_art",
-    mediumZh: "古典藝術／版畫",
-    nameZh: "現代浮世繪木刻版畫 × 都市晨間",
-    artDirection:
-      "Modern Japanese woodblock print (shin-hanga / contemporary printmaking) aesthetic on textured handmade washi paper, crisp carved woodgrain texture, restrained indigo, warm persimmon, moss green, and cream inks. Sophisticated gallery-print quality with modern everyday charm.",
-    sceneSeeds: [
-      {
-        theme: "commute_city",
-        scene:
-          "a tranquil modern Taipei or Kyoto alleyway corner at dawn with warm lantern light glowing from a corner bakery, a cyclist gliding past under morning trees, and a hanging linen noren curtain",
-        carriers: ["linen_noren_curtain", "wooden_shop_sign"],
-      },
-      {
-        theme: "animal_wit",
-        scene:
-          "a serene open-air cedar hot spring at sunrise in crisp mountain mist where a relaxed capybara balances a folded white towel on its head beside a small wooden bathhouse plaque",
-        carriers: ["wooden_shop_sign"],
-      },
-    ],
-    compatibleCarriers: ["linen_noren_curtain", "wooden_shop_sign"],
-  },
-
-  // === 3. miniature_3d（手工立體微縮定格）===
-  {
     id: "claymation_miniature",
-    medium: "miniature_3d",
-    mediumZh: "立體微縮模型",
+    medium: "claymation",
+    mediumZh: "手工黏土微縮",
     nameZh: "手工黏土微縮定格攝影",
     artDirection:
       "Handcrafted miniature stop-motion claymation diorama photography (inspired by Japanese miniature craft and Aardman stop-motion), visible tactile fingerprint textures on polymer clay, warm morning natural window light, macro lens shallow depth of field, cozy high-craft tactile charm.",
@@ -142,55 +81,18 @@ export const ADULT_STYLES = [
           "a tiny handmade polymer-clay dachshund wearing miniature round glasses sitting on a wooden kitchen counter beside a freshly toasted baguette slice and a tiny yellow sticky note",
         carriers: ["miniature_sticky_note", "toast_scorch_mark"],
       },
-      {
-        theme: "food_craft",
-        scene:
-          "tiny handcrafted clay chef figures working on a sunlit breakfast plate beside a sunny-side-up fried egg and a warm ceramic cup of latte with velvety microfoam",
-        carriers: ["latte_cocoa_foam", "miniature_sticky_note"],
-      },
     ],
     compatibleCarriers: [
       "toast_strawberry_jam",
       "toast_scorch_mark",
-      "latte_cocoa_foam",
       "miniature_sticky_note",
     ],
   },
   {
-    id: "isometric_diorama",
-    medium: "miniature_3d",
-    mediumZh: "立體微縮模型",
-    nameZh: "精緻等角建築微縮模型屋（Isometric Diorama）",
-    artDirection:
-      "Ultra-detailed isometric miniature architectural diorama cutaway (like a handcrafted Japanese architectural scale model / museum tilt-shift miniature), warm golden morning interior lighting, crisp matte textures, rich storytelling details, refined color grading for design-loving adults.",
-    sceneSeeds: [
-      {
-        theme: "urban_architecture",
-        scene:
-          "a cutaway miniature model of a cozy two-story vintage vinyl-record shop and upstairs loft opening at sunrise, warm amber glow inside, tiny plants on the balcony, and a hanging wooden sign by the glass entrance",
-        carriers: ["wooden_shop_sign", "cafe_window_paint_marker"],
-      },
-      {
-        theme: "plants_home",
-        scene:
-          "a cutaway sunlit rooftop greenhouse apartment studio with shelves of succulents, a lazy cat stretching on a rug, and a tiny wooden flip calendar on the workbench",
-        carriers: ["flip_desk_calendar", "tabletop_chalkboard"],
-      },
-    ],
-    compatibleCarriers: [
-      "wooden_shop_sign",
-      "cafe_window_paint_marker",
-      "flip_desk_calendar",
-      "tabletop_chalkboard",
-    ],
-  },
-
-  // === 4. comic（獨立漫畫／歐漫雜誌插畫）===
-  {
     id: "risograph_indie_comic",
-    medium: "comic",
-    mediumZh: "獨立漫畫／插畫",
-    nameZh: "雜誌感獨立漫畫 × Risograph 孔版印刷",
+    medium: "risograph_comic",
+    mediumZh: "孔版印刷漫畫",
+    nameZh: "日系雜誌感獨立漫畫 × Risograph 孔版印刷",
     artDirection:
       "Stylish modern Japanese indie comic / magazine column illustration with authentic Risograph print texture, crisp expressive ink linework, slight halftone grain, tasteful muted mid-century palette (warm cream, sage teal, ochre yellow, terracotta). Relatable witty everyday adult humor — zero childish kawaii clichés.",
     sceneSeeds: [
@@ -214,39 +116,184 @@ export const ADULT_STYLES = [
     ],
   },
   {
-    id: "ligne_claire_euro_comic",
-    medium: "comic",
-    mediumZh: "獨立漫畫／插畫",
-    nameZh: "法式清線漫畫（Ligne Claire 復古歐漫風）",
+    id: "new_yorker_cartoon",
+    medium: "ink_cartoon",
+    mediumZh: "鋼筆淡彩諷刺漫畫",
+    nameZh: "《紐約客》雜誌風格鋼筆單格幽默漫畫",
     artDirection:
-      "Classic European Ligne Claire editorial comic illustration (inspired by Moebius, Hergé, and The New Yorker magazine covers), ultra-clean uniform black ink outlines, flat luminous retro color fills, crisp geometric morning shadows, witty sophisticated urban storytelling for adults 30+.",
+      "Sophisticated New Yorker magazine editorial single-panel cartoon, loose expressive fountain-pen ink hatching with subtle warm sepia and muted watercolor wash on textured cream cotton paper. Dry, intelligent 30+ urban wit — never cartoonish or juvenile.",
     sceneSeeds: [
       {
         theme: "commute_city",
         scene:
-          "an elevated city commuter train platform bathed in crisp golden morning light where an anthropomorphic Shiba Inu in a tailored trench coat holds a folded morning newspaper waiting for the train",
+          "an elevated city commuter platform at 7:45 AM where a dignified gentleman-dog in a trench coat checks his wristwatch while holding a folded morning newspaper",
         carriers: ["newspaper_corner", "station_led_sign"],
       },
       {
-        theme: "urban_architecture",
+        theme: "everyday_humor",
         scene:
-          "a charming sunlit European-meets-Taipei street corner florist shop opening at 7:30 AM, buckets of eucalyptus and tulips on the sidewalk, a cyclist passing by, and a crisp shop awning sign",
-        carriers: ["wooden_shop_sign", "tabletop_chalkboard"],
+          "two sleepy office coworkers in smart-casual attire standing silently in front of a vintage office espresso machine like pilgrims awaiting sunrise, with a small note stuck to the machine",
+        carriers: ["desk_sticky_note", "tabletop_chalkboard"],
       },
     ],
     compatibleCarriers: [
       "newspaper_corner",
       "station_led_sign",
-      "wooden_shop_sign",
+      "desk_sticky_note",
       "tabletop_chalkboard",
     ],
   },
-
-  // === 5. pixel_retro（復古溫暖像素藝術）===
+  {
+    id: "anime_90s_cel",
+    medium: "anime_cel",
+    mediumZh: "90年代賽璐珞動畫",
+    nameZh: "90 年代手繪賽璐珞動畫影格",
+    artDirection:
+      "Nostalgic 1990s theatrical Japanese hand-painted cel animation film still (Studio Ghibli / Makoto Shinkai painterly gouache backgrounds, subtle 35mm cel halation glow, crisp delicate hand-inked lines), rich golden-hour morning atmosphere, quiet cinematic storytelling for adults.",
+    sceneSeeds: [
+      {
+        theme: "commute_city",
+        scene:
+          "interior of a quiet retro coastal commuter train bathed in brilliant golden morning light streaming across plush green seats as sunlight hits the misty train windowpane",
+        carriers: ["foggy_window_condensation", "station_led_sign"],
+      },
+      {
+        theme: "food_craft",
+        scene:
+          "a cozy sunlit apartment kitchen counter where a skillet sizzles with a sunny-side-up egg and thick buttered toast while steam curls up beside a small kitchen chalkboard",
+        carriers: ["tabletop_chalkboard", "toast_scorch_mark"],
+      },
+    ],
+    compatibleCarriers: [
+      "foggy_window_condensation",
+      "station_led_sign",
+      "tabletop_chalkboard",
+      "toast_scorch_mark",
+    ],
+  },
+  {
+    id: "needle_felt_crochet",
+    medium: "wool_felt",
+    mediumZh: "羊毛氈／毛線手作",
+    nameZh: "手工羊毛氈／毛線鉤織微縮攝影",
+    artDirection:
+      "Macro studio photograph of handcrafted Japanese needle-felted wool and fine crochet miniatures, soft fuzzy merino wool fibers catching warm morning backlight, tactile wooden table surface, cozy shallow depth of field, refined craft-book aesthetic.",
+    sceneSeeds: [
+      {
+        theme: "animal_wit",
+        scene:
+          "a charming handmade needle-felted wool capybara wearing a tiny knitted scarf sitting calmly in a wooden saucer bath surrounded by felted cotton steam puffs beside a small wooden plaque",
+        carriers: ["wooden_shop_sign", "miniature_sticky_note"],
+      },
+      {
+        theme: "food_craft",
+        scene:
+          "a whimsical knitted yarn breakfast set on a wooden tray featuring a crocheted croissant, felted poached egg, and a little linen coaster with stitched lettering",
+        carriers: ["linen_embroidery_stitch", "miniature_sticky_note"],
+      },
+    ],
+    compatibleCarriers: [
+      "wooden_shop_sign",
+      "miniature_sticky_note",
+      "linen_embroidery_stitch",
+    ],
+  },
+  {
+    id: "brick_miniature",
+    medium: "brick_build",
+    mediumZh: "大人系積木微縮",
+    nameZh: "精緻大人系積木微縮建築場景",
+    artDirection:
+      "Crisp macro studio photograph of an intricate adult collector's interlocking plastic brick diorama (museum-grade architectural MOC build), subtle realistic plastic sheen and micro-bevels, warm golden morning side light casting long miniature shadows, tasteful muted architectural colors.",
+    sceneSeeds: [
+      {
+        theme: "urban_architecture",
+        scene:
+          "a detailed miniature brick-built corner vinyl record café and upstairs balcony opening in golden sunrise light, with tiny brick plants, streetlamp, and a crisp printed brick shop sign",
+        carriers: ["brick_tile_sign", "wooden_shop_sign"],
+      },
+      {
+        theme: "plants_home",
+        scene:
+          "a minimalist brick-built sunlit home desk diorama with a tiny brick espresso cup, miniature potted monstera, articulated desk lamp, and a smooth printed tile plaque on the desk",
+        carriers: ["brick_tile_sign"],
+      },
+    ],
+    compatibleCarriers: ["brick_tile_sign", "wooden_shop_sign"],
+  },
+  {
+    id: "vinyl_swiss_graphic",
+    medium: "retro_graphic",
+    mediumZh: "復古黑膠／平面設計",
+    nameZh: "復古黑膠唱片／包浩斯質感物件攝影",
+    artDirection:
+      "High-design editorial macro photograph blending mid-century Swiss / Japanese graphic design with tactile vintage analog objects (turntable vinyl record, vintage cassette tape, or artisan matchbox), warm golden morning window stripes across walnut wood, razor-sharp modernist taste for adults 30+.",
+    sceneSeeds: [
+      {
+        theme: "everyday_humor",
+        scene:
+          "overhead 45-degree shot of a classic walnut turntable spinning a matte black vinyl record in diagonal morning window sunlight, with a minimalist warm cream-and-terracotta center record label",
+        carriers: ["vinyl_record_label"],
+      },
+      {
+        theme: "urban_architecture",
+        scene:
+          "a vintage brass mechanical typewriter on a sunlit oak desk with a fresh sheet of textured cream cotton paper rolled into the platen, casting crisp morning shadows",
+        carriers: ["typewriter_paper_sheet"],
+      },
+    ],
+    compatibleCarriers: ["vinyl_record_label", "typewriter_paper_sheet"],
+  },
+  {
+    id: "ceramic_pottery_art",
+    medium: "ceramic_craft",
+    mediumZh: "手工陶藝釉下彩",
+    nameZh: "手工陶藝／青花釉下彩微距美學",
+    artDirection:
+      "Refined Japanese gallery craft photography (inspired by Mashiko / Hasami pottery studios), tactile speckled stoneware clay, subtle hand-brushed cobalt-blue and iron-brown underglaze, bathed in quiet directional morning window light on raw linen and pale cedar wood.",
+    sceneSeeds: [
+      {
+        theme: "food_craft",
+        scene:
+          "an artisan stoneware matcha or tea bowl resting on a folded raw flax napkin beside a sprig of fresh eucalyptus in soft morning sunbeams, revealing elegant underglaze brushwork",
+        carriers: ["terrazzo_ceramic_cup", "ceramic_plate_glaze"],
+      },
+      {
+        theme: "plants_home",
+        scene:
+          "a hand-thrown speckled ceramic breakfast plate and small vase with a single morning camellia bud on a sunlit pale wooden table",
+        carriers: ["ceramic_plate_glaze"],
+      },
+    ],
+    compatibleCarriers: ["terrazzo_ceramic_cup", "ceramic_plate_glaze"],
+  },
+  {
+    id: "woodblock_modern_ukiyo",
+    medium: "woodblock_print",
+    mediumZh: "現代木刻版畫",
+    nameZh: "現代浮世繪木刻版畫 × 都市晨間",
+    artDirection:
+      "Modern Japanese woodblock print (shin-hanga / contemporary printmaking) aesthetic on textured handmade washi paper, crisp carved woodgrain texture, restrained indigo, warm persimmon, moss green, and cream inks. Sophisticated gallery-print quality.",
+    sceneSeeds: [
+      {
+        theme: "commute_city",
+        scene:
+          "a tranquil modern Taipei or Kyoto alleyway corner at dawn with warm lantern light glowing from a corner bakery, a cyclist gliding past under morning trees, and a hanging linen noren curtain",
+        carriers: ["linen_noren_curtain", "wooden_shop_sign"],
+      },
+      {
+        theme: "animal_wit",
+        scene:
+          "a serene open-air cedar hot spring at sunrise in crisp mountain mist where a relaxed capybara balances a folded white towel on its head beside a small wooden bathhouse plaque",
+        carriers: ["wooden_shop_sign"],
+      },
+    ],
+    compatibleCarriers: ["linen_noren_curtain", "wooden_shop_sign"],
+  },
   {
     id: "cozy_pixel_art",
-    medium: "pixel_retro",
-    mediumZh: "像素藝術",
+    medium: "pixel_art",
+    mediumZh: "16-bit 像素藝術",
     nameZh: "精緻 16-bit 溫暖晨間像素藝術（Pixel Art）",
     artDirection:
       "Masterful high-resolution 16-bit / 32-bit retro Japanese pixel art illustration (inspired by studio-grade cozy indie game backgrounds like Coffee Talk or A Short Hike), crisp intentional pixel clusters, glowing dithered golden sunrise gradients, nostalgic yet ultra-refined atmospheric lighting.",
@@ -260,7 +307,7 @@ export const ADULT_STYLES = [
       {
         theme: "plants_home",
         scene:
-          "a cozy pixel-art rooftop apartment balcony at sunrise filled with potted monstera and hanging vines, a calico cat sitting on the wooden railing, and a glowing warm retro tabletop sign beside a teacup",
+          "a cozy pixel-art rooftop apartment balcony at sunrise filled with potted monstera and hanging vines, a calico cat sitting on the wooden railing, and a warm retro wooden plaque beside a teacup",
         carriers: ["wooden_shop_sign", "foggy_window_condensation"],
       },
     ],
@@ -270,15 +317,13 @@ export const ADULT_STYLES = [
       "foggy_window_condensation",
     ],
   },
-
-  // === 6. craft_tactile（實體手作工藝：刺繡／立體紙雕）===
   {
-    id: "embroidery_papercut_craft",
-    medium: "craft_tactile",
-    mediumZh: "織物刺繡／紙雕手作",
-    nameZh: "手工亞麻刺繡／立體紙雕工藝風",
+    id: "embroidery_papercut",
+    medium: "textile_papercut",
+    mediumZh: "織物刺繡／立體紙雕",
+    nameZh: "手工亞麻刺繡／立體紙雕光影盒",
     artDirection:
-      "Photorealistic macro studio photograph of tactile handmade textile & craft art — natural woven oatmeal linen fabric stretched inside a warm beechwood embroidery hoop, intricate raised cotton thread stitches with visible fiber texture, bathed in soft natural morning window sunlight. Refined artisan craft aesthetic for adults 30+.",
+      "Photorealistic macro studio photograph of tactile handmade textile or layered paper-cut craft — visible fiber weave, delicate hand-stitched cotton threads or multi-layered warm backlit cardstock shadows, bathed in soft natural morning light.",
     sceneSeeds: [
       {
         theme: "animal_wit",
@@ -289,11 +334,57 @@ export const ADULT_STYLES = [
       {
         theme: "plants_home",
         scene:
-          "an intricate multi-layered handmade paper-cut shadow-box light craft (warm cream, sage, and golden ochre textured cardstock layers) glowing softly with warm morning LED light, depicting sunlit apartment windows, houseplants, and a soaring morning bird",
+          "an intricate multi-layered handmade paper-cut shadow-box light craft (warm cream, sage, and golden ochre textured cardstock layers) glowing softly with warm morning light, depicting sunlit apartment windows and houseplants",
         carriers: ["papercut_cutout_letters"],
       },
     ],
     compatibleCarriers: ["linen_embroidery_stitch", "papercut_cutout_letters"],
+  },
+  {
+    id: "stained_glass_mosaic",
+    medium: "stained_glass",
+    mediumZh: "彩繪玻璃／馬賽克",
+    nameZh: "復古彩繪玻璃 × 晨光馬賽克拼貼",
+    artDirection:
+      "Luminous photograph of artisan leaded stained-glass art (Tiffany / Japanese Taisho-roman frosted stained glass aesthetic) with textured amber, sage green, seafoam blue, and milky-white glass panes glowing brilliantly as golden morning sunlight streams through.",
+    sceneSeeds: [
+      {
+        theme: "urban_architecture",
+        scene:
+          "an arched Taisho-roman stained-glass café transom window depicting stylized golden sunbeams, ginkgo leaves, and a tiny perched swallow, backlit by crisp morning light",
+        carriers: ["stained_glass_pane"],
+      },
+      {
+        theme: "plants_home",
+        scene:
+          "a sunlit artisan terrazzo and ceramic-tile entryway floor of a quiet boutique bakery where warm morning light illuminates inlaid colored mosaic tiles",
+        carriers: ["mosaic_tile_inlay"],
+      },
+    ],
+    compatibleCarriers: ["stained_glass_pane", "mosaic_tile_inlay"],
+  },
+  {
+    id: "tilt_shift_city",
+    medium: "tilt_shift",
+    mediumZh: "移軸微縮城市攝影",
+    nameZh: "移軸微縮城市攝影（Tilt-Shift Miniature）",
+    artDirection:
+      "Authentic architectural tilt-shift macro photography looking down at a real sunlit Taipei or Tokyo neighborhood at sunrise so real buildings, trees, and bicycles look like an impossibly crisp miniature toy world, warm golden shadows, rich cinematic color grading.",
+    sceneSeeds: [
+      {
+        theme: "commute_city",
+        scene:
+          "high-angle tilt-shift morning photograph of a peaceful tree-lined urban intersection with tiny cyclists, a cream vintage streetcar gliding past, and warm golden sunlight across the pavement",
+        carriers: ["rooftop_painted_sign", "wooden_shop_sign"],
+      },
+      {
+        theme: "urban_architecture",
+        scene:
+          "tilt-shift aerial perspective of a sunlit riverside pedestrian bridge and cozy brick waterfront promenade at 7:15 AM with long miniature morning shadows",
+        carriers: ["rooftop_painted_sign"],
+      },
+    ],
+    compatibleCarriers: ["rooftop_painted_sign", "wooden_shop_sign"],
   },
 ];
 
@@ -313,12 +404,6 @@ export const DIEGETIC_CARRIERS = {
     promptInstruction:
       "written in crisp white paint on the sunny glass window so that both the glass lettering and its natural warm sunlight shadow onto the wooden counter are visible",
   },
-  cafe_receipt_line: {
-    id: "cafe_receipt_line",
-    nameZh: "早餐店溫熱收據／點餐小卡",
-    promptInstruction:
-      "cleanly printed in dark charcoal ink on a minimalist textured cream order card / receipt resting naturally on the wooden counter",
-  },
   tabletop_chalkboard: {
     id: "tabletop_chalkboard",
     nameZh: "復古木框迷你小黑板",
@@ -327,9 +412,15 @@ export const DIEGETIC_CARRIERS = {
   },
   terrazzo_ceramic_cup: {
     id: "terrazzo_ceramic_cup",
-    nameZh: "老宅窗台手工陶瓷杯釉字",
+    nameZh: "手工陶瓷杯釉下彩字",
     promptInstruction:
-      "neatly glazed in understated dark cobalt calligraphy onto the front of a handmade ceramic teacup resting on the sunlit terrazzo windowsill",
+      "neatly glazed in understated dark cobalt calligraphy onto the front of the handmade ceramic teacup, following the glaze sheen and gentle curve of the cup",
+  },
+  ceramic_plate_glaze: {
+    id: "ceramic_plate_glaze",
+    nameZh: "手工陶盤邊緣釉繪字",
+    promptInstruction:
+      "delicately hand-brushed in cobalt-blue ceramic underglaze along the warm speckled rim of the handmade stoneware plate, baked seamlessly beneath the matte ceramic glaze",
   },
   curved_ceramic_mug: {
     id: "curved_ceramic_mug",
@@ -373,12 +464,6 @@ export const DIEGETIC_CARRIERS = {
     promptInstruction:
       "gently branded as a crisp golden-brown toasted press mark directly onto the warm fluffy surface of the freshly toasted bread slice",
   },
-  latte_cocoa_foam: {
-    id: "latte_cocoa_foam",
-    nameZh: "拿鐵奶泡上的可可粉拉花字",
-    promptInstruction:
-      "cleanly dusted in rich dark cocoa powder onto the smooth velvety microfoam surface of the steaming latte viewed at a clear readable angle",
-  },
   miniature_sticky_note: {
     id: "miniature_sticky_note",
     nameZh: "微縮場景裡的小黃便利貼",
@@ -393,9 +478,9 @@ export const DIEGETIC_CARRIERS = {
   },
   desk_sticky_note: {
     id: "desk_sticky_note",
-    nameZh: "書桌／窗邊的柔和便利貼",
+    nameZh: "書桌／機器旁的柔和便利貼",
     promptInstruction:
-      "neatly handwritten in dark ink on a small cream-yellow sticky note stuck naturally on the edge of the desk, nightstand, or window frame",
+      "neatly handwritten in dark ink on a small cream-yellow sticky note stuck naturally inside the scene",
   },
   flip_desk_calendar: {
     id: "flip_desk_calendar",
@@ -419,13 +504,49 @@ export const DIEGETIC_CARRIERS = {
     id: "linen_embroidery_stitch",
     nameZh: "亞麻布面手工立體刺繡針線字",
     promptInstruction:
-      "meticulously hand-embroidered in raised dark forest-green or terracotta satin-stitch cotton thread directly onto the woven oatmeal linen fabric inside the wooden hoop, with visible individual thread texture and tiny shadows",
+      "meticulously hand-embroidered in raised dark forest-green or terracotta satin-stitch cotton thread directly onto the woven oatmeal linen fabric, with visible individual thread texture and tiny shadows",
   },
   papercut_cutout_letters: {
     id: "papercut_cutout_letters",
     nameZh: "立體紙雕光影盒鏤空剪紙字",
     promptInstruction:
       "delicately precision-cut as clean silhouette paper-cut typography into one of the warm backlit textured cardstock layers inside the shadow-box diorama, casting crisp layered micro-shadows",
+  },
+  brick_tile_sign: {
+    id: "brick_tile_sign",
+    nameZh: "積木平滑印刷招牌磚",
+    promptInstruction:
+      "crisply pad-printed onto a smooth matte cream collector's brick tile mounted naturally on the miniature building façade or desk stand",
+  },
+  vinyl_record_label: {
+    id: "vinyl_record_label",
+    nameZh: "黑膠唱片中央紙標印刷",
+    promptInstruction:
+      "cleanly typeset in bold retro mid-century typography on the warm terracotta-and-cream circular paper center label of the spinning vinyl record, following the record's perspective",
+  },
+  typewriter_paper_sheet: {
+    id: "typewriter_paper_sheet",
+    nameZh: "復古打字機捲入的棉紙字跡",
+    promptInstruction:
+      "crisply inked onto the center of the textured cream cotton paper sheet rolled into the vintage brass typewriter, showing authentic subtle ribbon-ink texture",
+  },
+  stained_glass_pane: {
+    id: "stained_glass_pane",
+    nameZh: "彩繪玻璃鑲嵌透光字",
+    promptInstruction:
+      "crafted elegantly in dark leaded glasswork / fired enamel right inside a sunlit milky-amber stained-glass window panel so golden morning sunlight glows cleanly behind the strokes",
+  },
+  mosaic_tile_inlay: {
+    id: "mosaic_tile_inlay",
+    nameZh: "復古手工馬賽克拼貼地磚字",
+    promptInstruction:
+      "cleanly inlaid in contrasting deep-indigo ceramic mosaic tiles set seamlessly into the sunlit cream terrazzo floor, following exact floor perspective",
+  },
+  rooftop_painted_sign: {
+    id: "rooftop_painted_sign",
+    nameZh: "微縮建築屋頂／街角復古塗漆看板",
+    promptInstruction:
+      "cleanly painted onto a small sunlit retro cream-and-terracotta architectural sign / rooftop terrace plaque inside the miniature tilt-shift city scene",
   },
 };
 
@@ -443,7 +564,7 @@ export function loadHistory(historyPath) {
   }
 }
 
-export function saveHistory(historyPath, history, maxRecords = 60) {
+export function saveHistory(historyPath, history, maxRecords = 90) {
   fs.mkdirSync(path.dirname(historyPath), { recursive: true });
   const trimmed = {
     records: (history.records || []).slice(-maxRecords),
@@ -452,30 +573,61 @@ export function saveHistory(historyPath, history, maxRecords = 60) {
 }
 
 function resolveRecordMedium(record) {
-  if (record?.medium) return record.medium;
-  const known = STYLE_BY_ID.get(record?.styleId);
+  if (!record) return null;
+  if (record.medium) {
+    // Normalize legacy medium names to new 15-medium family names
+    if (record.medium === "photo") return "film_photo";
+    if (record.medium === "fine_art") return "oil_painting";
+    if (record.medium === "miniature_3d") return "claymation";
+    if (record.medium === "comic") return "risograph_comic";
+    if (record.medium === "pixel_retro") return "pixel_art";
+    if (record.medium === "craft_tactile") return "textile_papercut";
+    return record.medium;
+  }
+  const known = STYLE_BY_ID.get(record.styleId);
   if (known) return known.medium;
-  // Backward compatibility for legacy style IDs (e.g. kinfolk_still_life was photographic)
-  if (record?.styleId === "kinfolk_still_life") return "photo";
+  if (record.styleId === "kinfolk_still_life" || record.styleId === "taiwan_retro_morning") {
+    return "film_photo";
+  }
   return null;
 }
 
 /**
- * Multi-layer anti-repeat selector:
- *   1. Hard Medium Family cooldown (last 4 runs never share the same visual medium!)
- *   2. Hard Style ID cooldown (last 7 runs never repeat exact style)
- *   3. Subject Theme cooldown (avoid repeating last 2 runs' subject themes)
- *   4. Diegetic Text Carrier cooldown (avoid repeating last 5 runs' carriers)
+ * Decide whether today should trigger an AI Wildcard Day (~every 3rd day, never back-to-back).
+ */
+export function shouldTriggerWildcard(history, options = {}) {
+  const { forcedWildcard = false, forcedStyleId = null, wildcardEnabled = true, randomFn = Math.random } =
+    options;
+  if (forcedStyleId) return false;
+  if (forcedWildcard) return true;
+  if (!wildcardEnabled) return false;
+
+  const records = history?.records || [];
+  const lastWasWildcard = Boolean(records.length > 0 && records[records.length - 1]?.isWildcard);
+  if (lastWasWildcard) return false;
+
+  // Trigger roughly 1 in 3 days (or guaranteed if last 3 days had no wildcard)
+  const recentThree = records.slice(-3);
+  if (recentThree.length >= 3 && recentThree.every((r) => !r.isWildcard)) {
+    return true;
+  }
+  return randomFn() < 0.3;
+}
+
+/**
+ * Multi-layer anti-repeat selector across 15 distinct visual mediums:
+ *   1. Hard Medium Family cooldown (last 12 runs never repeat the same visual medium!)
+ *   2. Subject Theme cooldown (avoid repeating last 2 runs' themes)
+ *   3. Diegetic Text Carrier cooldown (avoid repeating last 8 runs' carriers)
  */
 export function selectStyleAndCarrier(history, options = {}) {
   const { forcedStyleId = null, randomFn = Math.random } = options;
   const records = history?.records || [];
 
-  const recentMediums = new Set(records.slice(-4).map(resolveRecordMedium).filter(Boolean));
+  const recentMediums = new Set(records.slice(-12).map(resolveRecordMedium).filter(Boolean));
   const lastMedium = records.length > 0 ? resolveRecordMedium(records[records.length - 1]) : null;
-  const recentStyleIds = new Set(records.slice(-7).map((r) => r.styleId));
   const recentThemes = new Set(records.slice(-2).map((r) => r.theme).filter(Boolean));
-  const recentCarrierIds = new Set(records.slice(-5).map((r) => r.carrierId));
+  const recentCarrierIds = new Set(records.slice(-8).map((r) => r.carrierId));
 
   let chosenStyle = null;
   if (forcedStyleId) {
@@ -485,25 +637,12 @@ export function selectStyleAndCarrier(history, options = {}) {
       throw new Error(`找不到風格 "${forcedStyleId}"。可用風格：${validIds}`);
     }
   } else {
-    // Priority 1: Fresh medium (not in last 4) AND fresh style (not in last 7)
-    let pool = ADULT_STYLES.filter(
-      (s) => !recentMediums.has(s.medium) && !recentStyleIds.has(s.id)
-    );
-    // Priority 2: Fresh medium (not in last 4)
-    if (pool.length === 0) {
-      pool = ADULT_STYLES.filter((s) => !recentMediums.has(s.medium));
-    }
-    // Priority 3: Different from immediately preceding medium AND fresh style
-    if (pool.length === 0 && lastMedium) {
-      pool = ADULT_STYLES.filter((s) => s.medium !== lastMedium && !recentStyleIds.has(s.id));
-    }
-    // Priority 4: Any style different from immediately preceding medium
+    let pool = ADULT_STYLES.filter((s) => !recentMediums.has(s.medium));
     if (pool.length === 0 && lastMedium) {
       pool = ADULT_STYLES.filter((s) => s.medium !== lastMedium);
     }
     if (pool.length === 0) pool = ADULT_STYLES;
 
-    // Prefer styles that have at least one sceneSeed with a fresh subject theme
     const themeFreshStyles = pool.filter((s) =>
       s.sceneSeeds.some((seedObj) => !recentThemes.has(seedObj.theme))
     );
@@ -511,7 +650,6 @@ export function selectStyleAndCarrier(history, options = {}) {
     chosenStyle = finalStylePool[Math.floor(randomFn() * finalStylePool.length)];
   }
 
-  // Pick sceneSeed preferring fresh subject theme AND fresh carrier
   let seedPool = chosenStyle.sceneSeeds.filter(
     (seedObj) =>
       !recentThemes.has(seedObj.theme) &&
