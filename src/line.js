@@ -58,7 +58,7 @@ export function buildPromptPushPayload({
   }`;
   const headerMsg = [
     `☀️ ${dateInfo.dateStr}（${dateInfo.weekdayZh}）今日早安圖靈感`,
-    `🎨 風格：${style.nameZh}`,
+    `🎨 風格：${style.nameZh}【${style.mediumZh}】`,
     `🔍 彩蛋：${carrier.nameZh}`,
     `🌤️ 天氣：${weatherLine}`,
     "",
