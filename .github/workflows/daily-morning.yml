@@ -1,0 +1,84 @@
+name: Daily Morning Art to LINE
+
+on:
+  schedule:
+    # 每天台北時間早上 07:00 執行（UTC 23:00 = UTC+8 隔日 07:00）
+    - cron: "0 23 * * *"
+  workflow_dispatch:
+    inputs:
+      style:
+        description: "指定風格（留空則由防重複引擎自動挑選）"
+        required: false
+        type: choice
+        options:
+          - ""
+          - editorial_film_cafe
+          - classical_oil_humor
+          - claymation_miniature
+          - risograph_indie_comic
+          - kinfolk_still_life
+          - woodblock_modern_ukiyo
+          - isometric_diorama_pixel
+          - taiwan_retro_morning
+      custom_text:
+        description: "自訂融入場景的繁中文字（留空則預設「早安」）"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  generate-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Generate morning artwork & push to LINE
+        env:
+          BOT_MODE: ${{ vars.BOT_MODE || 'prompt' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_TEXT_MODEL: ${{ vars.GEMINI_TEXT_MODEL || 'gemini-2.5-flash' }}
+          GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || 'gemini-2.5-flash-image' }}
+          VLM_QC_ENABLED: ${{ vars.VLM_QC_ENABLED || 'true' }}
+          LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
+          LINE_TARGET_ID: ${{ secrets.LINE_TARGET_ID }}
+          LINE_SEND_CAPTION: ${{ vars.LINE_SEND_CAPTION || 'false' }}
+          IMAGE_HOST: ${{ vars.IMAGE_HOST || 'github_raw' }}
+          IMGBB_API_KEY: ${{ secrets.IMGBB_API_KEY }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_UPLOAD_PRESET: ${{ secrets.CLOUDINARY_UPLOAD_PRESET }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_BRANCH: ${{ github.ref_name }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WEATHER_CITY: ${{ vars.WEATHER_CITY || '台北' }}
+          WEATHER_LAT: ${{ vars.WEATHER_LAT || '25.0330' }}
+          WEATHER_LON: ${{ vars.WEATHER_LON || '121.5654' }}
+          GREETING_MODE: ${{ vars.GREETING_MODE || 'simple' }}
+        run: |
+          ARGS=""
+          if [ -n "${{ inputs.style }}" ]; then
+            ARGS="$ARGS --style=${{ inputs.style }}"
+          fi
+          if [ -n "${{ inputs.custom_text }}" ]; then
+            ARGS="$ARGS --text=${{ inputs.custom_text }}"
+          fi
+          node src/index.js $ARGS
+
+      - name: Commit updated anti-repeat history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/history.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update morning art history"
+            git pull --rebase origin ${{ github.ref_name }}
+            git push
+          fi
