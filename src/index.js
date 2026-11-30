@@ -9,6 +9,7 @@ import {
   shouldTriggerWildcard,
 } from "./styles.js";
 import { fetchWeather, getTaipeiDateInfo, resolveGreetingText } from "./context.js";
+import { detectSpecialOccasion } from "./holidays.js";
 import {
   buildBaseImagePrompt,
   draftCreativeBrief,
@@ -31,8 +32,16 @@ async function main() {
     return;
   }
 
-  const dateInfo = getTaipeiDateInfo();
+  const targetDate = flags.dateOverride
+    ? new Date(`${flags.dateOverride}T04:00:00Z`)
+    : new Date();
+  const dateInfo = getTaipeiDateInfo(targetDate);
   console.log(`📅 今日日期：${dateInfo.dateStr}（${dateInfo.weekdayZh}，${dateInfo.season}）`);
+
+  const occasion = detectSpecialOccasion(dateInfo.dateStr);
+  if (occasion) {
+    console.log(`🏮 偵測到特別日子：${occasion.nameZh}（${occasion.kindZh}）→ 將自動匹配對應節氣／節日媒材！`);
+  }
 
   const weather = await fetchWeather(config.weatherLat, config.weatherLon, config.weatherCity);
   console.log(
@@ -44,7 +53,7 @@ async function main() {
   const history = loadHistory(config.historyPath);
   const greetingText = resolveGreetingText({
     greetingMode: config.greetingMode,
-    customText: flags.customText,
+    customText: flags.customText || (occasion?.suggestedGreeting && config.greetingMode === "contextual" ? occasion.suggestedGreeting : null),
     dateInfo,
     weather,
   });
@@ -59,6 +68,7 @@ async function main() {
     shouldTriggerWildcard(history, {
       forcedWildcard: flags.wildcard,
       forcedStyleId: flags.styleId,
+      occasion,
       wildcardEnabled: config.wildcardEnabled,
     });
 
@@ -91,11 +101,13 @@ async function main() {
   if (!brief) {
     const selected = selectStyleAndCarrier(history, {
       forcedStyleId: flags.styleId,
+      preferredMediums: occasion?.preferredMediums || null,
+      preferredCarriers: occasion?.preferredCarriers || null,
     });
     style = selected.style;
     carrier = selected.carrier;
     sceneSeed = selected.sceneSeed;
-    theme = selected.theme;
+    theme = occasion ? `occasion_${occasion.nameZh}` : selected.theme;
 
     console.log(`🎨 選定風格：${style.nameZh} [${style.mediumZh}] (${style.id})`);
     console.log(`🔍 文字載體：${carrier.nameZh} (${carrier.id})`);
@@ -109,6 +121,7 @@ async function main() {
         dateInfo,
         weather,
         greetingText,
+        occasion,
       });
       console.log("\n🧪 [DRY-RUN 模式] 未呼叫任何付費 API 或 LINE，預覽今日提示詞：\n");
       console.log("------------------------------------------------------------");
@@ -130,6 +143,7 @@ async function main() {
       dateInfo,
       weather,
       greetingText,
+      occasion,
       recentSummaries,
     });
   } else {
@@ -161,6 +175,7 @@ async function main() {
         weather,
         style,
         carrier,
+        occasion,
         brief,
       });
       console.log("🎉 LINE 提示詞推播成功！請打開 LINE 長按複製第二則訊息貼進 Gemini Pro App。");
