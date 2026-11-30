@@ -39,6 +39,7 @@ export function parseCliArgs(argv = process.argv.slice(2)) {
     wildcard: false,
     styleId: null,
     customText: null,
+    dateOverride: null,
     listStyles: false,
   };
 
@@ -50,7 +51,12 @@ export function parseCliArgs(argv = process.argv.slice(2)) {
     else if (arg === "--image-mode") flags.imageMode = true;
     else if (arg === "--wildcard") flags.wildcard = true;
     else if (arg === "--list-styles") flags.listStyles = true;
-    else if (arg === "--style" && argv[i + 1]) {
+    else if (arg === "--date" && argv[i + 1]) {
+      flags.dateOverride = argv[i + 1];
+      i += 1;
+    } else if (arg.startsWith("--date=")) {
+      flags.dateOverride = arg.slice("--date=".length);
+    } else if (arg === "--style" && argv[i + 1]) {
       flags.styleId = argv[i + 1];
       i += 1;
     } else if (arg.startsWith("--style=")) {
