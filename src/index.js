@@ -1,0 +1,210 @@
+import fs from "node:fs";
+import path from "node:path";
+import { getConfig, parseCliArgs } from "./config.js";
+import {
+  ADULT_STYLES,
+  loadHistory,
+  saveHistory,
+  selectStyleAndCarrier,
+} from "./styles.js";
+import { fetchWeather, getTaipeiDateInfo, resolveGreetingText } from "./context.js";
+import {
+  buildBaseImagePrompt,
+  draftCreativeBrief,
+  generateImage,
+  inspectImageQuality,
+} from "./gemini.js";
+import { uploadImage } from "./uploader.js";
+import { pushImageToLine, pushPromptToLine } from "./line.js";
+
+async function main() {
+  const flags = parseCliArgs();
+  const config = getConfig();
+
+  if (flags.listStyles) {
+    console.log("🎨 可用的 30+ 大人系質感風格列表：\n");
+    for (const style of ADULT_STYLES) {
+      console.log(`  - ${style.id.padEnd(25)} ${style.nameZh}`);
+    }
+    return;
+  }
+
+  const dateInfo = getTaipeiDateInfo();
+  console.log(`📅 今日日期：${dateInfo.dateStr}（${dateInfo.weekdayZh}，${dateInfo.season}）`);
+
+  const weather = await fetchWeather(config.weatherLat, config.weatherLon, config.weatherCity);
+  console.log(
+    `🌤️ ${weather.city}即時天氣：${weather.weatherZh}${
+      weather.tempC !== null ? `（${weather.tempC}°C）` : ""
+    }`
+  );
+
+  const history = loadHistory(config.historyPath);
+  const { style, carrier, sceneSeed } = selectStyleAndCarrier(history, {
+    forcedStyleId: flags.styleId,
+  });
+  const greetingText = resolveGreetingText({
+    greetingMode: config.greetingMode,
+    customText: flags.customText,
+    dateInfo,
+    weather,
+  });
+
+  console.log(`🎨 選定風格：${style.nameZh} (${style.id})`);
+  console.log(`🔍 文字載體：${carrier.nameZh} (${carrier.id})`);
+  console.log(`✍️ 融入文字：「${greetingText}」`);
+
+  if (flags.dryRun) {
+    const previewPrompt = buildBaseImagePrompt({
+      style,
+      carrier,
+      sceneSeed,
+      dateInfo,
+      weather,
+      greetingText,
+    });
+    console.log("\n🧪 [DRY-RUN 模式] 未呼叫任何付費 API 或 LINE，預覽今日提示詞：\n");
+    console.log("------------------------------------------------------------");
+    console.log(previewPrompt);
+    console.log("------------------------------------------------------------");
+    return;
+  }
+
+  if (!config.geminiApiKey) {
+    throw new Error("缺少 GEMINI_API_KEY，請先複製 .env.example 為 .env 並填入你的 Gemini API Key。");
+  }
+
+  // Stage 1: Creative Director LLM
+  console.log("\n🧠 Stage 1：AI 創意總監編寫今日分鏡與場景融入腳本...");
+  const recentSummaries = history.records
+    .slice(-7)
+    .map((r) => `${r.date}:${r.styleId}/${r.carrierId}`);
+  const brief = await draftCreativeBrief(config, {
+    style,
+    carrier,
+    sceneSeed,
+    dateInfo,
+    weather,
+    greetingText,
+    recentSummaries,
+  });
+  console.log(`   主題：${brief.sceneTitleZh}`);
+  console.log(`   彩蛋：${brief.captionZh}`);
+
+  const activeMode = flags.imageMode
+    ? "image"
+    : flags.promptOnly
+      ? "prompt"
+      : config.botMode;
+
+  if (activeMode === "prompt") {
+    console.log("\n📋 目前為「0 元提示詞推播模式（BOT_MODE=prompt）」");
+    if (flags.skipLine) {
+      console.log("⏭️ 已啟用 --skip-line，今日可直接貼入 Gemini Pro App 的提示詞如下：\n");
+      console.log(brief.imagePrompt);
+    } else {
+      console.log("📲 推播今日早安圖提示詞至你的 LINE 帳號（共 2 則氣泡，只計 1 則額度）...");
+      await pushPromptToLine({
+        channelAccessToken: config.lineChannelAccessToken,
+        targetId: config.lineTargetId,
+        dateInfo,
+        weather,
+        style,
+        carrier,
+        brief,
+      });
+      console.log("🎉 LINE 提示詞推播成功！請打開 LINE 長按複製第二則訊息貼進 Gemini Pro App。");
+    }
+
+    history.records.push({
+      date: dateInfo.dateStr,
+      mode: "prompt",
+      styleId: style.id,
+      carrierId: carrier.id,
+      greetingText,
+      sceneTitleZh: brief.sceneTitleZh,
+    });
+    saveHistory(config.historyPath, history);
+    console.log("📝 已更新防重複歷史紀錄（data/history.json）。");
+    return;
+  }
+
+  // Stage 2 + Stage 3: Generate image with optional VLM Quality Gate retries
+  let finalImage = null;
+  let qcResult = { passed: true, feedback: "" };
+  let currentPrompt = brief.imagePrompt;
+  const maxAttempts = config.vlmQcEnabled ? config.maxRetries + 1 : 1;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    console.log(`\n🖌️ Stage 2：生成早安圖（第 ${attempt}/${maxAttempts} 次，模型：${config.geminiImageModel}）...`);
+    const image = await generateImage(config, currentPrompt);
+    finalImage = image;
+
+    if (!config.vlmQcEnabled) break;
+
+    console.log("🔎 Stage 3：VLM 視覺質檢（檢查繁中筆畫 / 非標題融入 / 30+ 質感）...");
+    qcResult = await inspectImageQuality(config, image, greetingText, carrier);
+    if (qcResult.passed) {
+      console.log("✅ 質檢通過！");
+      break;
+    }
+
+    console.warn(
+      `⚠️ 第 ${attempt} 次質檢未完全過關（字準:${qcResult.textAccurate}, 融入:${qcResult.isDiegetic}, 質感:${qcResult.fitsAdultAesthetic}）`
+    );
+    if (qcResult.feedback) {
+      console.warn(`   修正建議：${qcResult.feedback}`);
+    }
+
+    if (attempt < maxAttempts) {
+      currentPrompt = `${brief.imagePrompt}\n\nCRITICAL FIX FOR RETRY: ${qcResult.feedback}`;
+    } else {
+      console.warn("⚠️ 已達最大重試次數，將使用最新產出圖片。");
+    }
+  }
+
+  // Save local output copy
+  fs.mkdirSync(config.outputDir, { recursive: true });
+  const filename = `${dateInfo.dateStr}_${style.id}.${finalImage.extension}`;
+  const localPath = path.join(config.outputDir, filename);
+  fs.writeFileSync(localPath, finalImage.buffer);
+  console.log(`\n💾 已儲存圖片至：${localPath}`);
+
+  // Upload & Push to LINE unless --skip-line
+  let uploadedUrl = null;
+  if (flags.skipLine) {
+    console.log("⏭️ 已啟用 --skip-line，略過圖床上傳與 LINE 推播。");
+  } else {
+    console.log(`\n☁️ 上傳圖片至公開 HTTPS 圖床（${config.imageHost}）...`);
+    const { originalUrl, previewUrl } = await uploadImage(config, finalImage, filename);
+    uploadedUrl = originalUrl;
+    console.log(`   圖片網址：${originalUrl}`);
+
+    console.log("\n📲 推播至 LINE 帳號...");
+    await pushImageToLine({
+      channelAccessToken: config.lineChannelAccessToken,
+      targetId: config.lineTargetId,
+      originalUrl,
+      previewUrl,
+      captionText: config.lineSendCaption ? brief.captionZh : "",
+    });
+    console.log("🎉 LINE 推播成功！");
+  }
+
+  // Update anti-repeat history
+  history.records.push({
+    date: dateInfo.dateStr,
+    styleId: style.id,
+    carrierId: carrier.id,
+    greetingText,
+    sceneTitleZh: brief.sceneTitleZh,
+    imageUrl: uploadedUrl,
+  });
+  saveHistory(config.historyPath, history);
+  console.log("📝 已更新防重複歷史紀錄（data/history.json）。");
+}
+
+main().catch((err) => {
+  console.error(`\n❌ 執行失敗：${err.message}`);
+  process.exit(1);
+});
