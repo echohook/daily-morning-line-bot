@@ -40,7 +40,7 @@ async function main() {
   );
 
   const history = loadHistory(config.historyPath);
-  const { style, carrier, sceneSeed } = selectStyleAndCarrier(history, {
+  const { style, carrier, sceneSeed, theme } = selectStyleAndCarrier(history, {
     forcedStyleId: flags.styleId,
   });
   const greetingText = resolveGreetingText({
@@ -50,7 +50,7 @@ async function main() {
     weather,
   });
 
-  console.log(`🎨 選定風格：${style.nameZh} (${style.id})`);
+  console.log(`🎨 選定風格：${style.nameZh} [${style.mediumZh}] (${style.id})`);
   console.log(`🔍 文字載體：${carrier.nameZh} (${carrier.id})`);
   console.log(`✍️ 融入文字：「${greetingText}」`);
 
@@ -119,6 +119,8 @@ async function main() {
     history.records.push({
       date: dateInfo.dateStr,
       mode: "prompt",
+      medium: style.medium,
+      theme,
       styleId: style.id,
       carrierId: carrier.id,
       greetingText,
@@ -194,6 +196,9 @@ async function main() {
   // Update anti-repeat history
   history.records.push({
     date: dateInfo.dateStr,
+    mode: "image",
+    medium: style.medium,
+    theme,
     styleId: style.id,
     carrierId: carrier.id,
     greetingText,
