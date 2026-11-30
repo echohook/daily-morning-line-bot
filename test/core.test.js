@@ -23,19 +23,33 @@ test("all styles and scene seeds reference valid diegetic carriers", () => {
   }
 });
 
-test("anti-repeat selector avoids the last 5 used styles", () => {
-  const recentFive = ADULT_STYLES.slice(0, 5).map((s, idx) => ({
-    date: `2026-11-0${idx + 1}`,
-    styleId: s.id,
-    carrierId: s.compatibleCarriers[0],
-  }));
-  const recentSet = new Set(recentFive.map((r) => r.styleId));
+test("5 consecutive days always produce 5 completely different visual mediums", () => {
+  const history = {
+    records: [
+      { date: "2026-11-30", styleId: "editorial_film_cafe", carrierId: "cafe_receipt_line" },
+      { date: "2026-11-30", styleId: "kinfolk_still_life", carrierId: "sunlit_wall_shadow" },
+    ],
+  };
 
-  for (let i = 0; i < 20; i += 1) {
-    const { style, carrier } = selectStyleAndCarrier({ records: recentFive });
-    assert.ok(!recentSet.has(style.id), `Should not pick recent style ${style.id}`);
-    assert.ok(style.compatibleCarriers.includes(carrier.id));
+  const pickedMediums = [];
+  for (let day = 1; day <= 5; day += 1) {
+    const pick = selectStyleAndCarrier(history);
+    // First run after two photo styles must NEVER be photo
+    if (day === 1) {
+      assert.notEqual(pick.style.medium, "photo");
+    }
+    pickedMediums.push(pick.style.medium);
+    history.records.push({
+      date: `2026-12-0${day}`,
+      medium: pick.style.medium,
+      theme: pick.theme,
+      styleId: pick.style.id,
+      carrierId: pick.carrier.id,
+    });
   }
+
+  // All 5 consecutive runs must use 5 distinct medium families!
+  assert.equal(new Set(pickedMediums).size, 5, `Expected 5 distinct mediums, got: ${pickedMediums.join(", ")}`);
 });
 
 test("forcedStyleId picks exact style and throws on invalid style", () => {
