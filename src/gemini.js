@@ -28,17 +28,22 @@ export function buildBaseImagePrompt({
   dateInfo,
   weather,
   greetingText,
+  occasion = null,
   qcFeedback = "",
 }) {
   const feedbackBlock = qcFeedback
     ? `\nCRITICAL REVISION FROM PREVIOUS ATTEMPT:\n${qcFeedback}\n`
     : "";
 
+  const sceneLine = occasion
+    ? `SPECIAL OCCASION (${occasion.nameZh} — ${occasion.kindZh}): ${occasion.visualCue}. Blend this seasonal/festive atmosphere seamlessly with the chosen art style (${style.nameZh}) and crisp morning mood (${weather.weatherCue}).`
+    : `SCENE: ${sceneSeed}. Atmospheric morning context: ${weather.weatherCue}, ${dateInfo.season} season, ${dateInfo.weekdayMood}.`;
+
   return [
     "Create a 1:1 square artwork designed as a refined, modern morning greeting for adults aged 30+.",
     "",
     `ART STYLE: ${style.artDirection}`,
-    `SCENE: ${sceneSeed}. Atmospheric morning context: ${weather.weatherCue}, ${dateInfo.season} season, ${dateInfo.weekdayMood}.`,
+    sceneLine,
     "",
     "DIEGETIC TEXT REQUIREMENT (CRITICAL):",
     `- Do NOT place any floating title, top header, poster banner, border text, speech bubble banner, or watermark anywhere on the image.`,
@@ -59,21 +64,38 @@ export function buildBaseImagePrompt({
  * Stage 1: Creative Director LLM — enriches scene details & crafts a bespoke image prompt.
  */
 export async function draftCreativeBrief(config, params) {
-  const { style, carrier, sceneSeed, dateInfo, weather, greetingText, recentSummaries = [] } =
-    params;
+  const {
+    style,
+    carrier,
+    sceneSeed,
+    dateInfo,
+    weather,
+    greetingText,
+    occasion = null,
+    recentSummaries = [],
+  } = params;
 
   const systemPrompt = `You are an award-winning art director for a modern morning art app aimed at sophisticated adults aged 30+ in Taiwan.
 Your job is to craft a fresh, original, non-cliché morning scene prompt where the exact Traditional Chinese greeting 「${greetingText}」 is naturally embedded into a physical object inside the scene (diegetic typography) — NEVER as a floating title or poster banner.
+${
+  occasion
+    ? `IMPORTANT: Today is ${occasion.nameZh} (${occasion.kindZh})! The artwork MUST tastefully embody the spirit, iconic seasonal foods/objects, and atmosphere of ${occasion.nameZh} rendered in the chosen art medium — elevated, artistic, and refined for adults 30+ (never tacky commercial holiday clipart!).`
+    : ""
+}
 Return valid JSON only with these keys:
 - "scene_title_zh": short evocative Traditional Chinese title (under 14 chars)
 - "caption_zh": one understated Traditional Chinese sentence noting today's style & where the greeting is hidden (no clichés, no boomer preachiness)
 - "image_prompt": detailed English prompt for a 1:1 square image generation model, explicitly enforcing the chosen art style, the physical text carrier, exact Traditional Chinese characters 「${greetingText}」, zero floating overlay text, and refined 30+ adult aesthetics.`;
 
+  const occasionLine = occasion
+    ? `SPECIAL HOLIDAY / SOLAR TERM TODAY: ${occasion.nameZh} (${occasion.kindZh}) — Visual Direction: ${occasion.visualCue}`
+    : `Scene Inspiration: ${sceneSeed}`;
+
   const userPrompt = `Today: ${dateInfo.dateStr} (${dateInfo.weekdayZh}, ${dateInfo.season})
 Mood: ${dateInfo.weekdayMood}
 Weather in ${weather.city}: ${weather.weatherZh}${weather.tempC !== null ? ` (${weather.tempC}°C)` : ""} — ${weather.weatherCue}
 Selected Art Style (${style.id}): ${style.artDirection}
-Scene Inspiration: ${sceneSeed}
+${occasionLine}
 Required Physical Text Carrier (${carrier.id}): ${carrier.promptInstruction}
 Exact Traditional Chinese Text to Embed: 「${greetingText}」
 Past 30 days history (MUST create a fresh visual variation, different subject/details from these): ${recentSummaries.length ? recentSummaries.join(" | ") : "None"}
