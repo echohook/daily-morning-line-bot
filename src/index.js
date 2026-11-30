@@ -6,11 +6,13 @@ import {
   loadHistory,
   saveHistory,
   selectStyleAndCarrier,
+  shouldTriggerWildcard,
 } from "./styles.js";
 import { fetchWeather, getTaipeiDateInfo, resolveGreetingText } from "./context.js";
 import {
   buildBaseImagePrompt,
   draftCreativeBrief,
+  draftWildcardBrief,
   generateImage,
   inspectImageQuality,
 } from "./gemini.js";
@@ -40,9 +42,6 @@ async function main() {
   );
 
   const history = loadHistory(config.historyPath);
-  const { style, carrier, sceneSeed, theme } = selectStyleAndCarrier(history, {
-    forcedStyleId: flags.styleId,
-  });
   const greetingText = resolveGreetingText({
     greetingMode: config.greetingMode,
     customText: flags.customText,
@@ -50,44 +49,95 @@ async function main() {
     weather,
   });
 
-  console.log(`🎨 選定風格：${style.nameZh} [${style.mediumZh}] (${style.id})`);
-  console.log(`🔍 文字載體：${carrier.nameZh} (${carrier.id})`);
-  console.log(`✍️ 融入文字：「${greetingText}」`);
+  const recentSummaries = history.records
+    .slice(-30)
+    .map((r) => `${r.date}: [${r.medium || r.styleId}] ${r.sceneTitleZh || r.styleId} (載體:${r.carrierId})`);
 
-  if (flags.dryRun) {
-    const previewPrompt = buildBaseImagePrompt({
+  const triggerWildcard =
+    !flags.dryRun &&
+    Boolean(config.geminiApiKey) &&
+    shouldTriggerWildcard(history, {
+      forcedWildcard: flags.wildcard,
+      forcedStyleId: flags.styleId,
+      wildcardEnabled: config.wildcardEnabled,
+    });
+
+  let style;
+  let carrier;
+  let sceneSeed;
+  let theme;
+  let brief;
+  let isWildcard = false;
+
+  if (triggerWildcard) {
+    console.log("✨ 今日觸發「AI 原創驚喜日（Wildcard Mode）」— 讀取近 30 天紀錄自由發明全新媒材！");
+    try {
+      const wildcardResult = await draftWildcardBrief(config, {
+        dateInfo,
+        weather,
+        greetingText,
+        recentSummaries,
+      });
+      style = wildcardResult.style;
+      carrier = wildcardResult.carrier;
+      theme = wildcardResult.theme;
+      brief = wildcardResult.brief;
+      isWildcard = true;
+    } catch (err) {
+      console.warn(`⚠️ Wildcard 原創日暫時無法連線（${err.message}），自動切換回 15 大媒材精選池`);
+    }
+  }
+
+  if (!brief) {
+    const selected = selectStyleAndCarrier(history, {
+      forcedStyleId: flags.styleId,
+    });
+    style = selected.style;
+    carrier = selected.carrier;
+    sceneSeed = selected.sceneSeed;
+    theme = selected.theme;
+
+    console.log(`🎨 選定風格：${style.nameZh} [${style.mediumZh}] (${style.id})`);
+    console.log(`🔍 文字載體：${carrier.nameZh} (${carrier.id})`);
+    console.log(`✍️ 融入文字：「${greetingText}」`);
+
+    if (flags.dryRun) {
+      const previewPrompt = buildBaseImagePrompt({
+        style,
+        carrier,
+        sceneSeed,
+        dateInfo,
+        weather,
+        greetingText,
+      });
+      console.log("\n🧪 [DRY-RUN 模式] 未呼叫任何付費 API 或 LINE，預覽今日提示詞：\n");
+      console.log("------------------------------------------------------------");
+      console.log(previewPrompt);
+      console.log("------------------------------------------------------------");
+      return;
+    }
+
+    if (!config.geminiApiKey) {
+      throw new Error("缺少 GEMINI_API_KEY，請先複製 .env.example 為 .env 並填入你的 Gemini API Key。");
+    }
+
+    // Stage 1: Creative Director LLM (with 30-day memory)
+    console.log("\n🧠 Stage 1：AI 創意總監參考近 30 天紀錄編寫今日分鏡與場景融入腳本...");
+    brief = await draftCreativeBrief(config, {
       style,
       carrier,
       sceneSeed,
       dateInfo,
       weather,
       greetingText,
+      recentSummaries,
     });
-    console.log("\n🧪 [DRY-RUN 模式] 未呼叫任何付費 API 或 LINE，預覽今日提示詞：\n");
-    console.log("------------------------------------------------------------");
-    console.log(previewPrompt);
-    console.log("------------------------------------------------------------");
-    return;
+  } else {
+    console.log(`🎨 原創風格：${style.nameZh} [${style.mediumZh}]`);
+    console.log(`🔍 原創載體：${carrier.nameZh}`);
+    console.log(`✍️ 融入文字：「${greetingText}」`);
   }
 
-  if (!config.geminiApiKey) {
-    throw new Error("缺少 GEMINI_API_KEY，請先複製 .env.example 為 .env 並填入你的 Gemini API Key。");
-  }
-
-  // Stage 1: Creative Director LLM
-  console.log("\n🧠 Stage 1：AI 創意總監編寫今日分鏡與場景融入腳本...");
-  const recentSummaries = history.records
-    .slice(-7)
-    .map((r) => `${r.date}:${r.styleId}/${r.carrierId}`);
-  const brief = await draftCreativeBrief(config, {
-    style,
-    carrier,
-    sceneSeed,
-    dateInfo,
-    weather,
-    greetingText,
-    recentSummaries,
-  });
   console.log(`   主題：${brief.sceneTitleZh}`);
   console.log(`   彩蛋：${brief.captionZh}`);
 
@@ -119,6 +169,7 @@ async function main() {
     history.records.push({
       date: dateInfo.dateStr,
       mode: "prompt",
+      isWildcard,
       medium: style.medium,
       theme,
       styleId: style.id,
@@ -197,6 +248,7 @@ async function main() {
   history.records.push({
     date: dateInfo.dateStr,
     mode: "image",
+    isWildcard,
     medium: style.medium,
     theme,
     styleId: style.id,
