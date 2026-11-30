@@ -36,6 +36,7 @@ export function parseCliArgs(argv = process.argv.slice(2)) {
     skipLine: false,
     promptOnly: false,
     imageMode: false,
+    wildcard: false,
     styleId: null,
     customText: null,
     listStyles: false,
@@ -47,6 +48,7 @@ export function parseCliArgs(argv = process.argv.slice(2)) {
     else if (arg === "--skip-line") flags.skipLine = true;
     else if (arg === "--prompt-only") flags.promptOnly = true;
     else if (arg === "--image-mode") flags.imageMode = true;
+    else if (arg === "--wildcard") flags.wildcard = true;
     else if (arg === "--list-styles") flags.listStyles = true;
     else if (arg === "--style" && argv[i + 1]) {
       flags.styleId = argv[i + 1];
@@ -90,6 +92,7 @@ export function getConfig() {
     weatherLat: Number.parseFloat(process.env.WEATHER_LAT || "25.0330"),
     weatherLon: Number.parseFloat(process.env.WEATHER_LON || "121.5654"),
     greetingMode: (process.env.GREETING_MODE || "simple").toLowerCase(),
+    wildcardEnabled: (process.env.WILDCARD_ENABLED || "true").toLowerCase() !== "false",
 
     historyPath: path.join(ROOT_DIR, "data", "history.json"),
     outputDir: path.join(ROOT_DIR, "output"),
