@@ -51,6 +51,13 @@ async function main() {
   );
 
   const history = loadHistory(config.historyPath);
+  if (flags.skipIfDoneToday && history.records.some((r) => r.date === dateInfo.dateStr)) {
+    console.log(
+      `✅ 今日 (${dateInfo.dateStr}) 已有完成紀錄（桌機 08:30 已成功送出成品圖），雲端備援自動略過！`
+    );
+    return;
+  }
+
   const greetingText = resolveGreetingText({
     greetingMode: config.greetingMode,
     customText: flags.customText || (occasion?.suggestedGreeting && config.greetingMode === "contextual" ? occasion.suggestedGreeting : null),
