@@ -38,6 +38,19 @@
       "greetingText": "早安",
       "sceneTitleZh": "手工羊毛氈／毛線鉤織微縮攝影",
       "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/2026-11-30_needle_felt_crochet.jpg"
+    },
+    {
+      "date": "2026-12-01",
+      "mode": "image",
+      "source": "desktop_local",
+      "isWildcard": false,
+      "medium": "risograph_comic",
+      "theme": "everyday_humor",
+      "styleId": "risograph_indie_comic",
+      "carrierId": "foggy_window_condensation",
+      "greetingText": "早安",
+      "sceneTitleZh": "日系雜誌感獨立漫畫 × Risograph 孔版印刷",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/2026-12-01_risograph_indie_comic.jpg"
     }
   ]
 }
