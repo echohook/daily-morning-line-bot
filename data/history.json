@@ -51,6 +51,17 @@
       "greetingText": "早安",
       "sceneTitleZh": "日系雜誌感獨立漫畫 × Risograph 孔版印刷",
       "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/2026-12-01_risograph_indie_comic.jpg"
+    },
+    {
+      "date": "2026-12-02",
+      "mode": "prompt",
+      "isWildcard": true,
+      "medium": "wildcard_coffee_bean_calligraphy",
+      "theme": "wildcard_original",
+      "styleId": "wildcard_coffee_bean_calligraphy",
+      "carrierId": "wildcard_carrier_coffee_bean_calligraphy",
+      "greetingText": "早安",
+      "sceneTitleZh": "靜心醇香"
     }
   ]
 }
