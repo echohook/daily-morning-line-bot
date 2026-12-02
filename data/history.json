@@ -62,6 +62,19 @@
       "carrierId": "wildcard_carrier_coffee_bean_calligraphy",
       "greetingText": "早安",
       "sceneTitleZh": "靜心醇香"
+    },
+    {
+      "date": "2026-12-02",
+      "mode": "image",
+      "source": "desktop_local",
+      "isWildcard": false,
+      "medium": "textile_papercut",
+      "theme": "plants_home",
+      "styleId": "embroidery_papercut",
+      "carrierId": "papercut_cutout_letters",
+      "greetingText": "早安",
+      "sceneTitleZh": "手工亞麻刺繡／立體紙雕光影盒",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/2026-12-02_embroidery_papercut.jpg"
     }
   ]
 }
