@@ -37,7 +37,9 @@ async function main() {
   const dateInfo = getTaipeiDateInfo(targetDate);
   const history = await syncHistoryFromGitHub(config.historyPath, repo);
 
-  const alreadyDone = history.records.some((r) => r.date === dateInfo.dateStr);
+  const alreadyDone = history.records.some(
+    (r) => r.date === dateInfo.dateStr && r.mode === "image"
+  );
   if (alreadyDone && !force) {
     console.log(
       JSON.stringify(
