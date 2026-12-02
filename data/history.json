@@ -75,6 +75,17 @@
       "greetingText": "早安",
       "sceneTitleZh": "手工亞麻刺繡／立體紙雕光影盒",
       "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/2026-12-02_embroidery_papercut.jpg"
+    },
+    {
+      "date": "2026-12-03",
+      "mode": "prompt",
+      "isWildcard": false,
+      "medium": "anime_cel",
+      "theme": "commute_city",
+      "styleId": "anime_90s_cel",
+      "carrierId": "station_led_sign",
+      "greetingText": "早安",
+      "sceneTitleZh": "晨霧海線列車"
     }
   ]
 }
