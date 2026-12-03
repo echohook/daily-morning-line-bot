@@ -8,6 +8,7 @@ import {
   selectStyleAndCarrier,
   shouldTriggerWildcard,
 } from "./styles.js";
+import { loadBuffer, saveBuffer } from "./buffer.js";
 import { fetchWeather, getTaipeiDateInfo, resolveGreetingText } from "./context.js";
 import { detectSpecialOccasion } from "./holidays.js";
 import {
@@ -38,6 +39,162 @@ async function main() {
   const dateInfo = getTaipeiDateInfo(targetDate);
   console.log(`📅 今日日期：${dateInfo.dateStr}（${dateInfo.weekdayZh}，${dateInfo.season}）`);
 
+  const isGitHubActions = process.env.GITHUB_ACTIONS === "true";
+  const isScheduledEvent = process.env.GITHUB_EVENT_NAME === "schedule";
+
+  // Guardrail 1: Block any legacy/rogue cloud cron firing before 08:40 Taipei time (e.g. 06:00 AM)
+  if (isGitHubActions && isScheduledEvent && !flags.dateOverride) {
+    const taipeiMinutes = dateInfo.hour * 60 + dateInfo.minute;
+    if (taipeiMinutes < 8 * 60 + 40) {
+      const hh = String(dateInfo.hour).padStart(2, "0");
+      const mm = String(dateInfo.minute).padStart(2, "0");
+      console.log(
+        `⏭️ 攔截到早於 08:45 的舊雲端排程觸發（目前台北時間 ${hh}:${mm}），直接略過不發送任何訊息！`
+      );
+      return;
+    }
+  }
+
+  let history = loadHistory(config.historyPath);
+  if (isGitHubActions && config.githubRepository) {
+    try {
+      const rawHistoryUrl = `https://raw.githubusercontent.com/${config.githubRepository}/${
+        config.githubBranch || "main"
+      }/data/history.json?t=${Date.now()}`;
+      const res = await fetch(rawHistoryUrl, { signal: AbortSignal.timeout(8000) });
+      if (res.ok) {
+        const remoteHistory = await res.json();
+        if (Array.isArray(remoteHistory?.records)) {
+          history = remoteHistory;
+        }
+      }
+    } catch {
+      // Keep local checked-out history if fetch fails
+    }
+  }
+
+  if (
+    (flags.skipIfDoneToday || isGitHubActions) &&
+    !flags.dryRun &&
+    history.records.some((r) => r.date === dateInfo.dateStr && r.mode === "image")
+  ) {
+    console.log(
+      `✅ 今日 (${dateInfo.dateStr}) 已有成品早安圖完成紀錄（桌機已送出），雲端備援自動略過！`
+    );
+    return;
+  }
+
+  // Cloud Buffer Fallback: On weekends/holidays/leave days when PC is off, pop 1 pre-verified image from data/buffer.json!
+  if (isGitHubActions && !flags.dryRun && !flags.promptOnly) {
+    let buffer = loadBuffer(config.bufferPath);
+    let bufferSha = null;
+    const repo = config.githubRepository;
+    const branch = config.githubBranch || "main";
+    const ghHeaders = config.githubToken
+      ? {
+          Authorization: `Bearer ${config.githubToken}`,
+          Accept: "application/vnd.github+json",
+          "Content-Type": "application/json",
+          "X-GitHub-Api-Version": "2022-11-28",
+        }
+      : null;
+
+    if (repo && ghHeaders) {
+      try {
+        const bufApiUrl = `https://api.github.com/repos/${repo}/contents/data/buffer.json?ref=${encodeURIComponent(
+          branch
+        )}`;
+        const getBufRes = await fetch(bufApiUrl, {
+          headers: ghHeaders,
+          signal: AbortSignal.timeout(12000),
+        });
+        if (getBufRes.ok) {
+          const existingBuf = await getBufRes.json();
+          bufferSha = existingBuf.sha;
+          const decodedBuf = JSON.parse(
+            Buffer.from(existingBuf.content, "base64").toString("utf8")
+          );
+          if (Array.isArray(decodedBuf?.items)) {
+            buffer = decodedBuf;
+          }
+        }
+      } catch {
+        // Fallback to checked-out buffer.json
+      }
+    }
+
+    if (buffer.items.length > 0) {
+      const item = buffer.items.shift();
+      console.log(
+        `🎁 桌機今日未開機，啟動「預存成品早安圖彈藥庫」代發：${item.styleNameZh}（剩餘庫存：${buffer.items.length} 張）`
+      );
+
+      if (!flags.skipLine) {
+        const captionText = config.lineSendCaption
+          ? `🎨 ${item.styleNameZh}｜彩蛋：${item.carrierNameZh}`
+          : "";
+        await pushImageToLine({
+          channelAccessToken: config.lineChannelAccessToken,
+          targetId: config.lineTargetId,
+          originalUrl: item.imageUrl,
+          previewUrl: item.imageUrl,
+          captionText,
+        });
+        console.log("🎉 雲端代發預存成品早安圖至 LINE 成功！");
+      }
+
+      if (repo && ghHeaders) {
+        const bufPutUrl = `https://api.github.com/repos/${repo}/contents/data/buffer.json`;
+        const normalizedBuf = {
+          targetSize: buffer.targetSize || 5,
+          items: buffer.items,
+        };
+        const putBufRes = await fetch(bufPutUrl, {
+          method: "PUT",
+          headers: ghHeaders,
+          body: JSON.stringify({
+            message: `chore: pop 1 buffered morning artwork for ${dateInfo.dateStr} (${buffer.items.length} left)`,
+            content: Buffer.from(JSON.stringify(normalizedBuf, null, 2) + "\n", "utf8").toString(
+              "base64"
+            ),
+            branch,
+            ...(bufferSha ? { sha: bufferSha } : {}),
+          }),
+          signal: AbortSignal.timeout(15000),
+        });
+        if (!putBufRes.ok) {
+          console.warn(`⚠️ 更新遠端 data/buffer.json 失敗 HTTP ${putBufRes.status}`);
+        }
+      } else {
+        saveBuffer(config.bufferPath, buffer);
+      }
+
+      history.records.push({
+        date: dateInfo.dateStr,
+        mode: "image",
+        source: "cloud_buffer",
+        isWildcard: false,
+        medium: item.medium,
+        theme: item.theme,
+        styleId: item.styleId,
+        carrierId: item.carrierId,
+        greetingText: item.greetingText || "早安",
+        sceneTitleZh: item.styleNameZh,
+        imageUrl: item.imageUrl,
+      });
+      saveHistory(config.historyPath, history);
+      console.log("📝 已更新防重複歷史紀錄（data/history.json）。");
+      return;
+    }
+
+    if (config.botMode !== "image" && !flags.imageMode) {
+      console.log(
+        "⚠️ 預存成品早安圖庫目前已用盡（0 張），且已停用英文提示詞推播；下次桌機開機時將自動補滿圖庫！"
+      );
+      return;
+    }
+  }
+
   const occasion = detectSpecialOccasion(dateInfo.dateStr);
   if (occasion) {
     console.log(`🏮 偵測到特別日子：${occasion.nameZh}（${occasion.kindZh}）→ 將自動匹配對應節氣／節日媒材！`);
@@ -49,14 +206,6 @@ async function main() {
       weather.tempC !== null ? `（${weather.tempC}°C）` : ""
     }`
   );
-
-  const history = loadHistory(config.historyPath);
-  if (flags.skipIfDoneToday && history.records.some((r) => r.date === dateInfo.dateStr)) {
-    console.log(
-      `✅ 今日 (${dateInfo.dateStr}) 已有完成紀錄（桌機 08:30 已成功送出成品圖），雲端備援自動略過！`
-    );
-    return;
-  }
 
   const greetingText = resolveGreetingText({
     greetingMode: config.greetingMode,
