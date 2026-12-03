@@ -103,6 +103,7 @@ export function getConfig() {
     wildcardEnabled: (process.env.WILDCARD_ENABLED || "true").toLowerCase() !== "false",
 
     historyPath: path.join(ROOT_DIR, "data", "history.json"),
+    bufferPath: path.join(ROOT_DIR, "data", "buffer.json"),
     outputDir: path.join(ROOT_DIR, "output"),
   };
 }
