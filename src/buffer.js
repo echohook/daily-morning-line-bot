@@ -1,0 +1,128 @@
+import fs from "node:fs";
+import path from "node:path";
+import { selectStyleAndCarrier } from "./styles.js";
+
+export const BUFFER_TARGET_SIZE = 5;
+
+export function loadBuffer(bufferPath) {
+  try {
+    if (!fs.existsSync(bufferPath)) {
+      return { targetSize: BUFFER_TARGET_SIZE, items: [] };
+    }
+    const parsed = JSON.parse(fs.readFileSync(bufferPath, "utf8"));
+    if (Array.isArray(parsed?.items)) {
+      return {
+        targetSize: parsed.targetSize || BUFFER_TARGET_SIZE,
+        items: parsed.items,
+      };
+    }
+  } catch {
+    // Return empty buffer if missing or malformed
+  }
+  return { targetSize: BUFFER_TARGET_SIZE, items: [] };
+}
+
+export function saveBuffer(bufferPath, bufferData) {
+  const dir = path.dirname(bufferPath);
+  fs.mkdirSync(dir, { recursive: true });
+  const normalized = {
+    targetSize: bufferData?.targetSize || BUFFER_TARGET_SIZE,
+    items: Array.isArray(bufferData?.items) ? bufferData.items : [],
+  };
+  fs.writeFileSync(bufferPath, JSON.stringify(normalized, null, 2) + "\n", "utf8");
+}
+
+/**
+ * Build a weekday-agnostic ("evergreen") morning image prompt so a buffered artwork
+ * feels completely natural whether popped on a Saturday, Sunday, national holiday, or leave day.
+ */
+export function buildEvergreenBufferPrompt({
+  style,
+  carrier,
+  sceneSeed,
+  season = "winter",
+  greetingText = "早安",
+}) {
+  return [
+    "Create a 1:1 square artwork designed as a refined, modern morning greeting for adults aged 30+.",
+    "",
+    `ART STYLE: ${style.artDirection}`,
+    `SCENE: ${sceneSeed}. Atmospheric morning context: warm crisp golden morning sunlight, ${season} season, unhurried peaceful morning atmosphere, cozy uplifting start to the day.`,
+    "",
+    "DIEGETIC TEXT REQUIREMENT (CRITICAL):",
+    "- Do NOT place any floating title, top header, poster banner, border text, speech bubble banner, or watermark anywhere on the image.",
+    `- The ONLY text in the entire image must be the exact Traditional Chinese characters 「${greetingText}」.`,
+    `- Physical text placement: 「${greetingText}」 is ${carrier.promptInstruction}.`,
+    `- The characters 「${greetingText}」 must strictly follow the physical perspective, material texture, lighting, and shadow of that object while remaining 100% accurate in Traditional Chinese strokes and effortlessly readable.`,
+    "",
+    "ANTI-CLICHÉ GUARDRAILS:",
+    "- Strictly NO cliché scenic sunrise/lotus/flower-field greeting card backgrounds.",
+    "- Strictly NO childish kawaii cartoon look, NO glowing neon bevel text, NO motivational quote overlays.",
+  ].join("\n");
+}
+
+/**
+ * Plan `count` non-repeating buffer artworks, avoiding mediums/themes/carriers from both
+ * recent sent history AND items already queued in the buffer (plus any today's active plan).
+ */
+export function planBufferTopUps({
+  history,
+  buffer,
+  extraRecentRecords = [],
+  season = "winter",
+  count = 1,
+}) {
+  const virtualRecords = [
+    ...(history?.records || []),
+    ...(buffer?.items || []).map((item) => ({
+      medium: item.medium,
+      theme: item.theme,
+      styleId: item.styleId,
+      carrierId: item.carrierId,
+    })),
+    ...extraRecentRecords,
+  ];
+
+  const plans = [];
+  for (let i = 0; i < count; i += 1) {
+    const { style, carrier, sceneSeed, theme } = selectStyleAndCarrier({
+      records: virtualRecords,
+    });
+    const greetingText = "早安";
+    const slotIndex = i + 1;
+    const imagePrompt = buildEvergreenBufferPrompt({
+      style,
+      carrier,
+      sceneSeed,
+      season,
+      greetingText,
+    });
+
+    plans.push({
+      slotIndex,
+      stagedFileName: `buffer_artwork_${slotIndex}.jpg`,
+      style: {
+        id: style.id,
+        medium: style.medium,
+        mediumZh: style.mediumZh,
+        nameZh: style.nameZh,
+      },
+      carrier: {
+        id: carrier.id,
+        nameZh: carrier.nameZh,
+      },
+      theme,
+      greetingText,
+      imagePrompt,
+    });
+
+    virtualRecords.push({
+      medium: style.medium,
+      theme,
+      styleId: style.id,
+      carrierId: carrier.id,
+    });
+  }
+
+  return plans;
+}
