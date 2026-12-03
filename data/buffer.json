@@ -1,0 +1,65 @@
+{
+  "targetSize": 5,
+  "items": [
+    {
+      "id": "buf_1796261589790_s1_cozy_pixel_art",
+      "createdAt": "2026-12-03",
+      "medium": "pixel_art",
+      "theme": "plants_home",
+      "styleId": "cozy_pixel_art",
+      "styleNameZh": "精緻 16-bit 溫暖晨間像素藝術（Pixel Art）",
+      "carrierId": "wooden_shop_sign",
+      "carrierNameZh": "溫潤木頭小招牌／木牌",
+      "greetingText": "早安",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1796261589790_s1_cozy_pixel_art.jpg"
+    },
+    {
+      "id": "buf_1796261594208_s2_ceramic_pottery_art",
+      "createdAt": "2026-12-03",
+      "medium": "ceramic_craft",
+      "theme": "food_craft",
+      "styleId": "ceramic_pottery_art",
+      "styleNameZh": "手工陶藝／青花釉下彩微距美學",
+      "carrierId": "terrazzo_ceramic_cup",
+      "carrierNameZh": "手工陶瓷杯釉下彩字",
+      "greetingText": "早安",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1796261594208_s2_ceramic_pottery_art.jpg"
+    },
+    {
+      "id": "buf_1796261597767_s3_new_yorker_cartoon",
+      "createdAt": "2026-12-03",
+      "medium": "ink_cartoon",
+      "theme": "everyday_humor",
+      "styleId": "new_yorker_cartoon",
+      "styleNameZh": "《紐約客》雜誌風格鋼筆單格幽默漫畫",
+      "carrierId": "desk_sticky_note",
+      "carrierNameZh": "書桌／機器旁的柔和便利貼",
+      "greetingText": "早安",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1796261597767_s3_new_yorker_cartoon.jpg"
+    },
+    {
+      "id": "buf_1796261606223_s4_tilt_shift_city",
+      "createdAt": "2026-12-03",
+      "medium": "tilt_shift",
+      "theme": "urban_architecture",
+      "styleId": "tilt_shift_city",
+      "styleNameZh": "移軸微縮城市攝影（Tilt-Shift Miniature）",
+      "carrierId": "rooftop_painted_sign",
+      "carrierNameZh": "微縮建築屋頂／街角復古塗漆看板",
+      "greetingText": "早安",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1796261606223_s4_tilt_shift_city.jpg"
+    },
+    {
+      "id": "buf_1796261614186_s5_brick_miniature",
+      "createdAt": "2026-12-03",
+      "medium": "brick_build",
+      "theme": "plants_home",
+      "styleId": "brick_miniature",
+      "styleNameZh": "精緻大人系積木微縮建築場景",
+      "carrierId": "brick_tile_sign",
+      "carrierNameZh": "積木平滑印刷招牌磚",
+      "greetingText": "早安",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1796261614186_s5_brick_miniature.jpg"
+    }
+  ]
+}
