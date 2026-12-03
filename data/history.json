@@ -86,6 +86,19 @@
       "carrierId": "station_led_sign",
       "greetingText": "早安",
       "sceneTitleZh": "晨霧海線列車"
+    },
+    {
+      "date": "2026-12-03",
+      "mode": "image",
+      "source": "desktop_local",
+      "isWildcard": false,
+      "medium": "woodblock_print",
+      "theme": "animal_wit",
+      "styleId": "woodblock_modern_ukiyo",
+      "carrierId": "wooden_shop_sign",
+      "greetingText": "早安",
+      "sceneTitleZh": "現代浮世繪木刻版畫 × 都市晨間",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/2026-12-03_woodblock_modern_ukiyo.jpg"
     }
   ]
 }
