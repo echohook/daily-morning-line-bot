@@ -32,6 +32,9 @@ export function getTaipeiDateInfo(now = new Date()) {
     month: "2-digit",
     day: "2-digit",
     weekday: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
   });
   const parts = Object.fromEntries(
     formatter.formatToParts(now).map((p) => [p.type, p.value])
@@ -40,6 +43,8 @@ export function getTaipeiDateInfo(now = new Date()) {
   const dayIndex = weekdayMap[parts.weekday] ?? now.getDay();
   const dateStr = `${parts.year}-${parts.month}-${parts.day}`;
   const month = Number.parseInt(parts.month, 10);
+  const hour = Number.parseInt(parts.hour || "0", 10);
+  const minute = Number.parseInt(parts.minute || "0", 10);
 
   let season = "spring";
   if (month >= 6 && month <= 8) season = "summer";
@@ -49,6 +54,8 @@ export function getTaipeiDateInfo(now = new Date()) {
   return {
     dateStr,
     dayIndex,
+    hour,
+    minute,
     weekdayZh: WEEKDAY_MOODS[dayIndex].zh,
     weekdayMood: WEEKDAY_MOODS[dayIndex].mood,
     season,
