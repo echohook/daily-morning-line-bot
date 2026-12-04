@@ -2,18 +2,6 @@
   "targetSize": 5,
   "items": [
     {
-      "id": "buf_1796261589790_s1_cozy_pixel_art",
-      "createdAt": "2026-12-03",
-      "medium": "pixel_art",
-      "theme": "plants_home",
-      "styleId": "cozy_pixel_art",
-      "styleNameZh": "精緻 16-bit 溫暖晨間像素藝術（Pixel Art）",
-      "carrierId": "wooden_shop_sign",
-      "carrierNameZh": "溫潤木頭小招牌／木牌",
-      "greetingText": "早安",
-      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1796261589790_s1_cozy_pixel_art.jpg"
-    },
-    {
       "id": "buf_1796261594208_s2_ceramic_pottery_art",
       "createdAt": "2026-12-03",
       "medium": "ceramic_craft",
