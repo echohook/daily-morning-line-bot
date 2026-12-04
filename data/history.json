@@ -99,6 +99,19 @@
       "greetingText": "早安",
       "sceneTitleZh": "現代浮世繪木刻版畫 × 都市晨間",
       "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/2026-12-03_woodblock_modern_ukiyo.jpg"
+    },
+    {
+      "date": "2026-12-04",
+      "mode": "image",
+      "source": "cloud_buffer",
+      "isWildcard": false,
+      "medium": "pixel_art",
+      "theme": "plants_home",
+      "styleId": "cozy_pixel_art",
+      "carrierId": "wooden_shop_sign",
+      "greetingText": "早安",
+      "sceneTitleZh": "精緻 16-bit 溫暖晨間像素藝術（Pixel Art）",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1796261589790_s1_cozy_pixel_art.jpg"
     }
   ]
 }
