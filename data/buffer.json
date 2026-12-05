@@ -2,18 +2,6 @@
   "targetSize": 5,
   "items": [
     {
-      "id": "buf_1796261594208_s2_ceramic_pottery_art",
-      "createdAt": "2026-12-03",
-      "medium": "ceramic_craft",
-      "theme": "food_craft",
-      "styleId": "ceramic_pottery_art",
-      "styleNameZh": "手工陶藝／青花釉下彩微距美學",
-      "carrierId": "terrazzo_ceramic_cup",
-      "carrierNameZh": "手工陶瓷杯釉下彩字",
-      "greetingText": "早安",
-      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1796261594208_s2_ceramic_pottery_art.jpg"
-    },
-    {
       "id": "buf_1796261597767_s3_new_yorker_cartoon",
       "createdAt": "2026-12-03",
       "medium": "ink_cartoon",
