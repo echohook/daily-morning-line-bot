@@ -112,6 +112,19 @@
       "greetingText": "早安",
       "sceneTitleZh": "精緻 16-bit 溫暖晨間像素藝術（Pixel Art）",
       "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1796261589790_s1_cozy_pixel_art.jpg"
+    },
+    {
+      "date": "2026-12-05",
+      "mode": "image",
+      "source": "cloud_buffer",
+      "isWildcard": false,
+      "medium": "ceramic_craft",
+      "theme": "food_craft",
+      "styleId": "ceramic_pottery_art",
+      "carrierId": "terrazzo_ceramic_cup",
+      "greetingText": "早安",
+      "sceneTitleZh": "手工陶藝／青花釉下彩微距美學",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1796261594208_s2_ceramic_pottery_art.jpg"
     }
   ]
 }
