@@ -12,18 +12,18 @@ export const ADULT_STYLES = [
     mediumZh: "35mm 底片攝影",
     nameZh: "35mm 底片街角晨光攝影",
     artDirection:
-      "Authentic 35mm Kodak Portra 400 film photography, Japanese lifestyle magazine editorial aesthetic (Kinfolk / POPEYE / BRUTUS), subtle film grain, golden morning sunlight casting delicate foliage shadows across glass and wood, refined understated tones.",
+      "Authentic 35mm Kodak Portra 400 film photography, Japanese lifestyle magazine editorial aesthetic (Kinfolk / POPEYE / BRUTUS), subtle film grain, golden morning sunlight casting delicate foliage shadows across glass and wood, refined understated tones paired with dry deadpan observational humor.",
     sceneSeeds: [
       {
         theme: "urban_architecture",
         scene:
-          "street-level view looking through the sunlit glass window of a quiet Tokyo or Taipei indie coffee shop as a barista pours steaming pour-over coffee inside",
+          "street-level view looking through the sunlit glass window of a quiet Tokyo or Taipei indie coffee shop where a solemn French bulldog wearing a tiny knitted vest sits upright on a wooden barstool beside an untouched espresso, staring judgmentally out at rushing commuters like a weary executive after an early board meeting",
         carriers: ["cafe_window_paint_marker", "sunlit_counter_shadow"],
       },
       {
         theme: "plants_home",
         scene:
-          "early morning sunlight filtering through vintage Taiwanese decorative iron window grilles onto a warm terrazzo windowsill with potted ferns and a handmade ceramic teacup",
+          "early morning sunlight filtering through vintage Taiwanese decorative iron window grilles onto a warm terrazzo windowsill where a plump calico cat lies dramatically sprawled flat on its back across a sunlit newspaper with utterly blank eyes, ignoring a handmade ceramic teacup and potted ferns beside it",
         carriers: ["terrazzo_ceramic_cup", "desk_sticky_note"],
       },
     ],
@@ -51,7 +51,7 @@ export const ADULT_STYLES = [
       {
         theme: "animal_wit",
         scene:
-          "a solemn, exhausted Shiba Inu in a vintage tailored wool coat sitting at an antique wooden desk in morning window light beside a small aged cream letter card and brass spectacles",
+          "a solemn 17th-century nobleman Shiba Inu in a tailored wool coat and brass spectacles sitting dramatically at an antique wooden desk in Rembrandt window light, resting its chin heavily on a stack of unopened morning letters beside a small aged cream card as if contemplating the meaning of waking up early",
         carriers: ["vintage_handwritten_note", "antique_book_cover"],
       },
     ],
@@ -67,18 +67,18 @@ export const ADULT_STYLES = [
     mediumZh: "手工黏土微縮",
     nameZh: "手工黏土微縮定格攝影",
     artDirection:
-      "Handcrafted miniature stop-motion claymation diorama photography (inspired by Japanese miniature craft and Aardman stop-motion), visible tactile fingerprint textures on polymer clay, warm morning natural window light, macro lens shallow depth of field, cozy high-craft tactile charm.",
+      "Handcrafted miniature stop-motion claymation diorama photography (inspired by Japanese miniature craft and Aardman stop-motion), visible tactile fingerprint textures on polymer clay, warm morning natural window light, macro lens shallow depth of field, deadpan tactile visual wit.",
     sceneSeeds: [
       {
         theme: "food_craft",
         scene:
-          "two tiny handcrafted clay bear figures in striped morning pajamas standing on a ceramic plate with a thick golden slice of Japanese shokupan toast and a tiny jar of ruby-red strawberry jam",
+          "two tiny handcrafted polymer-clay bear figures in striped morning pajamas looking utterly solemn like mountain climbers as they heroically push an oversized roasted coffee bean up a steep golden slice of Japanese shokupan toast on a ceramic plate beside a tiny jar of ruby-red strawberry jam",
         carriers: ["toast_strawberry_jam", "toast_scorch_mark"],
       },
       {
         theme: "animal_wit",
         scene:
-          "a tiny handmade polymer-clay dachshund wearing miniature round glasses sitting on a wooden kitchen counter beside a freshly toasted baguette slice and a tiny yellow sticky note",
+          "a tiny handmade polymer-clay dachshund wearing miniature round spectacles and a lopsided bathrobe sitting wide-eyed on a wooden kitchen counter, solemnly trying to prop its sleepy eyelids open beside a freshly toasted baguette slice and a tiny yellow sticky note",
         carriers: ["miniature_sticky_note", "toast_scorch_mark"],
       },
     ],
@@ -99,13 +99,13 @@ export const ADULT_STYLES = [
       {
         theme: "everyday_humor",
         scene:
-          "a cozy slightly messy apartment bedroom where a sleepy adult is rolled up like a burrito in a duvet reaching lazily for a ringing vintage alarm clock while a smug tuxedo cat sits by the misty sunlit window",
+          "a cozy slightly messy apartment bedroom where a sleepy adult is rolled tightly like a sushi burrito in a duvet reaching one dramatic arm toward a ringing vintage alarm clock while a smug tuxedo cat watches judgmentally from the misty sunlit window",
         carriers: ["foggy_window_condensation", "desk_sticky_note"],
       },
       {
         theme: "everyday_humor",
         scene:
-          "a quiet morning home-office desk bathed in golden diagonal light where a half-awake adult stares blankly at a laptop screen next to a vintage wooden flip desk calendar",
+          "a quiet morning home-office desk bathed in golden diagonal light where a half-awake adult absent-mindedly starts pouring steaming coffee onto the bottom of an upside-down ceramic mug while a deadpan potted cactus and a vintage wooden flip desk calendar witness the tragedy",
         carriers: ["flip_desk_calendar", "desk_sticky_note"],
       },
     ],
@@ -126,7 +126,7 @@ export const ADULT_STYLES = [
       {
         theme: "commute_city",
         scene:
-          "an elevated city commuter platform at 7:45 AM where a dignified gentleman-dog in a trench coat checks his wristwatch while holding a folded morning newspaper",
+          "an elevated city commuter platform at 7:45 AM where a dignified gentleman-dog in a trench coat checks his wristwatch with raised eyebrows while holding a folded morning newspaper, surrounded by equally groggy commuters clutching oversized coffee cups",
         carriers: ["newspaper_corner", "station_led_sign"],
       },
       {
@@ -149,18 +149,18 @@ export const ADULT_STYLES = [
     mediumZh: "90年代賽璐珞動畫",
     nameZh: "90 年代手繪賽璐珞動畫影格",
     artDirection:
-      "Nostalgic 1990s theatrical Japanese hand-painted cel animation film still (Studio Ghibli / Makoto Shinkai painterly gouache backgrounds, subtle 35mm cel halation glow, crisp delicate hand-inked lines), rich golden-hour morning atmosphere, quiet cinematic storytelling for adults.",
+      "Nostalgic 1990s theatrical Japanese hand-painted cel animation film still (Studio Ghibli / Makoto Shinkai painterly gouache backgrounds, subtle 35mm cel halation glow, crisp delicate hand-inked lines), epic golden-hour morning cinema lighting juxtaposed with deadpan everyday morning comedy for adults.",
     sceneSeeds: [
       {
         theme: "commute_city",
         scene:
-          "interior of a quiet retro coastal commuter train bathed in brilliant golden morning light streaming across plush green seats as sunlight hits the misty train windowpane",
+          "interior of a retro coastal commuter train bathed in dramatic golden morning sunlight streaming across plush green seats, where a solemnly suited office worker and a plump orange tabby cat sitting side-by-side both stare out the misty train windowpane with identically blank, half-asleep expressions",
         carriers: ["foggy_window_condensation", "station_led_sign"],
       },
       {
         theme: "food_craft",
         scene:
-          "a cozy sunlit apartment kitchen counter where a skillet sizzles with a sunny-side-up egg and thick buttered toast while steam curls up beside a small kitchen chalkboard",
+          "a sunlit apartment kitchen counter lit like an epic anime showdown at dawn, where a groggy adult in rumpled pajamas and a wide-eyed cat both crouch tensely in deadpan focus staring down a vintage pop-up toaster waiting for the toast to spring up beside a small kitchen chalkboard",
         carriers: ["tabletop_chalkboard", "toast_scorch_mark"],
       },
     ],
@@ -177,18 +177,18 @@ export const ADULT_STYLES = [
     mediumZh: "羊毛氈／毛線手作",
     nameZh: "手工羊毛氈／毛線鉤織微縮攝影",
     artDirection:
-      "Macro studio photograph of handcrafted Japanese needle-felted wool and fine crochet miniatures, soft fuzzy merino wool fibers catching warm morning backlight, tactile wooden table surface, cozy shallow depth of field, refined craft-book aesthetic.",
+      "Macro studio photograph of handcrafted Japanese needle-felted wool and fine crochet miniatures, soft fuzzy merino wool fibers catching warm morning backlight, tactile wooden table surface, cozy shallow depth of field, refined craft-book aesthetic paired with adorable deadpan adult humor.",
     sceneSeeds: [
       {
         theme: "animal_wit",
         scene:
-          "a charming handmade needle-felted wool capybara wearing a tiny knitted scarf sitting calmly in a wooden saucer bath surrounded by felted cotton steam puffs beside a small wooden plaque",
+          "a handmade needle-felted wool capybara with messy bedhead fluff wearing a tiny crooked office shirt and loosened knit necktie, hugging a steaming miniature espresso cup nearly as big as its own face with utterly blank half-asleep eyes beside a small wooden plaque",
         carriers: ["wooden_shop_sign", "miniature_sticky_note"],
       },
       {
         theme: "food_craft",
         scene:
-          "a whimsical knitted yarn breakfast set on a wooden tray featuring a crocheted croissant, felted poached egg, and a little linen coaster with stitched lettering",
+          "a whimsical knitted yarn breakfast set on a wooden tray where a tiny sleepy felted frog in a miniature knit bathrobe sits dramatically slumped against a giant crocheted croissant as if defeated by morning, beside a little linen coaster with stitched lettering",
         carriers: ["linen_embroidery_stitch", "miniature_sticky_note"],
       },
     ],
@@ -204,18 +204,18 @@ export const ADULT_STYLES = [
     mediumZh: "大人系積木微縮",
     nameZh: "精緻大人系積木微縮建築場景",
     artDirection:
-      "Crisp macro studio photograph of an intricate adult collector's interlocking plastic brick diorama (museum-grade architectural MOC build), subtle realistic plastic sheen and micro-bevels, warm golden morning side light casting long miniature shadows, tasteful muted architectural colors.",
+      "Crisp macro studio photograph of an intricate adult collector's interlocking plastic brick diorama (museum-grade architectural MOC build), subtle realistic plastic sheen and micro-bevels, warm golden morning side light casting long miniature shadows, deadpan architectural storytelling.",
     sceneSeeds: [
       {
         theme: "urban_architecture",
         scene:
-          "a detailed miniature brick-built corner vinyl record café and upstairs balcony opening in golden sunrise light, with tiny brick plants, streetlamp, and a crisp printed brick shop sign",
+          "a detailed miniature brick-built corner café opening in golden sunrise light, where five neatly suited brick minifigures queue solemnly like pilgrims outside the tiny espresso bar while the first customer raises both tiny arms in triumph holding a microscopic coffee cup beneath a crisp printed brick shop sign",
         carriers: ["brick_tile_sign", "wooden_shop_sign"],
       },
       {
         theme: "plants_home",
         scene:
-          "a minimalist brick-built sunlit home desk diorama with a tiny brick espresso cup, miniature potted monstera, articulated desk lamp, and a smooth printed tile plaque on the desk",
+          "a minimalist brick-built sunlit home desk diorama with a tiny brick espresso cup, miniature potted monstera, articulated desk lamp, and a tiny brick cat sitting squarely on top of the miniature laptop keyboard while a bewildered brick minifigure stares helplessly beside a smooth printed tile plaque",
         carriers: ["brick_tile_sign"],
       },
     ],
@@ -227,18 +227,18 @@ export const ADULT_STYLES = [
     mediumZh: "復古黑膠／平面設計",
     nameZh: "復古黑膠唱片／包浩斯質感物件攝影",
     artDirection:
-      "High-design editorial macro photograph blending mid-century Swiss / Japanese graphic design with tactile vintage analog objects (turntable vinyl record, vintage cassette tape, or artisan matchbox), warm golden morning window stripes across walnut wood, razor-sharp modernist taste for adults 30+.",
+      "High-design editorial macro photograph blending mid-century Swiss / Japanese graphic design with tactile vintage analog objects (turntable vinyl record or vintage brass typewriter), warm golden morning window stripes across walnut wood, razor-sharp modernist taste paired with dry feline sabotage humor.",
     sceneSeeds: [
       {
         theme: "everyday_humor",
         scene:
-          "overhead 45-degree shot of a classic walnut turntable spinning a matte black vinyl record in diagonal morning window sunlight, with a minimalist warm cream-and-terracotta center record label",
+          "overhead 45-degree shot of a classic walnut turntable spinning a matte black vinyl record in diagonal morning window sunlight, while a deadpan ginger cat's fluffy paw reaches into frame to gently press pause on the tonearm as if refusing to let the morning begin, framing the minimalist warm cream-and-terracotta center record label",
         carriers: ["vinyl_record_label"],
       },
       {
         theme: "urban_architecture",
         scene:
-          "a vintage brass mechanical typewriter on a sunlit oak desk with a fresh sheet of textured cream cotton paper rolled into the platen, casting crisp morning shadows",
+          "a vintage brass mechanical typewriter on a sunlit oak desk with a fresh sheet of textured cream cotton paper rolled into the platen, while a curious tortoiseshell cat casually rests one furry paw right onto the brass keys beside a steaming espresso cup, casting crisp morning shadows",
         carriers: ["typewriter_paper_sheet"],
       },
     ],
@@ -250,18 +250,18 @@ export const ADULT_STYLES = [
     mediumZh: "手工陶藝釉下彩",
     nameZh: "手工陶藝／青花釉下彩微距美學",
     artDirection:
-      "Refined Japanese gallery craft photography (inspired by Mashiko / Hasami pottery studios), tactile speckled stoneware clay, subtle hand-brushed cobalt-blue and iron-brown underglaze, bathed in quiet directional morning window light on raw linen and pale cedar wood.",
+      "Refined Japanese gallery craft photography (inspired by Mashiko / Hasami pottery studios), tactile speckled stoneware clay, delicate hand-brushed cobalt-blue sometsuke and iron-brown underglaze painting, bathed in crisp directional morning window light on raw flax linen and pale cedar wood. Museum-grade ceramic craft paired with dry, unexpected everyday humor.",
     sceneSeeds: [
       {
         theme: "food_craft",
         scene:
-          "an artisan stoneware matcha or tea bowl resting on a folded raw flax napkin beside a sprig of fresh eucalyptus in soft morning sunbeams, revealing elegant underglaze brushwork",
+          "overhead 45-degree macro studio photograph of an artisan Japanese blue-and-white porcelain breakfast plate and a matching handmade speckled ceramic teacup on raw flax linen and pale cedar wood; at first glance the cobalt-blue brush painting on the plate looks like an elegant classical mountain-and-cloud landscape, but on closer look the central ink-brush illustration humorously depicts a chubby Shiba Inu lying sprawled upside-down on its back kicking off a tangled quilt with utterly blank, half-asleep eyes",
         carriers: ["terrazzo_ceramic_cup", "ceramic_plate_glaze"],
       },
       {
         theme: "plants_home",
         scene:
-          "a hand-thrown speckled ceramic breakfast plate and small vase with a single morning camellia bud on a sunlit pale wooden table",
+          "a hand-thrown speckled Mashiko stoneware breakfast plate and a small vase with a single morning camellia bud on a sunlit pale wooden table, where the delicate traditional iron-brown ceramic brushwork painted across the plate humorously depicts a dignified samurai cat solemnly balancing a towering stack of buttered toast on its head",
         carriers: ["ceramic_plate_glaze"],
       },
     ],
@@ -273,18 +273,18 @@ export const ADULT_STYLES = [
     mediumZh: "現代木刻版畫",
     nameZh: "現代浮世繪木刻版畫 × 都市晨間",
     artDirection:
-      "Modern Japanese woodblock print (shin-hanga / contemporary printmaking) aesthetic on textured handmade washi paper, crisp carved woodgrain texture, restrained indigo, warm persimmon, moss green, and cream inks. Sophisticated gallery-print quality.",
+      "Modern Japanese woodblock print (shin-hanga / contemporary printmaking) aesthetic on textured handmade washi paper, crisp carved woodgrain texture, restrained indigo, warm persimmon, moss green, and cream inks. Sophisticated gallery-print quality paired with deadpan historical-meets-modern morning humor.",
     sceneSeeds: [
       {
         theme: "commute_city",
         scene:
-          "a tranquil modern Taipei or Kyoto alleyway corner at dawn with warm lantern light glowing from a corner bakery, a cyclist gliding past under morning trees, and a hanging linen noren curtain",
+          "a refined modern shin-hanga woodblock print of a morning alleyway corner bakery at dawn, where a solemn Edo samurai in crisp indigo hakama bows deeply and reverently before a steaming plate of golden buttered toast, a sunny-side-up egg, and hot black coffee served beneath a hanging linen noren curtain and small wooden shop sign",
         carriers: ["linen_noren_curtain", "wooden_shop_sign"],
       },
       {
         theme: "animal_wit",
         scene:
-          "a serene open-air cedar hot spring at sunrise in crisp mountain mist where a relaxed capybara balances a folded white towel on its head beside a small wooden bathhouse plaque",
+          "a serene open-air cedar hot spring at sunrise in crisp mountain mist rendered in modern woodblock print, where a deadpan capybara effortlessly balances both a folded white towel and a steaming miniature coffee cup stacked on top of its head while two startled macaques stare in awe beside a small wooden bathhouse plaque",
         carriers: ["wooden_shop_sign"],
       },
     ],
@@ -296,18 +296,18 @@ export const ADULT_STYLES = [
     mediumZh: "16-bit 像素藝術",
     nameZh: "精緻 16-bit 溫暖晨間像素藝術（Pixel Art）",
     artDirection:
-      "Masterful high-resolution 16-bit / 32-bit retro Japanese pixel art illustration (inspired by studio-grade cozy indie game backgrounds like Coffee Talk or A Short Hike), crisp intentional pixel clusters, glowing dithered golden sunrise gradients, nostalgic yet ultra-refined atmospheric lighting.",
+      "Masterful high-resolution 16-bit / 32-bit retro Japanese pixel art illustration (inspired by studio-grade cozy indie game backgrounds like Coffee Talk or A Short Hike), crisp intentional pixel clusters, glowing dithered golden sunrise gradients, nostalgic atmospheric lighting with dry playful RPG-life humor.",
     sceneSeeds: [
       {
         theme: "commute_city",
         scene:
-          "a nostalgic pixel-art morning train carriage interior looking out the wide windows over glowing sunlit city rooftops and a distant river, with a warm glowing amber LED destination banner above the train door",
+          "a nostalgic pixel-art morning train carriage interior looking out wide windows over glowing sunlit city rooftops, where every commuter seated in the car is a different groggy animal in office attire (a suited Shiba Inu, a trench-coat cat, a spectacled bear) clutching steaming coffee cups beneath a warm glowing amber LED destination banner above the train door",
         carriers: ["station_led_sign"],
       },
       {
         theme: "plants_home",
         scene:
-          "a cozy pixel-art rooftop apartment balcony at sunrise filled with potted monstera and hanging vines, a calico cat sitting on the wooden railing, and a warm retro wooden plaque beside a teacup",
+          "a cozy pixel-art sunlit bedroom desk at sunrise where a tiny orange cat wearing a crooked necktie holds up a glowing steaming coffee mug like a legendary RPG healing potion while bravely facing off against a giant ringing vintage twin-bell alarm clock on the wooden desk beside a retro wooden plaque and misty window",
         carriers: ["wooden_shop_sign", "foggy_window_condensation"],
       },
     ],
@@ -323,18 +323,18 @@ export const ADULT_STYLES = [
     mediumZh: "織物刺繡／立體紙雕",
     nameZh: "手工亞麻刺繡／立體紙雕光影盒",
     artDirection:
-      "Photorealistic macro studio photograph of tactile handmade textile or layered paper-cut craft — visible fiber weave, delicate hand-stitched cotton threads or multi-layered warm backlit cardstock shadows, bathed in soft natural morning light.",
+      "Photorealistic macro studio photograph of tactile handmade textile or layered paper-cut craft — visible fiber weave, delicate hand-stitched cotton threads or multi-layered warm backlit cardstock shadows, bathed in crisp natural morning light with dry understated visual humor.",
     sceneSeeds: [
       {
         theme: "animal_wit",
         scene:
-          "an artisan beechwood embroidery hoop resting on a sunlit oak table, featuring finely hand-stitched threads depicting a sleepy stretching ginger cat beside delicate olive branches on textured oatmeal linen",
+          "an artisan beechwood embroidery hoop resting on a sunlit oak table, featuring exquisite traditional French hand-stitched cotton threads on oatmeal linen that humorously depict a chubby ginger cat tightly cocooned like a sushi roll inside a patterned duvet with only its utterly blank, unamused eyes peeking out beside delicate olive branches",
         carriers: ["linen_embroidery_stitch"],
       },
       {
         theme: "plants_home",
         scene:
-          "an intricate multi-layered handmade paper-cut shadow-box light craft (warm cream, sage, and golden ochre textured cardstock layers) glowing softly with warm morning light, depicting sunlit apartment windows and houseplants",
+          "an intricate multi-layered handmade paper-cut shadow-box light craft (warm cream, sage, and golden ochre textured cardstock layers) glowing softly with morning light, depicting sunlit apartment windows, houseplants, and in dry visual contrast a tiny dramatic silhouette of a sleepy resident reaching heroically across the room toward a giant steaming coffee pot",
         carriers: ["papercut_cutout_letters"],
       },
     ],
@@ -346,18 +346,18 @@ export const ADULT_STYLES = [
     mediumZh: "彩繪玻璃／馬賽克",
     nameZh: "復古彩繪玻璃 × 晨光馬賽克拼貼",
     artDirection:
-      "Luminous photograph of artisan leaded stained-glass art (Tiffany / Japanese Taisho-roman frosted stained glass aesthetic) with textured amber, sage green, seafoam blue, and milky-white glass panes glowing brilliantly as golden morning sunlight streams through.",
+      "Luminous architectural photograph of artisan leaded stained-glass art or classical mosaic tilework (Tiffany / Japanese Taisho-roman frosted stained glass aesthetic) with textured amber, warm honey gold, sage green, seafoam blue, and milky-white glass panes glowing brilliantly in golden morning sunlight. Solemn cathedral-grade craftsmanship paired with dry playful adult humor.",
     sceneSeeds: [
       {
         theme: "urban_architecture",
         scene:
-          "an arched Taisho-roman stained-glass café transom window depicting stylized golden sunbeams, ginkgo leaves, and a tiny perched swallow, backlit by crisp morning light",
+          "an arched antique Taisho-roman leaded stained-glass window inside a quiet retro wooden café photographed straight-on as morning sunlight illuminates the glass; with deadpan cathedral-grade solemnity and radiant golden halo sunbeams, the centerpiece grandly venerates a sleek gooseneck pour-over coffee kettle floating in glory above a glowing slice of buttered toast and a steaming mug, flanked by symmetrical coffee beans and botanical leaves",
         carriers: ["stained_glass_pane"],
       },
       {
         theme: "plants_home",
         scene:
-          "a sunlit artisan terrazzo and ceramic-tile entryway floor of a quiet boutique bakery where warm morning light illuminates inlaid colored mosaic tiles",
+          "a sunlit artisan terrazzo and ceramic-tile entryway floor of a quiet boutique bakery where classical Roman-style colored ceramic mosaic tiles solemnly depict a regal chubby cat enthroned on a velvet cushion waiting imperiously beside a freshly baked croissant",
         carriers: ["mosaic_tile_inlay"],
       },
     ],
@@ -369,18 +369,18 @@ export const ADULT_STYLES = [
     mediumZh: "移軸微縮城市攝影",
     nameZh: "移軸微縮城市攝影（Tilt-Shift Miniature）",
     artDirection:
-      "Authentic architectural tilt-shift macro photography looking down at a real sunlit Taipei or Tokyo neighborhood at sunrise so real buildings, trees, and bicycles look like an impossibly crisp miniature toy world, warm golden shadows, rich cinematic color grading.",
+      "Authentic architectural tilt-shift macro photography looking down at a real sunlit Taipei or Tokyo neighborhood at sunrise so real buildings, trees, and tiny commuters look like an impossibly crisp miniature toy world, warm golden shadows, rich cinematic color grading with wry urban visual storytelling.",
     sceneSeeds: [
       {
         theme: "commute_city",
         scene:
-          "high-angle tilt-shift morning photograph of a peaceful tree-lined urban intersection with tiny cyclists, a cream vintage streetcar gliding past, and warm golden sunlight across the pavement",
+          "high-angle tilt-shift morning photograph of a sunlit tree-lined urban intersection where tiny commuters sprint frantically toward a cream vintage streetcar at the corner, while on the sunlit apartment rooftop in the foreground a plump orange cat lounges belly-up in glorious slow-motion indifference beside a retro rooftop painted sign",
         carriers: ["rooftop_painted_sign", "wooden_shop_sign"],
       },
       {
         theme: "urban_architecture",
         scene:
-          "tilt-shift aerial perspective of a sunlit riverside pedestrian bridge and cozy brick waterfront promenade at 7:15 AM with long miniature morning shadows",
+          "tilt-shift aerial perspective of a sunlit brick café plaza at 7:30 AM where an absurdly neat, ruler-straight queue of tiny miniature office workers snakes around the entire block toward a single minuscule sidewalk espresso cart beside a retro architectural rooftop sign",
         carriers: ["rooftop_painted_sign"],
       },
     ],

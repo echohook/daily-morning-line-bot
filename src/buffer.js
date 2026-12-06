@@ -44,10 +44,10 @@ export function buildEvergreenBufferPrompt({
   greetingText = "早安",
 }) {
   return [
-    "Create a 1:1 square artwork designed as a refined, modern morning greeting for adults aged 30+.",
+    "Create a 1:1 square artwork designed as a refined, modern morning greeting with subtle deadpan visual humor for adults aged 30+.",
     "",
     `ART STYLE: ${style.artDirection}`,
-    `SCENE: ${sceneSeed}. Atmospheric morning context: warm crisp golden morning sunlight, ${season} season, unhurried peaceful morning atmosphere, cozy uplifting start to the day.`,
+    `SCENE: ${sceneSeed}. Atmospheric morning context: crisp golden morning sunlight, ${season} season, deadpan high-craft visual contrast and wry everyday morning charm.`,
     "",
     "DIEGETIC TEXT REQUIREMENT (CRITICAL):",
     "- Do NOT place any floating title, top header, poster banner, border text, speech bubble banner, or watermark anywhere on the image.",
@@ -58,6 +58,7 @@ export function buildEvergreenBufferPrompt({
     "ANTI-CLICHÉ GUARDRAILS:",
     "- Strictly NO cliché scenic sunrise/lotus/flower-field greeting card backgrounds.",
     "- Strictly NO childish kawaii cartoon look, NO glowing neon bevel text, NO motivational quote overlays.",
+    "- Avoid sterile stock-photo still-lifes; let the scene carry an unmistakable, deadpan visual joke or charming everyday contrast while keeping gallery-grade artistic craftsmanship.",
   ].join("\n");
 }
 

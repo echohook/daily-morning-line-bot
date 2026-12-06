@@ -40,7 +40,7 @@ export function buildBaseImagePrompt({
     : `SCENE: ${sceneSeed}. Atmospheric morning context: ${weather.weatherCue}, ${dateInfo.season} season, ${dateInfo.weekdayMood}.`;
 
   return [
-    "Create a 1:1 square artwork designed as a refined, modern morning greeting for adults aged 30+.",
+    "Create a 1:1 square artwork designed as a refined, modern morning greeting with subtle deadpan visual humor for adults aged 30+.",
     "",
     `ART STYLE: ${style.artDirection}`,
     sceneLine,
@@ -54,6 +54,7 @@ export function buildBaseImagePrompt({
     "ANTI-CLICHÉ GUARDRAILS:",
     "- Strictly NO cliché scenic sunrise/lotus/flower-field greeting card backgrounds.",
     "- Strictly NO childish kawaii cartoon look, NO glowing neon bevel text, NO motivational quote overlays.",
+    "- Avoid sterile stock-photo still-lifes; let the scene carry an unmistakable, deadpan visual joke or charming everyday contrast while keeping gallery-grade artistic craftsmanship.",
     feedbackBlock,
   ]
     .join("\n")
@@ -76,7 +77,7 @@ export async function draftCreativeBrief(config, params) {
   } = params;
 
   const systemPrompt = `You are an award-winning art director for a modern morning art app aimed at sophisticated adults aged 30+ in Taiwan.
-Your job is to craft a fresh, original, non-cliché morning scene prompt where the exact Traditional Chinese greeting 「${greetingText}」 is naturally embedded into a physical object inside the scene (diegetic typography) — NEVER as a floating title or poster banner.
+Your job is to craft a fresh, original, non-cliché morning scene prompt infused with refined deadpan visual contrast humor (museum-grade or magazine-grade craftsmanship depicting delightfully wry, relatable morning moments — never sterile generic still-lifes) where the exact Traditional Chinese greeting 「${greetingText}」 is naturally embedded into a physical object inside the scene (diegetic typography) — NEVER as a floating title or poster banner.
 ${
   occasion
     ? `IMPORTANT: Today is ${occasion.nameZh} (${occasion.kindZh})! The artwork MUST tastefully embody the spirit, iconic seasonal foods/objects, and atmosphere of ${occasion.nameZh} rendered in the chosen art medium — elevated, artistic, and refined for adults 30+ (never tacky commercial holiday clipart!).`
@@ -147,7 +148,7 @@ Creative inspiration directions (pick something genuinely unexpected, never gene
 - Macro cyanotype sun-print art, vintage Japanese matchbox label illustration, retro cassette tape J-card photography, vintage airline boarding pass on a sunlit tray, roasted coffee beans / sesame seeds / pasta letters spelling the greeting in tactile flat-lay, brass desk flip-clock, architectural blueprint sketch, retro enamel pin on denim/linen, miniature paper origami world, vintage Polaroid snapshot pinned to corkboard, botanical watercolor field journal, vintage hotel key tag, kinetic sand zen garden, vintage letterpress metal type blocks, retro neon diner sign in morning rain, porcelain chopstick rest, miniature terrarium in a glass jar, etc.
 
 IRONCLAD RULES:
-1. Target audience is 30+ adults: high artistic craft, editorial taste, subtle wit or calm beauty. STRICTLY NO childish kawaii cartoon look, NO cliché scenic sunrise/lotus/flower greeting card backgrounds.
+1. Target audience is 30+ adults: high artistic craft, editorial taste, and unmistakable deadpan visual contrast humor (refined medium paired with a wry, relatable morning moment — never sterile stock-photo still-lifes). STRICTLY NO childish kawaii cartoon look, NO cliché scenic sunrise/lotus/flower greeting card backgrounds.
 2. DIEGETIC TEXT ONLY: The exact Traditional Chinese characters 「${greetingText}」 must be physically part of a real object inside the artwork — NEVER a floating title, top header, poster banner, or digital overlay.
 3. Ensure the object gives crisp, high-contrast, unmistakable Traditional Chinese strokes for 「${greetingText}」.
 
