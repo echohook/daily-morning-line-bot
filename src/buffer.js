@@ -53,6 +53,7 @@ export function buildEvergreenBufferPrompt({
     "- Do NOT place any floating title, top header, poster banner, border text, speech bubble banner, or watermark anywhere on the image.",
     `- The ONLY text in the entire image must be the exact Traditional Chinese characters 「${greetingText}」.`,
     `- Physical text placement: 「${greetingText}」 is ${carrier.promptInstruction}.`,
+    `- Expressive typography variety: Do NOT default to stiff, generic computer Ming/Songti (細明體/新細明體) system fonts! Render 「${greetingText}」 with handcrafted, characterful Traditional Chinese lettering that authentically matches the carrier and art style (such as expressive fountain-pen handwriting, fluid Chinese brush calligraphy, retro Taiwanese hand-painted signboard script, artisan chalk lettering, or warm rounded craft lettering).`,
     `- The characters 「${greetingText}」 must strictly follow the physical perspective, material texture, lighting, and shadow of that object while remaining 100% accurate in Traditional Chinese strokes and effortlessly readable.`,
     "",
     "ANTI-CLICHÉ GUARDRAILS:",

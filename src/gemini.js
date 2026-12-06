@@ -49,6 +49,7 @@ export function buildBaseImagePrompt({
     `- Do NOT place any floating title, top header, poster banner, border text, speech bubble banner, or watermark anywhere on the image.`,
     `- The ONLY text in the entire image must be the exact Traditional Chinese characters 「${greetingText}」.`,
     `- Physical text placement: 「${greetingText}」 is ${carrier.promptInstruction}.`,
+    `- Expressive typography variety: Do NOT default to stiff, generic computer Ming/Songti (細明體/新細明體) system fonts! Render 「${greetingText}」 with handcrafted, characterful Traditional Chinese lettering that authentically matches the carrier and art style (such as expressive fountain-pen handwriting, fluid Chinese brush calligraphy, retro Taiwanese hand-painted signboard script, artisan chalk lettering, or warm rounded display craft lettering).`,
     `- The characters 「${greetingText}」 must strictly follow the physical perspective, material texture, lighting, and shadow of that object while remaining 100% accurate in Traditional Chinese strokes and effortlessly readable.`,
     "",
     "ANTI-CLICHÉ GUARDRAILS:",
@@ -86,7 +87,7 @@ ${
 Return valid JSON only with these keys:
 - "scene_title_zh": short evocative Traditional Chinese title (under 14 chars)
 - "caption_zh": one understated Traditional Chinese sentence noting today's style & where the greeting is hidden (no clichés, no boomer preachiness)
-- "image_prompt": detailed English prompt for a 1:1 square image generation model, explicitly enforcing the chosen art style, the physical text carrier, exact Traditional Chinese characters 「${greetingText}」, zero floating overlay text, and refined 30+ adult aesthetics.`;
+- "image_prompt": detailed English prompt for a 1:1 square image generation model, explicitly enforcing the chosen art style, the physical text carrier, expressive handcrafted Traditional Chinese typography (fountain-pen script, brush calligraphy, retro Taiwanese signboard lettering, chalk hand-lettering, etc. — NEVER monotonous generic computer Ming/Songti font), exact Traditional Chinese characters 「${greetingText}」, zero floating overlay text, and refined 30+ adult aesthetics.`;
 
   const occasionLine = occasion
     ? `SPECIAL HOLIDAY / SOLAR TERM TODAY: ${occasion.nameZh} (${occasion.kindZh}) — Visual Direction: ${occasion.visualCue}`
@@ -144,13 +145,13 @@ export async function draftWildcardBrief(config, params) {
   const systemPrompt = `You are a visionary creative director for an avant-garde yet warm morning art app made for cultured adults aged 30+ in Taiwan.
 Today is a WILDCARD SURPRISE DAY! Invent a COMPLETELY ORIGINAL visual art medium, unexpected subject/composition, and clever physical diegetic text carrier that does NOT overlap with any medium, style, or carrier from the past 30 days.
 
-Creative inspiration directions (pick something genuinely unexpected, never generic):
-- Macro cyanotype sun-print art, vintage Japanese matchbox label illustration, retro cassette tape J-card photography, vintage airline boarding pass on a sunlit tray, roasted coffee beans / sesame seeds / pasta letters spelling the greeting in tactile flat-lay, brass desk flip-clock, architectural blueprint sketch, retro enamel pin on denim/linen, miniature paper origami world, vintage Polaroid snapshot pinned to corkboard, botanical watercolor field journal, vintage hotel key tag, kinetic sand zen garden, vintage letterpress metal type blocks, retro neon diner sign in morning rain, porcelain chopstick rest, miniature terrarium in a glass jar, etc.
+Creative inspiration directions (pick something genuinely unexpected, high-impact, and copyright-safe — never generic stock still-lifes):
+- Giant scaly movie-style kaiju monster doing mundane morning activities (ballet in a traditional market, playing guitar by a hotel pool with penguins, sipping espresso), solemn obsidian-armored space-opera villain quietly reading a hardcover book beside teddy bears, weathered giant retro robot watering a tiny flower at sunrise, miniature stormy ocean & sailboat swirling inside a coffee cup beneath a tiny thundercloud, 3D blue whale leaping out of a pencil sketchbook, Bengal tiger napping lazily on a vintage sedan hood, facepalming sleepy raccoon gripping a coffee mug, sunglasses penguin lounging in an Antarctic beach chair sipping juice, great white shark yawning with a deadpan clownfish inside, life-sized polar bear ice sculpture striding down a sunlit city crosswalk, tabby cat driving a commuter car with an iced coffee can, sharpened rainbow colored pencils arranged into a hedgehog, minimalist East-Asian sumi-e ink crane & misty pagoda, macro tree-frog with a single glistening dewdrop, button-collage portrait of an old sea captain, cyanotype sun-print art, vintage Japanese matchbox illustration, etc.
 
 IRONCLAD RULES:
-1. Target audience is 30+ adults: high artistic craft, editorial taste, and unmistakable deadpan visual contrast humor (refined medium paired with a wry, relatable morning moment — never sterile stock-photo still-lifes). STRICTLY NO childish kawaii cartoon look, NO cliché scenic sunrise/lotus/flower greeting card backgrounds.
+1. Target audience is 30+ adults: high artistic craft, editorial taste, and unmistakable deadpan visual contrast humor (refined medium paired with a wry, imaginative, or surreal morning moment — never sterile stock-photo still-lifes). Always use original, copyright-safe character descriptions (never trademarked IP names). STRICTLY NO childish kawaii cartoon look, NO cliché scenic sunrise/lotus/flower greeting card backgrounds.
 2. DIEGETIC TEXT ONLY: The exact Traditional Chinese characters 「${greetingText}」 must be physically part of a real object inside the artwork — NEVER a floating title, top header, poster banner, or digital overlay.
-3. Ensure the object gives crisp, high-contrast, unmistakable Traditional Chinese strokes for 「${greetingText}」.
+3. EXPRESSIVE TYPOGRAPHY VARIETY: Do NOT default to monotonous computer Ming/Songti (細明體) system fonts! Pair 「${greetingText}」 with expressive handcrafted lettering matching the scene (fountain-pen handwriting, fluid Chinese brush calligraphy, retro Taiwanese hand-painted signboard script, artisan chalk lettering, carved woodblock Kaishu, or bold retro display lettering) while keeping every Traditional Chinese stroke 100% crisp, high-contrast, and unmistakable.
 
 Return valid JSON only with these exact keys:
 - "medium_id": short lowercase snake_case english medium tag (e.g. "cyanotype_print", "matchbox_art", "letterpress_blocks")

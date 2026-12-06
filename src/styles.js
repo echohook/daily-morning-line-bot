@@ -12,7 +12,7 @@ export const ADULT_STYLES = [
     mediumZh: "35mm 底片攝影",
     nameZh: "35mm 底片街角晨光攝影",
     artDirection:
-      "Authentic 35mm Kodak Portra 400 film photography, Japanese lifestyle magazine editorial aesthetic (Kinfolk / POPEYE / BRUTUS), subtle film grain, golden morning sunlight casting delicate foliage shadows across glass and wood, refined understated tones paired with dry deadpan observational humor.",
+      "Authentic 35mm Kodak Portra 400 film photography, Japanese lifestyle magazine editorial aesthetic (Kinfolk / POPEYE / BRUTUS), subtle film grain, golden morning sunlight casting delicate shadows across glass and wood, refined understated tones paired with dry deadpan surreal or observational humor.",
     sceneSeeds: [
       {
         theme: "urban_architecture",
@@ -26,12 +26,35 @@ export const ADULT_STYLES = [
           "early morning sunlight filtering through vintage Taiwanese decorative iron window grilles onto a warm terrazzo windowsill where a plump calico cat lies dramatically sprawled flat on its back across a sunlit newspaper with utterly blank eyes, ignoring a handmade ceramic teacup and potted ferns beside it",
         carriers: ["terrazzo_ceramic_cup", "desk_sticky_note"],
       },
+      {
+        theme: "everyday_humor",
+        scene:
+          "right down the center of a lively sunlit Taiwanese traditional morning vegetable market lined with leafy greens, tomatoes, and citrus, a towering dark-scaly movie-style giant reptile kaiju monster wearing a crisp fluffy white ballet tutu and pink satin pointe shoes gracefully strikes a proud tiptoe ballet pose while smiling local aunties applaud warmly along both sides beneath a hanging wooden stall sign",
+        carriers: ["wooden_shop_sign", "street_signpost"],
+      },
+      {
+        theme: "animal_wit",
+        scene:
+          "sunlit golden-hour 35mm street photograph of a majestic Bengal tiger lounging lazily belly-down across the polished hood of a parked vintage 1970s silver-grey European sedan under leafy morning trees, yawning peacefully right above the car's front vintage license plate",
+        carriers: ["vintage_license_plate", "street_signpost"],
+      },
+      {
+        theme: "food_craft",
+        scene:
+          "elevated 45-degree editorial surrealist macro photograph of a thick white porcelain coffee cup and saucer with a silver spoon on a weathered oak table in golden morning window light; inside the dark glossy coffee, a miniature stormy ocean vortex swirls around a tiny vintage wooden sailboat while a miniature floating thundercloud crackles with a delicate fork of lightning right above the cup",
+        carriers: ["ceramic_plate_glaze", "curved_ceramic_mug"],
+      },
     ],
     compatibleCarriers: [
       "cafe_window_paint_marker",
       "sunlit_counter_shadow",
       "terrazzo_ceramic_cup",
       "desk_sticky_note",
+      "wooden_shop_sign",
+      "street_signpost",
+      "vintage_license_plate",
+      "ceramic_plate_glaze",
+      "curved_ceramic_mug",
     ],
   },
   {
@@ -53,6 +76,18 @@ export const ADULT_STYLES = [
         scene:
           "a solemn 17th-century nobleman Shiba Inu in a tailored wool coat and brass spectacles sitting dramatically at an antique wooden desk in Rembrandt window light, resting its chin heavily on a stack of unopened morning letters beside a small aged cream card as if contemplating the meaning of waking up early",
         carriers: ["vintage_handwritten_note", "antique_book_cover"],
+      },
+      {
+        theme: "everyday_humor",
+        scene:
+          "a dramatic chiaroscuro museum oil portrait of a deeply exhausted raccoon covering one half of its face with its paw in sheer morning despair while gripping a steaming dark ceramic coffee mug with the other paw",
+        carriers: ["curved_ceramic_mug", "vintage_handwritten_note"],
+      },
+      {
+        theme: "animal_wit",
+        scene:
+          "a richly textured Rembrandt-lit antique wooden library where a solemn spectacled owl sits behind a massive leather-bound hardcover book propped open on a study desk beside an amber reading lamp and a steaming porcelain cup",
+        carriers: ["antique_book_cover", "vintage_handwritten_note"],
       },
     ],
     compatibleCarriers: [
@@ -81,11 +116,18 @@ export const ADULT_STYLES = [
           "a tiny handmade polymer-clay dachshund wearing miniature round spectacles and a lopsided bathrobe sitting wide-eyed on a wooden kitchen counter, solemnly trying to prop its sleepy eyelids open beside a freshly toasted baguette slice and a tiny yellow sticky note",
         carriers: ["miniature_sticky_note", "toast_scorch_mark"],
       },
+      {
+        theme: "everyday_humor",
+        scene:
+          "a sunny Antarctic miniature stop-motion diorama where one smug handcrafted clay penguin wearing cool dark sunglasses reclines lazily in a striped beach chair under a tiny red-and-white umbrella sipping orange juice while dozens of obedient clay penguins stand shivering in neat rows behind it beside a carved wooden sign",
+        carriers: ["wooden_shop_sign", "miniature_sticky_note"],
+      },
     ],
     compatibleCarriers: [
       "toast_strawberry_jam",
       "toast_scorch_mark",
       "miniature_sticky_note",
+      "wooden_shop_sign",
     ],
   },
   {
@@ -107,6 +149,12 @@ export const ADULT_STYLES = [
         scene:
           "a quiet morning home-office desk bathed in golden diagonal light where a half-awake adult absent-mindedly starts pouring steaming coffee onto the bottom of an upside-down ceramic mug while a deadpan potted cactus and a vintage wooden flip desk calendar witness the tragedy",
         carriers: ["flip_desk_calendar", "desk_sticky_note"],
+      },
+      {
+        theme: "commute_city",
+        scene:
+          "inside the front cabin of a sunlit morning commuter car, a remarkably focused tabby cat sits upright in the driver's seat gripping the steering wheel with one paw while casually holding a chilled morning coffee can in the other, beside a small note stuck to the dashboard",
+        carriers: ["desk_sticky_note", "foggy_window_condensation"],
       },
     ],
     compatibleCarriers: [
@@ -135,12 +183,19 @@ export const ADULT_STYLES = [
           "two sleepy office coworkers in smart-casual attire standing silently in front of a vintage office espresso machine like pilgrims awaiting sunrise, with a small note stuck to the machine",
         carriers: ["desk_sticky_note", "tabletop_chalkboard"],
       },
+      {
+        theme: "animal_wit",
+        scene:
+          "an underwater editorial ink-and-watercolor cartoon where a colossal great white shark opens its jaw wide in a dramatic morning yawn, while a tiny deadpan clownfish hovers calmly right inside the shark's mouth holding a minuscule morning newspaper",
+        carriers: ["newspaper_corner", "sketchbook_page_corner"],
+      },
     ],
     compatibleCarriers: [
       "newspaper_corner",
       "station_led_sign",
       "desk_sticky_note",
       "tabletop_chalkboard",
+      "sketchbook_page_corner",
     ],
   },
   {
@@ -163,12 +218,26 @@ export const ADULT_STYLES = [
           "a sunlit apartment kitchen counter lit like an epic anime showdown at dawn, where a groggy adult in rumpled pajamas and a wide-eyed cat both crouch tensely in deadpan focus staring down a vintage pop-up toaster waiting for the toast to spring up beside a small kitchen chalkboard",
         carriers: ["tabletop_chalkboard", "toast_scorch_mark"],
       },
+      {
+        theme: "everyday_humor",
+        scene:
+          "a sunlit rooftop hotel swimming pool overlooking a shimmering morning skyline, where a towering scaly kaiju monster sits casually on the poolside tiles strumming an acoustic guitar while a flock of curious penguins listen politely beside a small poolside wooden plaque",
+        carriers: ["wooden_shop_sign", "tabletop_chalkboard"],
+      },
+      {
+        theme: "urban_architecture",
+        scene:
+          "a colossal weathered retro-futuristic clockwork giant robot standing majestically atop a misty green mountain ridge at glowing golden sunrise, gently watering a single tiny potted morning glory with a microscopic watering can beside a small trail wooden sign",
+        carriers: ["wooden_shop_sign", "street_signpost"],
+      },
     ],
     compatibleCarriers: [
       "foggy_window_condensation",
       "station_led_sign",
       "tabletop_chalkboard",
       "toast_scorch_mark",
+      "wooden_shop_sign",
+      "street_signpost",
     ],
   },
   {
@@ -191,11 +260,18 @@ export const ADULT_STYLES = [
           "a whimsical knitted yarn breakfast set on a wooden tray where a tiny sleepy felted frog in a miniature knit bathrobe sits dramatically slumped against a giant crocheted croissant as if defeated by morning, beside a little linen coaster with stitched lettering",
         carriers: ["linen_embroidery_stitch", "miniature_sticky_note"],
       },
+      {
+        theme: "animal_wit",
+        scene:
+          "a handcrafted sunrise pasture diorama where a cheerful felted border collie and a whole crowd of fluffy merino-wool sheep lean eagerly over a miniature rustic wooden fence peering straight at the camera with wide curious eyes",
+        carriers: ["wooden_fence_plank", "wooden_shop_sign"],
+      },
     ],
     compatibleCarriers: [
       "wooden_shop_sign",
       "miniature_sticky_note",
       "linen_embroidery_stitch",
+      "wooden_fence_plank",
     ],
   },
   {
@@ -218,8 +294,14 @@ export const ADULT_STYLES = [
           "a minimalist brick-built sunlit home desk diorama with a tiny brick espresso cup, miniature potted monstera, articulated desk lamp, and a tiny brick cat sitting squarely on top of the miniature laptop keyboard while a bewildered brick minifigure stares helplessly beside a smooth printed tile plaque",
         carriers: ["brick_tile_sign"],
       },
+      {
+        theme: "everyday_humor",
+        scene:
+          "an atmospheric sci-fi desert-planet miniature brick diorama bathed in warm twin-sunrise light, where a solemn obsidian-armored space-opera dark lord in a black brick cape sits cross-legged calmly reading a tiny hardcover book surrounded by two cute miniature brick teddy bears and a printed brick plaque",
+        carriers: ["brick_tile_sign", "antique_book_cover"],
+      },
     ],
-    compatibleCarriers: ["brick_tile_sign", "wooden_shop_sign"],
+    compatibleCarriers: ["brick_tile_sign", "wooden_shop_sign", "antique_book_cover"],
   },
   {
     id: "vinyl_swiss_graphic",
@@ -227,7 +309,7 @@ export const ADULT_STYLES = [
     mediumZh: "復古黑膠／平面設計",
     nameZh: "復古黑膠唱片／包浩斯質感物件攝影",
     artDirection:
-      "High-design editorial macro photograph blending mid-century Swiss / Japanese graphic design with tactile vintage analog objects (turntable vinyl record or vintage brass typewriter), warm golden morning window stripes across walnut wood, razor-sharp modernist taste paired with dry feline sabotage humor.",
+      "High-design editorial macro photograph blending mid-century Swiss / Japanese graphic design with tactile vintage analog objects (turntable vinyl record, vintage brass typewriter, or spiral artist sketchbook), warm golden morning window stripes across wood, razor-sharp modernist taste paired with surreal visual wit.",
     sceneSeeds: [
       {
         theme: "everyday_humor",
@@ -241,8 +323,18 @@ export const ADULT_STYLES = [
           "a vintage brass mechanical typewriter on a sunlit oak desk with a fresh sheet of textured cream cotton paper rolled into the platen, while a curious tortoiseshell cat casually rests one furry paw right onto the brass keys beside a steaming espresso cup, casting crisp morning shadows",
         carriers: ["typewriter_paper_sheet"],
       },
+      {
+        theme: "animal_wit",
+        scene:
+          "overhead editorial photograph of an open textured spiral sketchbook on a sunlit studio desk where a hand-drawn graphite-and-ink giant blue whale bursts out in dramatic 3D swirling ocean mist straight off the paper page toward a tiny awestruck sketched figure standing at the margin",
+        carriers: ["sketchbook_page_corner"],
+      },
     ],
-    compatibleCarriers: ["vinyl_record_label", "typewriter_paper_sheet"],
+    compatibleCarriers: [
+      "vinyl_record_label",
+      "typewriter_paper_sheet",
+      "sketchbook_page_corner",
+    ],
   },
   {
     id: "ceramic_pottery_art",
@@ -263,6 +355,12 @@ export const ADULT_STYLES = [
         scene:
           "a hand-thrown speckled Mashiko stoneware breakfast plate and a small vase with a single morning camellia bud on a sunlit pale wooden table, where the delicate traditional iron-brown ceramic brushwork painted across the plate humorously depicts a dignified samurai cat solemnly balancing a towering stack of buttered toast on its head",
         carriers: ["ceramic_plate_glaze"],
+      },
+      {
+        theme: "animal_wit",
+        scene:
+          "a serene Japanese ceramic-studio morning scene featuring a handmade celadon teacup beside an artisan stoneware plate whose cobalt-blue brushwork depicts a tiny chubby frog sitting proudly atop a lotus leaf staring straight up at a giant glistening drop of morning dew",
+        carriers: ["terrazzo_ceramic_cup", "ceramic_plate_glaze"],
       },
     ],
     compatibleCarriers: ["terrazzo_ceramic_cup", "ceramic_plate_glaze"],
@@ -287,6 +385,12 @@ export const ADULT_STYLES = [
           "a serene open-air cedar hot spring at sunrise in crisp mountain mist rendered in modern woodblock print, where a deadpan capybara effortlessly balances both a folded white towel and a steaming miniature coffee cup stacked on top of its head while two startled macaques stare in awe beside a small wooden bathhouse plaque",
         carriers: ["wooden_shop_sign"],
       },
+      {
+        theme: "plants_home",
+        scene:
+          "a dramatic minimalist ink-and-woodblock composition on handmade washi paper showing a dignified red-crowned crane standing calmly in misty shallow morning water beneath a graceful silhouetted plum branch and glowing pale rising sun, beside a hanging linen noren banner edge",
+        carriers: ["linen_noren_curtain", "wooden_shop_sign"],
+      },
     ],
     compatibleCarriers: ["linen_noren_curtain", "wooden_shop_sign"],
   },
@@ -310,6 +414,12 @@ export const ADULT_STYLES = [
           "a cozy pixel-art sunlit bedroom desk at sunrise where a tiny orange cat wearing a crooked necktie holds up a glowing steaming coffee mug like a legendary RPG healing potion while bravely facing off against a giant ringing vintage twin-bell alarm clock on the wooden desk beside a retro wooden plaque and misty window",
         carriers: ["wooden_shop_sign", "foggy_window_condensation"],
       },
+      {
+        theme: "urban_architecture",
+        scene:
+          "a luminous 16-bit pixel-art industrial warehouse interior bathed in dramatic shafts of morning sunlight from high skylights, where a colossal 30-foot glowing beckoning lucky cat mech stands solemnly raising one giant paw while a tiny human worker looks up holding a coffee cup beneath an amber LED overhead sign",
+        carriers: ["station_led_sign", "wooden_shop_sign"],
+      },
     ],
     compatibleCarriers: [
       "station_led_sign",
@@ -323,7 +433,7 @@ export const ADULT_STYLES = [
     mediumZh: "織物刺繡／立體紙雕",
     nameZh: "手工亞麻刺繡／立體紙雕光影盒",
     artDirection:
-      "Photorealistic macro studio photograph of tactile handmade textile or layered paper-cut craft — visible fiber weave, delicate hand-stitched cotton threads or multi-layered warm backlit cardstock shadows, bathed in crisp natural morning light with dry understated visual humor.",
+      "Photorealistic macro studio photograph of tactile handmade textile, layered paper-cut craft, or clever flat-lay tactile object art — visible fiber weave, delicate hand-stitched threads, backlit cardstock shadows, or sculptural everyday materials, bathed in crisp natural morning light with dry understated visual humor.",
     sceneSeeds: [
       {
         theme: "animal_wit",
@@ -337,8 +447,18 @@ export const ADULT_STYLES = [
           "an intricate multi-layered handmade paper-cut shadow-box light craft (warm cream, sage, and golden ochre textured cardstock layers) glowing softly with morning light, depicting sunlit apartment windows, houseplants, and in dry visual contrast a tiny dramatic silhouette of a sleepy resident reaching heroically across the room toward a giant steaming coffee pot",
         carriers: ["papercut_cutout_letters"],
       },
+      {
+        theme: "animal_wit",
+        scene:
+          "a razor-sharp studio flat-lay craft artwork arranged on matte charcoal paper where dozens of sharpened rainbow wooden colored pencils radiate seamlessly to form the spiky back of a charming wide-eyed little hedgehog waking up in warm morning side-light beside a tactile cut-paper note",
+        carriers: ["papercut_cutout_letters", "miniature_sticky_note"],
+      },
     ],
-    compatibleCarriers: ["linen_embroidery_stitch", "papercut_cutout_letters"],
+    compatibleCarriers: [
+      "linen_embroidery_stitch",
+      "papercut_cutout_letters",
+      "miniature_sticky_note",
+    ],
   },
   {
     id: "stained_glass_mosaic",
@@ -369,7 +489,7 @@ export const ADULT_STYLES = [
     mediumZh: "移軸微縮城市攝影",
     nameZh: "移軸微縮城市攝影（Tilt-Shift Miniature）",
     artDirection:
-      "Authentic architectural tilt-shift macro photography looking down at a real sunlit Taipei or Tokyo neighborhood at sunrise so real buildings, trees, and tiny commuters look like an impossibly crisp miniature toy world, warm golden shadows, rich cinematic color grading with wry urban visual storytelling.",
+      "Authentic architectural tilt-shift macro photography looking down at a real sunlit Taipei or Tokyo neighborhood at sunrise so real buildings, trees, and tiny commuters look like an impossibly crisp miniature toy world, warm golden shadows, rich cinematic color grading with wry urban surreal storytelling.",
     sceneSeeds: [
       {
         theme: "commute_city",
@@ -383,8 +503,19 @@ export const ADULT_STYLES = [
           "tilt-shift aerial perspective of a sunlit brick café plaza at 7:30 AM where an absurdly neat, ruler-straight queue of tiny miniature office workers snakes around the entire block toward a single minuscule sidewalk espresso cart beside a retro architectural rooftop sign",
         carriers: ["rooftop_painted_sign"],
       },
+      {
+        theme: "everyday_humor",
+        scene:
+          "cinematic sunlit downtown street scene photographed in crisp architectural realism where a crystal-clear life-sized carved ice sculpture of a polar bear striding calmly on a frosted ice pedestal glides down the middle of a quiet morning crosswalk while warm sunrise light gleams through the translucent ice",
+        carriers: ["ice_sculpted_pedestal", "street_signpost"],
+      },
     ],
-    compatibleCarriers: ["rooftop_painted_sign", "wooden_shop_sign"],
+    compatibleCarriers: [
+      "rooftop_painted_sign",
+      "wooden_shop_sign",
+      "ice_sculpted_pedestal",
+      "street_signpost",
+    ],
   },
 ];
 
@@ -396,157 +527,187 @@ export const DIEGETIC_CARRIERS = {
     id: "cafe_window_paint_marker",
     nameZh: "玻璃窗手寫白漆字",
     promptInstruction:
-      "neatly hand-lettered directly on the sunlit glass windowpane in matte white artisan paint-marker, catching morning light and casting a soft subtle shadow behind the glass",
+      "expressively hand-lettered in relaxed artisan brush-pen / paint-marker handwriting directly on the sunlit glass windowpane in matte white paint, catching morning light and casting a soft subtle shadow behind the glass",
   },
   sunlit_counter_shadow: {
     id: "sunlit_counter_shadow",
     nameZh: "陽光穿過玻璃投射在桌面的字影",
     promptInstruction:
-      "written in crisp white paint on the sunny glass window so that both the glass lettering and its natural warm sunlight shadow onto the wooden counter are visible",
+      "written in fluid casual brush-marker handwriting in crisp white paint on the sunny glass window so that both the glass lettering and its natural warm sunlight shadow onto the wooden counter are visible",
   },
   tabletop_chalkboard: {
     id: "tabletop_chalkboard",
     nameZh: "復古木框迷你小黑板",
     promptInstruction:
-      "written neatly in crisp white chalk handwriting on a small dark-slate wooden chalkboard sign resting naturally in the foreground",
+      "written in lively, charming hand-drawn white chalk script (with natural chalk dust texture) on a small dark-slate wooden chalkboard sign resting naturally in the foreground",
   },
   terrazzo_ceramic_cup: {
     id: "terrazzo_ceramic_cup",
     nameZh: "手工陶瓷杯釉下彩字",
     promptInstruction:
-      "neatly glazed in understated dark cobalt calligraphy onto the front of the handmade ceramic teacup, following the glaze sheen and gentle curve of the cup",
+      "hand-brushed in expressive cobalt-blue Chinese running-script brush calligraphy directly onto the front of the handmade ceramic teacup, following the glaze sheen and gentle curve of the cup",
   },
   ceramic_plate_glaze: {
     id: "ceramic_plate_glaze",
     nameZh: "手工陶盤邊緣釉繪字",
     promptInstruction:
-      "delicately hand-brushed in cobalt-blue ceramic underglaze along the warm speckled rim of the handmade stoneware plate, baked seamlessly beneath the matte ceramic glaze",
+      "delicately hand-brushed in fluid cobalt-blue or dark iron-brown Chinese brush calligraphy along the warm speckled rim of the handmade stoneware plate or saucer, baked seamlessly beneath the ceramic glaze",
   },
   curved_ceramic_mug: {
     id: "curved_ceramic_mug",
     nameZh: "溫熱陶瓷馬克杯身印刷",
     promptInstruction:
-      "printed directly onto the curved front surface of the cream-white ceramic mug in clean, understated dark-charcoal Ming/serif typography, curving naturally with the mug's cylindrical surface and oil-paint lighting",
+      "rendered directly onto the curved front surface of the ceramic mug in expressive dark-charcoal fountain-pen handwriting or warm vintage brush-lettering (never stiff computer Ming font), curving naturally with the mug's cylindrical surface and lighting",
   },
   vintage_handwritten_note: {
     id: "vintage_handwritten_note",
     nameZh: "古典木桌上的手寫信箋小卡",
     promptInstruction:
-      "written in neat dark fountain-pen calligraphy on a small aged cream card propped on the wooden desk, rendered in the same authentic brushwork",
+      "written in graceful, expressive dark fountain-pen cursive-Kaishu handwriting (steel-nib ink variation) on a small aged cream card propped on the wooden desk, rendered in the same authentic brushwork",
   },
   antique_book_cover: {
     id: "antique_book_cover",
     nameZh: "復古精裝書封面燙印",
     promptInstruction:
-      "subtly gold-foil embossed onto the linen cover of a vintage hardcover book resting on the wooden desk",
+      "gold-foil embossed in refined vintage woodblock calligraphy or bold retro hand-drawn book-cover lettering onto the cloth or leather cover of the hardcover book in the scene",
   },
   linen_noren_curtain: {
     id: "linen_noren_curtain",
     nameZh: "門口亞麻暖簾布面印字",
     promptInstruction:
-      "dyed cleanly onto the hanging indigo-or-cream linen noren doorway curtain, following the gentle natural folds of the fabric",
+      "dyed cleanly in bold, spirited Japanese/Chinese ink-brush calligraphy onto the hanging indigo-or-cream linen noren doorway curtain, following the gentle natural folds of the fabric",
   },
   wooden_shop_sign: {
     id: "wooden_shop_sign",
     nameZh: "溫潤木頭小招牌／木牌",
     promptInstruction:
-      "carved or neatly painted onto a charming small hanging wooden plaque integrated naturally into the scene architecture",
+      "carved or hand-painted in warm retro Taiwanese signboard lettering or expressive brush calligraphy onto a charming small hanging wooden plaque integrated naturally into the scene architecture",
   },
   toast_strawberry_jam: {
     id: "toast_strawberry_jam",
     nameZh: "厚片吐司上的亮面草莓果醬字",
     promptInstruction:
-      "carefully painted in glossy ruby-red strawberry jam (with tiny real jam seeds and light reflections) right across the toasted golden surface of the thick shokupan bread",
+      "playfully piped in warm rounded hand-scripted strokes of glossy ruby-red strawberry jam (with tiny real jam seeds and light reflections) right across the toasted golden surface of the thick shokupan bread",
   },
   toast_scorch_mark: {
     id: "toast_scorch_mark",
     nameZh: "現烤吐司的微焦壓紋",
     promptInstruction:
-      "gently branded as a crisp golden-brown toasted press mark directly onto the warm fluffy surface of the freshly toasted bread slice",
+      "gently branded in playful rounded retro café lettering as a crisp golden-brown toasted press mark directly onto the warm fluffy surface of the freshly toasted bread slice",
   },
   miniature_sticky_note: {
     id: "miniature_sticky_note",
     nameZh: "微縮場景裡的小黃便利貼",
     promptInstruction:
-      "handwritten in crisp dark ink on a tiny pale-butter-yellow sticky note stuck naturally inside the miniature scene",
+      "handwritten in charming casual dark fountain-pen handwriting on a tiny pale-butter-yellow sticky note stuck naturally inside the miniature scene",
   },
   foggy_window_condensation: {
     id: "foggy_window_condensation",
     nameZh: "起霧晨間窗戶上的水霧手寫字",
     promptInstruction:
-      "clearly traced in the misty morning condensation on the sunlit glass windowpane, with warm golden light glowing through the wiped-clear strokes and tiny water droplets around the edges",
+      "spontaneously finger-traced in relaxed rounded handwriting through the misty morning condensation on the sunlit glass windowpane, with warm golden light glowing through the wiped-clear strokes and tiny water droplets around the edges",
   },
   desk_sticky_note: {
     id: "desk_sticky_note",
     nameZh: "書桌／機器旁的柔和便利貼",
     promptInstruction:
-      "neatly handwritten in dark ink on a small cream-yellow sticky note stuck naturally inside the scene",
+      "neatly handwritten in expressive dark fountain-pen or fine felt-tip handwriting on a small cream-yellow sticky note stuck naturally inside the scene",
   },
   flip_desk_calendar: {
     id: "flip_desk_calendar",
     nameZh: "復古翻頁桌曆今日一頁",
     promptInstruction:
-      "cleanly printed on the front page of a charming minimalist wooden flip desk calendar sitting naturally in the scene",
+      "printed in bold retro mid-century rounded display lettering or warm hand-drawn brush typography on the front page of a charming minimalist wooden flip desk calendar sitting naturally in the scene",
   },
   newspaper_corner: {
     id: "newspaper_corner",
     nameZh: "晨間報紙版頭印刷",
     promptInstruction:
-      "cleanly printed in classic dark serif ink on the folded front corner of the morning newspaper held by the character",
+      "printed in classic bold vintage letterpress brush-masthead or retro Taiwanese newspaper display lettering on the folded front corner of the morning newspaper held by the character",
   },
   station_led_sign: {
     id: "station_led_sign",
     nameZh: "電車／車站復古橘光 LED 跑馬燈",
     promptInstruction:
-      "glowing cleanly in crisp warm amber dot-matrix LED characters on the retro commuter train / station destination display board inside the scene",
+      "glowing cleanly in crisp warm amber dot-matrix pixel LED characters on the retro commuter train / station destination display board inside the scene",
   },
   linen_embroidery_stitch: {
     id: "linen_embroidery_stitch",
     nameZh: "亞麻布面手工立體刺繡針線字",
     promptInstruction:
-      "meticulously hand-embroidered in raised dark forest-green or terracotta satin-stitch cotton thread directly onto the woven oatmeal linen fabric, with visible individual thread texture and tiny shadows",
+      "meticulously hand-embroidered in organic handwritten-style raised dark forest-green or terracotta satin-stitch cotton thread directly onto the woven oatmeal linen fabric, with visible individual thread texture and tiny shadows",
   },
   papercut_cutout_letters: {
     id: "papercut_cutout_letters",
     nameZh: "立體紙雕光影盒鏤空剪紙字",
     promptInstruction:
-      "delicately precision-cut as clean silhouette paper-cut typography into one of the warm backlit textured cardstock layers inside the shadow-box diorama, casting crisp layered micro-shadows",
+      "delicately precision-cut as artistic folk-craft / expressive brush-style paper-cut silhouette typography into one of the warm backlit textured cardstock layers inside the shadow-box diorama, casting crisp layered micro-shadows",
   },
   brick_tile_sign: {
     id: "brick_tile_sign",
     nameZh: "積木平滑印刷招牌磚",
     promptInstruction:
-      "crisply pad-printed onto a smooth matte cream collector's brick tile mounted naturally on the miniature building façade or desk stand",
+      "crisply pad-printed in bold rounded retro toy-collector display lettering onto a smooth matte cream brick tile mounted naturally on the miniature building façade or desk stand",
   },
   vinyl_record_label: {
     id: "vinyl_record_label",
     nameZh: "黑膠唱片中央紙標印刷",
     promptInstruction:
-      "cleanly typeset in bold retro mid-century typography on the warm terracotta-and-cream circular paper center label of the spinning vinyl record, following the record's perspective",
+      "typeset in stylish retro 1970s geometric modernist or bold hand-brushed album-art lettering on the warm terracotta-and-cream circular paper center label of the spinning vinyl record, following the record's perspective",
   },
   typewriter_paper_sheet: {
     id: "typewriter_paper_sheet",
     nameZh: "復古打字機捲入的棉紙字跡",
     promptInstruction:
-      "crisply inked onto the center of the textured cream cotton paper sheet rolled into the vintage brass typewriter, showing authentic subtle ribbon-ink texture",
+      "crisply inked in tactile vintage typewriter / expressive fountain-pen manuscript lettering onto the center of the textured cream cotton paper sheet rolled into the vintage brass typewriter, showing authentic subtle ink texture",
   },
   stained_glass_pane: {
     id: "stained_glass_pane",
     nameZh: "彩繪玻璃鑲嵌透光字",
     promptInstruction:
-      "crafted elegantly in dark leaded glasswork / fired enamel right inside a sunlit milky-amber stained-glass window panel so golden morning sunlight glows cleanly behind the strokes",
+      "crafted elegantly in vintage Taisho-roman brush-script or hand-lettered dark kiln enamel right inside a sunlit milky-white or amber stained-glass window panel so golden morning sunlight glows cleanly behind the strokes",
   },
   mosaic_tile_inlay: {
     id: "mosaic_tile_inlay",
     nameZh: "復古手工馬賽克拼貼地磚字",
     promptInstruction:
-      "cleanly inlaid in contrasting deep-indigo ceramic mosaic tiles set seamlessly into the sunlit cream terrazzo floor, following exact floor perspective",
+      "artistically inlaid in contrasting deep-indigo geometric ceramic mosaic tiles set seamlessly into the sunlit cream terrazzo floor, following exact floor perspective",
   },
   rooftop_painted_sign: {
     id: "rooftop_painted_sign",
     nameZh: "微縮建築屋頂／街角復古塗漆看板",
     promptInstruction:
-      "cleanly painted onto a small sunlit retro cream-and-terracotta architectural sign / rooftop terrace plaque inside the miniature tilt-shift city scene",
+      "hand-painted in bold retro Taiwanese street-sign brush lettering onto a small sunlit vintage cream-and-terracotta architectural sign / rooftop terrace plaque inside the miniature tilt-shift city scene",
+  },
+  vintage_license_plate: {
+    id: "vintage_license_plate",
+    nameZh: "復古老車金屬車牌",
+    promptInstruction:
+      "embossed in bold vintage stamped metal lettering directly onto the classic front bumper license plate of the parked vintage car, catching authentic metallic morning reflections",
+  },
+  wooden_fence_plank: {
+    id: "wooden_fence_plank",
+    nameZh: "牧場木柵欄手寫木牌",
+    promptInstruction:
+      "hand-painted in warm rustic white brush-handwriting across the weathered horizontal wooden fence plank right in front of the animals, showing natural woodgrain beneath the paint",
+  },
+  sketchbook_page_corner: {
+    id: "sketchbook_page_corner",
+    nameZh: "素描本手寫鋼筆落款",
+    promptInstruction:
+      "handwritten in effortless, artistic dark fountain-pen ink script directly on the lower blank margin of the textured cotton sketchbook page, matching the ink strokes of the drawing",
+  },
+  street_signpost: {
+    id: "street_signpost",
+    nameZh: "街角復古金屬路牌",
+    promptInstruction:
+      "hand-lettered in crisp retro Taiwanese enameled signboard typography onto a classic weathered street signpost or market alley sign in the foreground, catching natural golden morning light",
+  },
+  ice_sculpted_pedestal: {
+    id: "ice_sculpted_pedestal",
+    nameZh: "透明冰雕底座鑿刻字",
+    promptInstruction:
+      "deeply chiseled in bold, tactile sculpted block-brush lettering directly into the frosted translucent front face of the carved ice pedestal beneath the sculpture, catching crisp sunrise refractions",
   },
 };
 
