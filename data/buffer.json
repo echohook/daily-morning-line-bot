@@ -2,18 +2,6 @@
   "targetSize": 5,
   "items": [
     {
-      "id": "buf_1796261597767_s3_new_yorker_cartoon",
-      "createdAt": "2026-12-03",
-      "medium": "ink_cartoon",
-      "theme": "everyday_humor",
-      "styleId": "new_yorker_cartoon",
-      "styleNameZh": "《紐約客》雜誌風格鋼筆單格幽默漫畫",
-      "carrierId": "desk_sticky_note",
-      "carrierNameZh": "書桌／機器旁的柔和便利貼",
-      "greetingText": "早安",
-      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1796261597767_s3_new_yorker_cartoon.jpg"
-    },
-    {
       "id": "buf_1796261606223_s4_tilt_shift_city",
       "createdAt": "2026-12-03",
       "medium": "tilt_shift",
