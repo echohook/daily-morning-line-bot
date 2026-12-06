@@ -125,6 +125,19 @@
       "greetingText": "早安",
       "sceneTitleZh": "手工陶藝／青花釉下彩微距美學",
       "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1796261594208_s2_ceramic_pottery_art.jpg"
+    },
+    {
+      "date": "2026-12-06",
+      "mode": "image",
+      "source": "cloud_buffer",
+      "isWildcard": false,
+      "medium": "ink_cartoon",
+      "theme": "everyday_humor",
+      "styleId": "new_yorker_cartoon",
+      "carrierId": "desk_sticky_note",
+      "greetingText": "早安",
+      "sceneTitleZh": "《紐約客》雜誌風格鋼筆單格幽默漫畫",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1796261597767_s3_new_yorker_cartoon.jpg"
     }
   ]
 }
