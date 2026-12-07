@@ -2,18 +2,6 @@
   "targetSize": 5,
   "items": [
     {
-      "id": "buf_20261206_s1_sketchbook_whale",
-      "createdAt": "2026-12-06",
-      "medium": "retro_graphic",
-      "theme": "animal_wit",
-      "styleId": "vinyl_swiss_graphic",
-      "styleNameZh": "破紙躍出素描本的 3D 藍鯨 × 鋼筆行楷",
-      "carrierId": "sketchbook_page_corner",
-      "carrierNameZh": "素描本手寫鋼筆落款",
-      "greetingText": "早安",
-      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_20261206_s1_sketchbook_whale.jpg"
-    },
-    {
       "id": "buf_20261206_s2_kaiju_market",
       "createdAt": "2026-12-06",
       "medium": "film_photo",
