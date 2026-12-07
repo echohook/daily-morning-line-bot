@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { getConfig, ROOT_DIR } from "./config.js";
+import { getConfig } from "./config.js";
 import { loadHistory, saveHistory } from "./styles.js";
 import { BUFFER_TARGET_SIZE, loadBuffer, saveBuffer } from "./buffer.js";
 import { uploadImage } from "./uploader.js";
@@ -129,59 +129,6 @@ async function appendBufferItemsToGitHub({ repo, branch, token, newItems, localB
     throw new Error(`同步 GitHub buffer.json 失敗 HTTP ${putRes.status}: ${text.slice(0, 300)}`);
   }
   console.log(`📦 已更新雲端假日備用彈藥庫（目前庫存：${updated.items.length}/${updated.targetSize} 張）！`);
-}
-
-async function ensureRemoteFileSynced({ repo, branch, token, repoRelPath, commitMessage }) {
-  const localFilePath = path.join(ROOT_DIR, ...repoRelPath.split("/"));
-  if (!fs.existsSync(localFilePath)) return;
-
-  const localNormalized = fs.readFileSync(localFilePath, "utf8").replace(/\r\n/g, "\n");
-  const apiUrl = `https://api.github.com/repos/${repo}/contents/${repoRelPath}`;
-  const headers = githubHeaders(token);
-
-  try {
-    const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
-      headers,
-      signal: AbortSignal.timeout(15000),
-    });
-    let sha;
-    if (getRes.ok) {
-      const existing = await getRes.json();
-      sha = existing.sha;
-      const remoteNormalized = Buffer.from(existing.content, "base64")
-        .toString("utf8")
-        .replace(/\r\n/g, "\n");
-      if (remoteNormalized.trim() === localNormalized.trim()) {
-        return;
-      }
-      console.log(`🔄 偵測到遠端 ${repoRelPath} 與本機不同步，正在更新至 GitHub...`);
-    } else {
-      console.log(`🆕 正在新增遠端檔案 ${repoRelPath} 至 GitHub...`);
-    }
-
-    const putRes = await fetch(apiUrl, {
-      method: "PUT",
-      headers,
-      body: JSON.stringify({
-        message: commitMessage,
-        content: Buffer.from(localNormalized, "utf8").toString("base64"),
-        branch,
-        ...(sha ? { sha } : {}),
-      }),
-      signal: AbortSignal.timeout(20000),
-    });
-
-    if (putRes.ok) {
-      console.log(`✅ 已同步遠端 ${repoRelPath}！`);
-    } else {
-      const errText = await putRes.text().catch(() => "");
-      console.warn(
-        `⚠️ 無法自動更新遠端 ${repoRelPath} (HTTP ${putRes.status}): ${errText.slice(0, 180)}`
-      );
-    }
-  } catch (err) {
-    console.warn(`⚠️ 檢查遠端 ${repoRelPath} 時發生錯誤: ${err.message}`);
-  }
 }
 
 function resolveTodayImagePath(outputDir) {
@@ -368,25 +315,6 @@ async function main() {
       token: githubToken,
       newItems: uploadedBufferItems,
       localBufferPath: config.bufferPath,
-    });
-  }
-
-  // 3. Keep cloud runner & desktop scripts synced on GitHub
-  const syncTargets = [
-    ["src/buffer.js", "feat: add evergreen buffer pool module for holiday fallback"],
-    ["src/config.js", "feat: add bufferPath to bot config"],
-    ["src/context.js", "feat: include Taipei hour and minute in date info"],
-    ["src/index.js", "feat: pop buffered artwork at 08:45 when PC is off & block early crons"],
-    ["src/local_plan.js", "feat: auto-plan buffer restock when pool is below target"],
-    ["src/local_publish.js", "feat: upload staged buffer artworks to GitHub pool"],
-  ];
-  for (const [relPath, msg] of syncTargets) {
-    await ensureRemoteFileSynced({
-      repo,
-      branch,
-      token: githubToken,
-      repoRelPath: relPath,
-      commitMessage: msg,
     });
   }
 
