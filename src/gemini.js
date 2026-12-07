@@ -1,5 +1,18 @@
 const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
 
+/**
+ * 6-Pillar "Brain-Expanding" Surreal-Comedy Creative DNA (distilled from personal archive,
+ * designed to inspire 100% original new scenes — never copying past works).
+ */
+export const CREATIVE_DNA_PILLARS = [
+  "1. Epic Scale × Mundane Absurdity: treat an absurd everyday morning moment with blockbuster cinema, ancient temple, or museum-grade solemnity (e.g., colossal mythical/sci-fi figures doing domestic chores, ancient statues locked in a dead-serious board game, epic volcanic/weather phenomena transformed into breakfast spectacle).",
+  "2. Species & Role Swap: drop unexpected animals or creatures into deeply human rituals with totally deadpan expressions (e.g., sea creatures soaking in a mountain hot spring with bath towels, animals running high-intensity street kitchens, museum exhibits, or extreme sports).",
+  "3. Nested Micro-Worlds & Scale Inversion: hide a whole miniature ecosystem inside an everyday object or flip proportions dramatically (e.g., a tranquil koi pond inside an arcade claw machine, an ocean surfing wave pouring from an overturned bottle on a sidewalk, a tiny construction crew assembling breakfast).",
+  "4. Art-History & Pop-Culture Satire (Original & Copyright-Safe): playfully riff on contemporary museum installations, classic woodblock/oil masterpieces, steampunk airships, or theatrical anime action posters — always reimagined with original copyright-safe designs.",
+  "5. Hyper-Tactile Craft & Cinematic Realism: commit 100% to believable physical textures — corrugated cardboard DIY sculptures with real hands/tools, blazing wok fire & oil mist, carved granite, embroidered fabric, speckled pottery, 35mm Kodak film grain, or sunlit woodblock washi.",
+  "6. Inventive Diegetic 「早安」 Carriers: embed 「早安」 inside clever, unexpected physical parts of the scene (mid-air tossed food/steam, carved hot-spring boulder, miniature tabletop pennant flag, bottle brand label, airship hull calligraphy, 3D museum wall signage, corrugated cardboard easel, or cleaning caddy) — NEVER a floating digital banner.",
+].join("\n");
+
 async function callGemini(apiKey, model, payload) {
   const url = `${GEMINI_BASE}/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(
     apiKey
@@ -55,7 +68,7 @@ export function buildBaseImagePrompt({
     "ANTI-CLICHÉ GUARDRAILS:",
     "- Strictly NO cliché scenic sunrise/lotus/flower-field greeting card backgrounds.",
     "- Strictly NO childish kawaii cartoon look, NO glowing neon bevel text, NO motivational quote overlays.",
-    "- Avoid sterile stock-photo still-lifes; let the scene carry an unmistakable, deadpan visual joke or charming everyday contrast while keeping gallery-grade artistic craftsmanship.",
+    "- Avoid sterile stock-photo still-lifes; commit 100% to deadpan brain-expanding surreal contrast (epic scale vs. mundane absurdity, unexpected species/role swap, nested micro-worlds, or hyper-tactile craft wit) while keeping gallery-grade artistic craftsmanship.",
     feedbackBlock,
   ]
     .join("\n")
@@ -78,7 +91,9 @@ export async function draftCreativeBrief(config, params) {
   } = params;
 
   const systemPrompt = `You are an award-winning art director for a modern morning art app aimed at sophisticated adults aged 30+ in Taiwan.
-Your job is to craft a fresh, original, non-cliché morning scene prompt infused with refined deadpan visual contrast humor (museum-grade or magazine-grade craftsmanship depicting delightfully wry, relatable morning moments — never sterile generic still-lifes) where the exact Traditional Chinese greeting 「${greetingText}」 is naturally embedded into a physical object inside the scene (diegetic typography) — NEVER as a floating title or poster banner.
+Your signature style is "brain-expanding deadpan surreal humor × museum/cinema-grade craftsmanship". Draw from this 6-pillar Creative DNA to invent fresh, original visual twists (NEVER copy old scenes verbatim):
+${CREATIVE_DNA_PILLARS}
+Your job is to craft a fresh, original, non-cliché morning scene prompt where the exact Traditional Chinese greeting 「${greetingText}」 is naturally embedded into a physical object inside the scene (diegetic typography) — NEVER as a floating title or poster banner.
 ${
   occasion
     ? `IMPORTANT: Today is ${occasion.nameZh} (${occasion.kindZh})! The artwork MUST tastefully embody the spirit, iconic seasonal foods/objects, and atmosphere of ${occasion.nameZh} rendered in the chosen art medium — elevated, artistic, and refined for adults 30+ (never tacky commercial holiday clipart!).`
@@ -145,8 +160,11 @@ export async function draftWildcardBrief(config, params) {
   const systemPrompt = `You are a visionary creative director for an avant-garde yet warm morning art app made for cultured adults aged 30+ in Taiwan.
 Today is a WILDCARD SURPRISE DAY! Invent a COMPLETELY ORIGINAL visual art medium, unexpected subject/composition, and clever physical diegetic text carrier that does NOT overlap with any medium, style, or carrier from the past 30 days.
 
-Creative inspiration directions (pick something genuinely unexpected, high-impact, and copyright-safe — never generic stock still-lifes):
-- Giant scaly movie-style kaiju monster doing mundane morning activities (ballet in a traditional market, playing guitar by a hotel pool with penguins, sipping espresso), solemn obsidian-armored space-opera villain quietly reading a hardcover book beside teddy bears, weathered giant retro robot watering a tiny flower at sunrise, miniature stormy ocean & sailboat swirling inside a coffee cup beneath a tiny thundercloud, 3D blue whale leaping out of a pencil sketchbook, Bengal tiger napping lazily on a vintage sedan hood, facepalming sleepy raccoon gripping a coffee mug, sunglasses penguin lounging in an Antarctic beach chair sipping juice, great white shark yawning with a deadpan clownfish inside, life-sized polar bear ice sculpture striding down a sunlit city crosswalk, tabby cat driving a commuter car with an iced coffee can, sharpened rainbow colored pencils arranged into a hedgehog, minimalist East-Asian sumi-e ink crane & misty pagoda, macro tree-frog with a single glistening dewdrop, button-collage portrait of an old sea captain, cyanotype sun-print art, vintage Japanese matchbox illustration, etc.
+Creative DNA Blueprint (combine 2-3 pillars to invent a BRAND-NEW, never-before-seen brain-expanding concept — NEVER copy examples literally, always keep it original and copyright-safe):
+${CREATIVE_DNA_PILLARS}
+
+Example creative sparks (for energy & wit reference only — invent something completely new today):
+- Ancient stone temple guardians playing dead-serious morning chess, a volcanic eruption of breakfast treats caught in pots, a serene miniature ecosystem hidden inside an arcade claw machine, sea creatures blissfully soaking in a snowy hot spring with towels on their heads, a street-kitchen animal chef tossing airborne food that forms 「早安」, a corrugated-cardboard DIY animal sculpture on a sunlit craft desk with a real hand adjusting it, a museum monkey/pet investigating an absurd contemporary art installation, a giant airship gliding over a golden harbor, an overturned beverage bottle unleashing a sidewalk surfing wave, a colossal retro robot or kaiju doing mundane household chores, cyanotype sun-print art, vintage Japanese matchbox illustration, etc.
 
 IRONCLAD RULES:
 1. Target audience is 30+ adults: high artistic craft, editorial taste, and unmistakable deadpan visual contrast humor (refined medium paired with a wry, imaginative, or surreal morning moment — never sterile stock-photo still-lifes). Always use original, copyright-safe character descriptions (never trademarked IP names). STRICTLY NO childish kawaii cartoon look, NO cliché scenic sunrise/lotus/flower greeting card backgrounds.

@@ -37,3 +37,13 @@ To guarantee 100% unattended execution without `permission check failed` auto-de
      node C:/Users/hook/.gemini/antigravity/scratch/daily-morning-line-bot/src/local_publish.js
      ```
    `local_publish.js` automatically publishes `today_artwork.*` to LINE + `history.json` AND uploads any `buffer_artwork_*` into GitHub `data/buffer.json` for future weekends/holidays!
+
+## Creative DNA (腦洞大開大人系美學)
+
+All future generated morning artworks should embody the 6-pillar brain-expanding surreal-comedy DNA encoded in `src/styles.js` & `src/gemini.js` (original every day, never copying past works):
+1. **Epic Scale × Mundane Absurdity** (史詩場景／巨物 × 日常荒謬反差)
+2. **Species & Role Swap** (動物／奇幻角色認真執行人類晨間儀式)
+3. **Nested Micro-Worlds & Scale Inversion** (世界觀嵌套與極致比例反轉)
+4. **Art-History & Pop-Culture Satire** (無侵權原創轉譯的藝術史／電影感致敬惡搞)
+5. **Hyper-Tactile Craft & Cinematic Realism** (瓦楞紙板手作、熾熱鍋氣、木刻版畫、35mm 底片、彩繪玻璃等極致物理觸感)
+6. **Inventive Diegetic「早安」Carriers** (空中翻炒食材、溫泉巨石刻字、桌上小旗、瓶身標籤、飛船船身、美術館立體字、瓦楞紙立牌等自然融入物理世界的「早安」彩蛋)

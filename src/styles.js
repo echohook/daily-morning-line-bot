@@ -44,6 +44,24 @@ export const ADULT_STYLES = [
           "elevated 45-degree editorial surrealist macro photograph of a thick white porcelain coffee cup and saucer with a silver spoon on a weathered oak table in golden morning window light; inside the dark glossy coffee, a miniature stormy ocean vortex swirls around a tiny vintage wooden sailboat while a miniature floating thundercloud crackles with a delicate fork of lightning right above the cup",
         carriers: ["ceramic_plate_glaze", "curved_ceramic_mug"],
       },
+      {
+        theme: "everyday_humor",
+        scene:
+          "sunlit morning courtyard of a historic temple park where four ancient weathered stone statues sit dead-seriously around a wooden park table playing a heated game of Chinese chess with steaming teacups, one statue stroking its stone chin in deep strategic agony beside a tiny red embroidered tabletop pennant flag",
+        carriers: ["tabletop_pennant_flag", "wooden_shop_sign"],
+      },
+      {
+        theme: "animal_wit",
+        scene:
+          "sunlit contemporary white-cube art museum gallery photographed on 35mm film, where a solemn golden retriever wearing a miniature museum security badge sits upright staring in deep philosophical awe at an empty gilded picture frame while curious visitors watch behind velvet stanchions beside minimalist 3D gallery wall letters",
+        carriers: ["gallery_wall_3d_letters"],
+      },
+      {
+        theme: "food_craft",
+        scene:
+          "cinematic high-speed morning street-kitchen photograph in golden steam and dramatic wok flames where a dead-serious orange-and-white cat master chef in a crisp white toque and apron tosses sizzling golden noodles, eggs, and scallions high into the air so the mid-air tossed ingredients playfully form clear Traditional Chinese characters",
+        carriers: ["midair_wok_steam_food", "wooden_shop_sign"],
+      },
     ],
     compatibleCarriers: [
       "cafe_window_paint_marker",
@@ -55,6 +73,9 @@ export const ADULT_STYLES = [
       "vintage_license_plate",
       "ceramic_plate_glaze",
       "curved_ceramic_mug",
+      "tabletop_pennant_flag",
+      "gallery_wall_3d_letters",
+      "midair_wok_steam_food",
     ],
   },
   {
@@ -89,11 +110,18 @@ export const ADULT_STYLES = [
           "a richly textured Rembrandt-lit antique wooden library where a solemn spectacled owl sits behind a massive leather-bound hardcover book propped open on a study desk beside an amber reading lamp and a steaming porcelain cup",
         carriers: ["antique_book_cover", "vintage_handwritten_note"],
       },
+      {
+        theme: "everyday_humor",
+        scene:
+          "a dramatic chiaroscuro 17th-century Dutch oil painting of a solemn antique brass-helmet deep-sea diver sitting quietly at a sunlit oak breakfast table delicately watering a single tiny potted succulent with a silver teaspoon beside a miniature embroidered tabletop pennant",
+        carriers: ["tabletop_pennant_flag", "vintage_handwritten_note"],
+      },
     ],
     compatibleCarriers: [
       "curved_ceramic_mug",
       "vintage_handwritten_note",
       "antique_book_cover",
+      "tabletop_pennant_flag",
     ],
   },
   {
@@ -122,12 +150,19 @@ export const ADULT_STYLES = [
           "a sunny Antarctic miniature stop-motion diorama where one smug handcrafted clay penguin wearing cool dark sunglasses reclines lazily in a striped beach chair under a tiny red-and-white umbrella sipping orange juice while dozens of obedient clay penguins stand shivering in neat rows behind it beside a carved wooden sign",
         carriers: ["wooden_shop_sign", "miniature_sticky_note"],
       },
+      {
+        theme: "food_craft",
+        scene:
+          "a bustling stop-motion claymation breakfast construction site bathed in golden sunlight where tiny hard-hat clay hamsters operate miniature yellow tower cranes and wooden scaffolding to hoist a giant pat of melting butter onto a ten-story pancake skyscraper beside a vintage glass syrup bottle",
+        carriers: ["beverage_bottle_label", "miniature_sticky_note"],
+      },
     ],
     compatibleCarriers: [
       "toast_strawberry_jam",
       "toast_scorch_mark",
       "miniature_sticky_note",
       "wooden_shop_sign",
+      "beverage_bottle_label",
     ],
   },
   {
@@ -230,6 +265,12 @@ export const ADULT_STYLES = [
           "a colossal weathered retro-futuristic clockwork giant robot standing majestically atop a misty green mountain ridge at glowing golden sunrise, gently watering a single tiny potted morning glory with a microscopic watering can beside a small trail wooden sign",
         carriers: ["wooden_shop_sign", "street_signpost"],
       },
+      {
+        theme: "urban_architecture",
+        scene:
+          "an epic golden-hour steampunk theatrical cel-animation wide shot of a majestic brass-and-canvas airship gliding serenely over a sunlit misty harbor city with flocks of seagulls and dramatic warm sunbeams illuminating bold calligraphy painted along its curved hull",
+        carriers: ["airship_hull_calligraphy", "station_led_sign"],
+      },
     ],
     compatibleCarriers: [
       "foggy_window_condensation",
@@ -238,6 +279,7 @@ export const ADULT_STYLES = [
       "toast_scorch_mark",
       "wooden_shop_sign",
       "street_signpost",
+      "airship_hull_calligraphy",
     ],
   },
   {
@@ -391,8 +433,14 @@ export const ADULT_STYLES = [
           "a dramatic minimalist ink-and-woodblock composition on handmade washi paper showing a dignified red-crowned crane standing calmly in misty shallow morning water beneath a graceful silhouetted plum branch and glowing pale rising sun, beside a hanging linen noren banner edge",
         carriers: ["linen_noren_curtain", "wooden_shop_sign"],
       },
+      {
+        theme: "animal_wit",
+        scene:
+          "a steaming snow-dusted mountain outdoor hot spring rendered in modern Japanese woodblock print where a serene group of red octopuses soak blissfully with neatly folded white cotton bath towels balanced atop their heads amid floating golden yuzu citrus and a carved granite hot-spring boulder",
+        carriers: ["carved_onsen_boulder", "wooden_shop_sign"],
+      },
     ],
-    compatibleCarriers: ["linen_noren_curtain", "wooden_shop_sign"],
+    compatibleCarriers: ["linen_noren_curtain", "wooden_shop_sign", "carved_onsen_boulder"],
   },
   {
     id: "cozy_pixel_art",
@@ -419,6 +467,12 @@ export const ADULT_STYLES = [
         scene:
           "a luminous 16-bit pixel-art industrial warehouse interior bathed in dramatic shafts of morning sunlight from high skylights, where a colossal 30-foot glowing beckoning lucky cat mech stands solemnly raising one giant paw while a tiny human worker looks up holding a coffee cup beneath an amber LED overhead sign",
         carriers: ["station_led_sign", "wooden_shop_sign"],
+      },
+      {
+        theme: "everyday_humor",
+        scene:
+          "an illuminated cozy pixel-art arcade claw machine whose glass cabinet miraculously contains a tranquil sunlit Japanese koi pond and mossy waterfall, while the descending steel claw gently hoists a deadpan straw-hat frog who calmly keeps reading a tiny folded morning newspaper beside a wooden dock plaque",
+        carriers: ["wooden_shop_sign", "station_led_sign"],
       },
     ],
     compatibleCarriers: [
@@ -453,11 +507,18 @@ export const ADULT_STYLES = [
           "a razor-sharp studio flat-lay craft artwork arranged on matte charcoal paper where dozens of sharpened rainbow wooden colored pencils radiate seamlessly to form the spiky back of a charming wide-eyed little hedgehog waking up in warm morning side-light beside a tactile cut-paper note",
         carriers: ["papercut_cutout_letters", "miniature_sticky_note"],
       },
+      {
+        theme: "animal_wit",
+        scene:
+          "a hyper-tactile sunlit craft-desk macro photograph of an intricate handcrafted corrugated-cardboard sculpture of a wide-eyed woodland fox surrounded by cardboard scraps, craft scissors, and a glue gun while a real human hand gently adjusts its cardboard ear beside a miniature hand-brushed corrugated-cardboard easel sign",
+        carriers: ["cardboard_craft_sign"],
+      },
     ],
     compatibleCarriers: [
       "linen_embroidery_stitch",
       "papercut_cutout_letters",
       "miniature_sticky_note",
+      "cardboard_craft_sign",
     ],
   },
   {
@@ -509,12 +570,19 @@ export const ADULT_STYLES = [
           "cinematic sunlit downtown street scene photographed in crisp architectural realism where a crystal-clear life-sized carved ice sculpture of a polar bear striding calmly on a frosted ice pedestal glides down the middle of a quiet morning crosswalk while warm sunrise light gleams through the translucent ice",
         carriers: ["ice_sculpted_pedestal", "street_signpost"],
       },
+      {
+        theme: "animal_wit",
+        scene:
+          "golden-hour low-angle street macro photograph where a giant overturned retro glass milk bottle resting on a sunlit suburban curb pours out a foaming miniature turquoise ocean wave across the asphalt, while a tiny sunglasses-wearing corgi surfs the crest with heroic balance right beside the bottle's vintage printed label",
+        carriers: ["beverage_bottle_label", "street_signpost"],
+      },
     ],
     compatibleCarriers: [
       "rooftop_painted_sign",
       "wooden_shop_sign",
       "ice_sculpted_pedestal",
       "street_signpost",
+      "beverage_bottle_label",
     ],
   },
 ];
@@ -708,6 +776,48 @@ export const DIEGETIC_CARRIERS = {
     nameZh: "透明冰雕底座鑿刻字",
     promptInstruction:
       "deeply chiseled in bold, tactile sculpted block-brush lettering directly into the frosted translucent front face of the carved ice pedestal beneath the sculpture, catching crisp sunrise refractions",
+  },
+  tabletop_pennant_flag: {
+    id: "tabletop_pennant_flag",
+    nameZh: "復古桌上迷你刺繡小旗",
+    promptInstruction:
+      "neatly embroidered in warm gold thread calligraphy onto a small standing crimson-and-gold cloth pennant flag mounted on a tiny brass pole right in the middle of the table",
+  },
+  carved_onsen_boulder: {
+    id: "carved_onsen_boulder",
+    nameZh: "溫泉庭園天然巨石刻字",
+    promptInstruction:
+      "boldly carved in deep weathered stone-chiseled brush calligraphy directly into the mossy dark granite boulder beside the steaming water, catching crisp morning sunlight",
+  },
+  beverage_bottle_label: {
+    id: "beverage_bottle_label",
+    nameZh: "復古瓶裝飲料品牌標籤",
+    promptInstruction:
+      "printed in clean, characterful retro Japanese/Taiwanese brush-display brand typography right on the curved paper wrap-around label of the vintage glass or plastic bottle in the scene",
+  },
+  airship_hull_calligraphy: {
+    id: "airship_hull_calligraphy",
+    nameZh: "巨型飛船／交通工具船身大字",
+    promptInstruction:
+      "painted in sweeping, monumental dark sepia ink-brush calligraphy directly across the curved sunlit canvas hull of the giant airship, following its exact ribbing and golden-hour light falloff",
+  },
+  gallery_wall_3d_letters: {
+    id: "gallery_wall_3d_letters",
+    nameZh: "美術館白牆立體展間字",
+    promptInstruction:
+      "mounted cleanly as crisp architectural 3D matte-yellow or brushed-brass dimensional gallery exhibition letters directly on the sunlit white museum wall, casting subtle realistic drop shadows",
+  },
+  cardboard_craft_sign: {
+    id: "cardboard_craft_sign",
+    nameZh: "手作瓦楞紙板立牌手寫字",
+    promptInstruction:
+      "hand-brushed in lively, warm dark-espresso marker calligraphy onto a handmade corrugated cardboard mini easel sign resting on the craft desk, showing authentic cardboard ridges and torn edges",
+  },
+  midair_wok_steam_food: {
+    id: "midair_wok_steam_food",
+    nameZh: "空中翻騰食材／蒸氣拼字",
+    promptInstruction:
+      "cleverly and legibly formed in mid-air by the dynamically tossed golden fried food, sizzling shrimp, and scallions rising out of the blazing wok, with unmistakable crisp Traditional Chinese stroke structure",
   },
 };
 
