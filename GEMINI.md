@@ -24,7 +24,7 @@ To guarantee 100% unattended execution without `permission check failed` auto-de
 
 2. **Step 2 & 3 (Generate & Verify Chinese Strokes)**:
    - Invoke `image-generator` for today's `imagePrompt` (when `status === "ready"`) and for each item in `bufferPlans` (if any).
-   - Inspect every generated image via `read_file` to verify the Traditional Chinese characters 「早安」 have 100% accurate strokes and are naturally embedded in the physical object with zero floating title banners. Retry `image-generator` once if any image has garbled or floating text.
+   - Inspect every generated image via `read_file` to verify the Traditional Chinese characters 「早安」 have 100% accurate strokes, are naturally embedded in the physical object with zero floating title banners, AND use expressive handcrafted lettering (flowing ink-brush calligraphy 毛筆字, natural fountain-pen handwriting 鋼筆字, or textured paint-brush strokes 油漆刷字 — NEVER stiff computer Ming/Songti 細明體). Retry `image-generator` once if any image has garbled text, floating banners, or stiff computer Ming/Songti font.
 
 3. **Step 4 (`local_publish.js`) — NEVER pass `--image` or ANY CLI flags/quotes**:
    Even if the prompt mentions `--image "<saved_image_path>"`, **do NOT pass `--image` or any arguments** to `local_publish.js`.

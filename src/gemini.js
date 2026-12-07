@@ -62,7 +62,7 @@ export function buildBaseImagePrompt({
     `- Do NOT place any floating title, top header, poster banner, border text, speech bubble banner, or watermark anywhere on the image.`,
     `- The ONLY text in the entire image must be the exact Traditional Chinese characters 「${greetingText}」.`,
     `- Physical text placement: 「${greetingText}」 is ${carrier.promptInstruction}.`,
-    `- Expressive typography variety: Do NOT default to stiff, generic computer Ming/Songti (細明體/新細明體) system fonts! Render 「${greetingText}」 with handcrafted, characterful Traditional Chinese lettering that authentically matches the carrier and art style (such as expressive fountain-pen handwriting, fluid Chinese brush calligraphy, retro Taiwanese hand-painted signboard script, artisan chalk lettering, or warm rounded display craft lettering).`,
+    `- Expressive handcrafted typography (CRITICAL — STRICTLY NO COMPUTER FONTS): NEVER render 「${greetingText}」 in stiff, rigid computer Ming/Songti (細明體/新細明體/宋體), Heiti, or uniform printed fonts! Instead, render 「${greetingText}」 with bold, organic, unmistakably human-made Traditional Chinese lettering that matches the scene — specifically choose one of: (a) expressive flowing Chinese ink-brush calligraphy (豪放流暢毛筆行書，有明顯粗細頓挫與飛白筆觸), (b) lively natural fountain-pen handwriting (自然手寫鋼筆字，帶筆尖粗細變化與些微手寫傾斜), or (c) vigorous textured paint-brush lettering (手工油漆刷大筆揮毫，可見刷毛紋理與邊緣毛邊).`,
     `- The characters 「${greetingText}」 must strictly follow the physical perspective, material texture, lighting, and shadow of that object while remaining 100% accurate in Traditional Chinese strokes and effortlessly readable.`,
     "",
     "ANTI-CLICHÉ GUARDRAILS:",
@@ -102,7 +102,7 @@ ${
 Return valid JSON only with these keys:
 - "scene_title_zh": short evocative Traditional Chinese title (under 14 chars)
 - "caption_zh": one understated Traditional Chinese sentence noting today's style & where the greeting is hidden (no clichés, no boomer preachiness)
-- "image_prompt": detailed English prompt for a 1:1 square image generation model, explicitly enforcing the chosen art style, the physical text carrier, expressive handcrafted Traditional Chinese typography (fountain-pen script, brush calligraphy, retro Taiwanese signboard lettering, chalk hand-lettering, etc. — NEVER monotonous generic computer Ming/Songti font), exact Traditional Chinese characters 「${greetingText}」, zero floating overlay text, and refined 30+ adult aesthetics.`;
+- "image_prompt": detailed English prompt for a 1:1 square image generation model, explicitly enforcing the chosen art style, the physical text carrier, expressive handcrafted Traditional Chinese typography (bold flowing ink-brush calligraphy with dramatic thick-to-thin dry-brush strokes, lively natural fountain-pen handwriting, or vigorous textured paint-brush lettering with visible bristle strokes — STRICTLY FORBID stiff computer Ming/Songti/細明體 or uniform printed system fonts!), exact Traditional Chinese characters 「${greetingText}」, zero floating overlay text, and refined 30+ adult aesthetics.`;
 
   const occasionLine = occasion
     ? `SPECIAL HOLIDAY / SOLAR TERM TODAY: ${occasion.nameZh} (${occasion.kindZh}) — Visual Direction: ${occasion.visualCue}`
@@ -169,7 +169,7 @@ Example creative sparks (for energy & wit reference only — invent something co
 IRONCLAD RULES:
 1. Target audience is 30+ adults: high artistic craft, editorial taste, and unmistakable deadpan visual contrast humor (refined medium paired with a wry, imaginative, or surreal morning moment — never sterile stock-photo still-lifes). Always use original, copyright-safe character descriptions (never trademarked IP names). STRICTLY NO childish kawaii cartoon look, NO cliché scenic sunrise/lotus/flower greeting card backgrounds.
 2. DIEGETIC TEXT ONLY: The exact Traditional Chinese characters 「${greetingText}」 must be physically part of a real object inside the artwork — NEVER a floating title, top header, poster banner, or digital overlay.
-3. EXPRESSIVE TYPOGRAPHY VARIETY: Do NOT default to monotonous computer Ming/Songti (細明體) system fonts! Pair 「${greetingText}」 with expressive handcrafted lettering matching the scene (fountain-pen handwriting, fluid Chinese brush calligraphy, retro Taiwanese hand-painted signboard script, artisan chalk lettering, carved woodblock Kaishu, or bold retro display lettering) while keeping every Traditional Chinese stroke 100% crisp, high-contrast, and unmistakable.
+3. EXPRESSIVE HANDCRAFTED TYPOGRAPHY (STRICTLY NO 細明體 / COMPUTER FONTS): NEVER render 「${greetingText}」 in stiff computer Ming/Songti (細明體/新細明體) or uniform printed fonts! Always specify bold, organic, unmistakably handcrafted lettering — either flowing Chinese ink-brush calligraphy with thick-to-thin brush dynamics & dry-brush texture (毛筆行書), lively natural fountain-pen handwriting (手寫鋼筆字), or vigorous paint-brush strokes with visible bristle texture (油漆刷手繪字) — while keeping every Traditional Chinese stroke 100% crisp, high-contrast, and unmistakable.
 
 Return valid JSON only with these exact keys:
 - "medium_id": short lowercase snake_case english medium tag (e.g. "cyanotype_print", "matchbox_art", "letterpress_blocks")
@@ -295,7 +295,7 @@ export async function generateImage(config, prompt) {
  */
 export async function inspectImageQuality(config, image, expectedText, carrier) {
   const prompt = `Inspect this generated morning greeting image strictly against 3 quality criteria:
-1. "text_accurate": Does the image display the EXACT Traditional Chinese characters 「${expectedText}」 clearly with accurate strokes and zero garbled/extra gibberish characters?
+1. "text_accurate": Does the image display the EXACT Traditional Chinese characters 「${expectedText}」 clearly with accurate strokes, zero garbled/extra gibberish characters, AND expressive handcrafted lettering (brush calligraphy, fountain-pen handwriting, or paint-brush strokes — NOT stiff computer Ming/Songti 細明體)?
 2. "is_diegetic": Is the text naturally integrated into a physical object inside the scene (expected carrier: ${carrier.nameZh} / ${carrier.id}), and NOT slapped on as a floating top title, poster header, or digital overlay?
 3. "fits_adult_aesthetic": Is the visual taste refined and appealing to adults 30+ (NOT a childish kawaii cartoon, NOT an old-fashioned cliché sunrise/lotus/glitter greeting card)?
 

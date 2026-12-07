@@ -779,9 +779,9 @@ export const DIEGETIC_CARRIERS = {
   },
   tabletop_pennant_flag: {
     id: "tabletop_pennant_flag",
-    nameZh: "復古桌上迷你刺繡小旗",
+    nameZh: "復古桌上迷你手繪毛筆小旗",
     promptInstruction:
-      "neatly embroidered in warm gold thread calligraphy onto a small standing crimson-and-gold cloth pennant flag mounted on a tiny brass pole right in the middle of the table",
+      "boldly hand-brushed in sweeping, expressive flowing Chinese ink-brush calligraphy (dynamic thick-to-thin brush strokes, energetic taper and subtle dry-brush texture — strictly NOT stiff computer Ming/Songti font) in warm gold paint onto a small standing crimson cloth pennant flag mounted on a tiny brass pole right in the middle of the table",
   },
   carved_onsen_boulder: {
     id: "carved_onsen_boulder",
