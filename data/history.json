@@ -138,6 +138,19 @@
       "greetingText": "早安",
       "sceneTitleZh": "《紐約客》雜誌風格鋼筆單格幽默漫畫",
       "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1796261597767_s3_new_yorker_cartoon.jpg"
+    },
+    {
+      "date": "2026-12-07",
+      "mode": "image",
+      "source": "cloud_buffer",
+      "isWildcard": false,
+      "medium": "retro_graphic",
+      "theme": "animal_wit",
+      "styleId": "vinyl_swiss_graphic",
+      "carrierId": "sketchbook_page_corner",
+      "greetingText": "早安",
+      "sceneTitleZh": "破紙躍出素描本的 3D 藍鯨 × 鋼筆行楷",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_20261206_s1_sketchbook_whale.jpg"
     }
   ]
 }
