@@ -116,12 +116,19 @@ export const ADULT_STYLES = [
           "a dramatic chiaroscuro 17th-century Dutch oil painting of a solemn antique brass-helmet deep-sea diver sitting quietly at a sunlit oak breakfast table delicately watering a single tiny potted succulent with a silver teaspoon beside a miniature embroidered tabletop pennant",
         carriers: ["tabletop_pennant_flag", "vintage_handwritten_note"],
       },
+      {
+        theme: "animal_wit",
+        scene:
+          "sunlit cluttered painter's studio photograph featuring a wooden easel holding a fresh, swirling Van-Gogh-inspired thick palette-knife impasto oil painting of a wide-eyed nocturnal owl gazing at golden morning swirls, surrounded by paint-stained brushes, wooden palette, and squeezed cadmium-yellow oil paint tubes",
+        carriers: ["impasto_oil_paint_strokes", "vintage_handwritten_note"],
+      },
     ],
     compatibleCarriers: [
       "curved_ceramic_mug",
       "vintage_handwritten_note",
       "antique_book_cover",
       "tabletop_pennant_flag",
+      "impasto_oil_paint_strokes",
     ],
   },
   {
@@ -224,6 +231,12 @@ export const ADULT_STYLES = [
           "an underwater editorial ink-and-watercolor cartoon where a colossal great white shark opens its jaw wide in a dramatic morning yawn, while a tiny deadpan clownfish hovers calmly right inside the shark's mouth holding a minuscule morning newspaper",
         carriers: ["newspaper_corner", "sketchbook_page_corner"],
       },
+      {
+        theme: "plants_home",
+        scene:
+          "an airy, poetic wet-on-wet watercolor illustration on textured cotton paper with delicate indigo and warm ochre pigment bleeds, where a curious red fox, a gentle blue tapir, and a tiny pond heron gather quietly by a morning puddle beneath drifting autumn leaves",
+        carriers: ["watercolor_pigment_wash", "sketchbook_page_corner"],
+      },
     ],
     compatibleCarriers: [
       "newspaper_corner",
@@ -231,6 +244,7 @@ export const ADULT_STYLES = [
       "desk_sticky_note",
       "tabletop_chalkboard",
       "sketchbook_page_corner",
+      "watercolor_pigment_wash",
     ],
   },
   {
@@ -271,6 +285,12 @@ export const ADULT_STYLES = [
           "an epic golden-hour steampunk theatrical cel-animation wide shot of a majestic brass-and-canvas airship gliding serenely over a sunlit misty harbor city with flocks of seagulls and dramatic warm sunbeams illuminating bold calligraphy painted along its curved hull",
         carriers: ["airship_hull_calligraphy", "station_led_sign"],
       },
+      {
+        theme: "urban_architecture",
+        scene:
+          "a monumental sunlit industrial sci-fi hangar bay packed with steel catwalks, overhead yellow cranes, and tiny engineers sipping morning coffee on a maintenance gantry beside an original towering cobalt-and-white articulated giant mecha undergoing morning pre-flight checks with crisp aerospace markings stenciled on its shoulder armor",
+        carriers: ["mecha_armor_stencil", "station_led_sign"],
+      },
     ],
     compatibleCarriers: [
       "foggy_window_condensation",
@@ -280,6 +300,7 @@ export const ADULT_STYLES = [
       "wooden_shop_sign",
       "street_signpost",
       "airship_hull_calligraphy",
+      "mecha_armor_stencil",
     ],
   },
   {
@@ -342,8 +363,19 @@ export const ADULT_STYLES = [
           "an atmospheric sci-fi desert-planet miniature brick diorama bathed in warm twin-sunrise light, where a solemn obsidian-armored space-opera dark lord in a black brick cape sits cross-legged calmly reading a tiny hardcover book surrounded by two cute miniature brick teddy bears and a printed brick plaque",
         carriers: ["brick_tile_sign", "antique_book_cover"],
       },
+      {
+        theme: "everyday_humor",
+        scene:
+          "sunlit cluttered model-maker's wooden workbench bathed in dramatic golden window beams, where a bold low-poly faceted geometric resin sculpture of a fierce miniature armored lynx poses heroically amid tiny wrenches, paint jars, and soldering tools right behind fresh claw-carved lettering etched into the scarred timber bench",
+        carriers: ["workbench_claw_carving", "brick_tile_sign"],
+      },
     ],
-    compatibleCarriers: ["brick_tile_sign", "wooden_shop_sign", "antique_book_cover"],
+    compatibleCarriers: [
+      "brick_tile_sign",
+      "wooden_shop_sign",
+      "antique_book_cover",
+      "workbench_claw_carving",
+    ],
   },
   {
     id: "vinyl_swiss_graphic",
@@ -439,8 +471,19 @@ export const ADULT_STYLES = [
           "a steaming snow-dusted mountain outdoor hot spring rendered in modern Japanese woodblock print where a serene group of red octopuses soak blissfully with neatly folded white cotton bath towels balanced atop their heads amid floating golden yuzu citrus and a carved granite hot-spring boulder",
         carriers: ["carved_onsen_boulder", "wooden_shop_sign"],
       },
+      {
+        theme: "animal_wit",
+        scene:
+          "a charming monochrome Prussian-indigo handmade linocut rubber-stamp relief print on textured warm cream paper showing three scarf-wearing winter cats merrily pushing a floral wooden sled beneath snowy pine branches and a tiny cabin chimney",
+        carriers: ["linocut_rubber_stamp"],
+      },
     ],
-    compatibleCarriers: ["linen_noren_curtain", "wooden_shop_sign", "carved_onsen_boulder"],
+    compatibleCarriers: [
+      "linen_noren_curtain",
+      "wooden_shop_sign",
+      "carved_onsen_boulder",
+      "linocut_rubber_stamp",
+    ],
   },
   {
     id: "cozy_pixel_art",
@@ -818,6 +861,36 @@ export const DIEGETIC_CARRIERS = {
     nameZh: "空中翻騰食材／蒸氣拼字",
     promptInstruction:
       "cleverly and legibly formed in mid-air by the dynamically tossed golden fried food, sizzling shrimp, and scallions rising out of the blazing wok, with unmistakable crisp Traditional Chinese stroke structure",
+  },
+  impasto_oil_paint_strokes: {
+    id: "impasto_oil_paint_strokes",
+    nameZh: "畫布厚塗刮刀立體油畫顏料字",
+    promptInstruction:
+      "sculpted in thick, raised cadmium-yellow impasto oil paint ridges directly onto the painted canvas on the easel using a palette knife, with palpable 3D paint peaks catching sunlit highlights and tiny shadows",
+  },
+  mecha_armor_stencil: {
+    id: "mecha_armor_stencil",
+    nameZh: "巨型機甲裝甲板工業噴漆軍規字",
+    promptInstruction:
+      "crisply stenciled in clean white industrial aerospace/military decal typography directly across the matte cobalt-blue shoulder armor plate of the giant mecha, following the armor's panel seams and subtle weathering",
+  },
+  workbench_claw_carving: {
+    id: "workbench_claw_carving",
+    nameZh: "模型工坊木桌深深抓刻／鑿刻字",
+    promptInstruction:
+      "deeply gouged and claw-carved directly into the scarred, weathered timber surface of the foreground wooden workbench, catching dramatic warm raking morning sunlight inside the carved grooves",
+  },
+  linocut_rubber_stamp: {
+    id: "linocut_rubber_stamp",
+    nameZh: "單色靛藍橡皮章／凸版手刻字",
+    promptInstruction:
+      "boldly hand-carved in charming organic relief-stamp lettering right into the monochrome indigo linocut print block, showing authentic hand-cut edges and tactile ink grain on cream paper",
+  },
+  watercolor_pigment_wash: {
+    id: "watercolor_pigment_wash",
+    nameZh: "濕畫法水彩暈染手繪字",
+    promptInstruction:
+      "gracefully hand-painted in expressive translucent cobalt-and-ochre wet-on-wet watercolor brush lettering directly onto the textured cold-press cotton paper, with organic pigment granulation and soft bled edges",
   },
 };
 
