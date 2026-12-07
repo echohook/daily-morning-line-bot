@@ -24,7 +24,7 @@ To guarantee 100% unattended execution without `permission check failed` auto-de
 
 2. **Step 2 & 3 (Generate & Verify Chinese Strokes)**:
    - Invoke `image-generator` for today's `imagePrompt` (when `status === "ready"`) and for each item in `bufferPlans` (if any).
-   - Inspect every generated image via `read_file` to verify the Traditional Chinese characters 「早安」 have 100% accurate strokes, are naturally embedded in the physical object with zero floating title banners, AND use expressive handcrafted lettering (flowing ink-brush calligraphy 毛筆字, natural fountain-pen handwriting 鋼筆字, or textured paint-brush strokes 油漆刷字 — NEVER stiff computer Ming/Songti 細明體). Retry `image-generator` once if any image has garbled text, floating banners, or stiff computer Ming/Songti font.
+   - Inspect every generated image via `read_file` to verify the Traditional Chinese characters 「早安」 have 100% accurate strokes, are naturally embedded in the physical object with zero floating title banners, AND use imaginative handcrafted or material-born lettering fitting the scene (e.g., brush calligraphy, fountain-pen script, paint-brush strokes, chiseled stone/ice, tossed food/steam, collage, embroidery, retro signboard, 3D craft letters, etc. — NEVER stiff computer Ming/Songti 細明體). Retry `image-generator` once if any image has garbled text, floating banners, or stiff computer Ming/Songti font.
 
 3. **Step 4 (`local_publish.js`) — NEVER pass `--image` or ANY CLI flags/quotes**:
    Even if the prompt mentions `--image "<saved_image_path>"`, **do NOT pass `--image` or any arguments** to `local_publish.js`.
@@ -46,4 +46,4 @@ All future generated morning artworks should embody the 6-pillar brain-expanding
 3. **Nested Micro-Worlds & Scale Inversion** (世界觀嵌套與極致比例反轉)
 4. **Art-History & Pop-Culture Satire** (無侵權原創轉譯的藝術史／電影感致敬惡搞)
 5. **Hyper-Tactile Craft & Cinematic Realism** (瓦楞紙板手作、熾熱鍋氣、木刻版畫、35mm 底片、彩繪玻璃等極致物理觸感)
-6. **Inventive Diegetic「早安」Carriers** (空中翻炒食材、溫泉巨石刻字、桌上小旗、瓶身標籤、飛船船身、美術館立體字、瓦楞紙立牌等自然融入物理世界的「早安」彩蛋)
+6. **Inventive Diegetic「早安」Carriers & Material-Born Typography** (把字體本身也當成腦洞 DNA：不限於固定幾種字體，自由依場景材質發想各種態樣——毛筆、鋼筆、油漆刷、空中翻炒食材、蒸氣雲霧、鑿刻石冰、撕紙拼貼、刺繡、陶瓷釉繪、復古招牌、立體展間字等，唯獨禁用死板細明體)
