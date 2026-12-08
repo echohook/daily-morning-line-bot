@@ -151,6 +151,19 @@
       "greetingText": "早安",
       "sceneTitleZh": "破紙躍出素描本的 3D 藍鯨 × 鋼筆行楷",
       "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_20261206_s1_sketchbook_whale.jpg"
+    },
+    {
+      "date": "2026-12-08",
+      "mode": "image",
+      "source": "desktop_local",
+      "isWildcard": false,
+      "medium": "stained_glass",
+      "theme": "plants_home",
+      "styleId": "stained_glass_mosaic",
+      "carrierId": "mosaic_tile_inlay",
+      "greetingText": "早安",
+      "sceneTitleZh": "復古彩繪玻璃 × 晨光馬賽克拼貼",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/2026-12-08_stained_glass_mosaic.jpg"
     }
   ]
 }
