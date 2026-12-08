@@ -44,7 +44,7 @@ export function buildEvergreenBufferPrompt({
   greetingText = "早安",
 }) {
   return [
-    "Create a 1:1 square artwork designed as a refined, modern morning greeting with subtle deadpan visual humor for adults aged 30+.",
+    "Create a vertical 9:16 mobile-portrait artwork (aspect ratio 9:16, tall full-screen phone composition) designed as a refined, modern morning greeting with subtle deadpan visual humor for adults aged 30+.",
     "",
     `ART STYLE: ${style.artDirection}`,
     `SCENE: ${sceneSeed}. Atmospheric morning context: crisp golden morning sunlight, ${season} season, deadpan high-craft visual contrast and wry everyday morning charm.`,

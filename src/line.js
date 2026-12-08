@@ -72,7 +72,7 @@ export function buildPromptPushPayload({
   );
 
   const headerMsg = headerLines.join("\n");
-  const copyablePrompt = `請幫我生成一張 1:1 正方形圖片（不要加任何浮動標題字）：\n\n${brief.imagePrompt}`;
+  const copyablePrompt = `請幫我生成一張 9:16 手機直式全螢幕圖片（不要加任何浮動標題字）：\n\n${brief.imagePrompt}`;
 
   return {
     to: targetId,

@@ -22,8 +22,8 @@ To guarantee 100% unattended execution without `permission check failed` auto-de
    - If `"status"` is `"ready"`, generate today's artwork (`imagePrompt`) AND any items listed in `"bufferPlans"` (if non-empty, used to restock the holiday buffer pool after weekends/leave days).
    - If `"status"` is `"buffer_topup_only"`, today's LINE image was already sent (e.g. by the 08:45 cloud buffer while PC was off); only generate the items in `"bufferPlans"` to restock the buffer pool!
 
-2. **Step 2 & 3 (Generate & Verify Chinese Strokes)**:
-   - Invoke `image-generator` for today's `imagePrompt` (when `status === "ready"`) and for each item in `bufferPlans` (if any).
+2. **Step 2 & 3 (Generate 9:16 Vertical Mobile Art & Verify Chinese Strokes)**:
+   - Invoke `image-generator` with **vertical 9:16 mobile-portrait aspect ratio (`9:16`)** for today's `imagePrompt` (when `status === "ready"`) and for each item in `bufferPlans` (if any).
    - Inspect every generated image via `read_file` to verify the Traditional Chinese characters 「早安」 have 100% accurate strokes, are naturally embedded in the physical object with zero floating title banners, AND use imaginative handcrafted or material-born lettering fitting the scene (e.g., brush calligraphy, fountain-pen script, paint-brush strokes, chiseled stone/ice, tossed food/steam, collage, embroidery, retro signboard, 3D craft letters, etc. — NEVER stiff computer Ming/Songti 細明體). Retry `image-generator` once if any image has garbled text, floating banners, or stiff computer Ming/Songti font.
 
 3. **Step 4 (`local_publish.js`) — NEVER pass `--image` or ANY CLI flags/quotes**:

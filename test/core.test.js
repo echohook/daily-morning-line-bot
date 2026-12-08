@@ -166,12 +166,12 @@ test("LINE payload builder formats image-only and image+caption payloads", () =>
     weather: { city: "台北", weatherZh: "晴朗", tempC: 26 },
     style: ADULT_STYLES[0],
     carrier: DIEGETIC_CARRIERS[ADULT_STYLES[0].compatibleCarriers[0]],
-    brief: { imagePrompt: "A 1:1 editorial photo with 早安 on glass" },
+    brief: { imagePrompt: "A 9:16 vertical editorial photo with 早安 on glass" },
   });
   assert.equal(promptPayload.to, "U12345");
   assert.equal(promptPayload.messages.length, 2);
   assert.match(promptPayload.messages[0].text, /今日早安圖靈感/);
-  assert.match(promptPayload.messages[1].text, /請幫我生成一張 1:1 正方形圖片/);
+  assert.match(promptPayload.messages[1].text, /請幫我生成一張 9:16 手機直式全螢幕圖片/);
 });
 
 test("CLI args parser and weather code mapper work correctly", () => {

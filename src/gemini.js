@@ -53,7 +53,7 @@ export function buildBaseImagePrompt({
     : `SCENE: ${sceneSeed}. Atmospheric morning context: ${weather.weatherCue}, ${dateInfo.season} season, ${dateInfo.weekdayMood}.`;
 
   return [
-    "Create a 1:1 square artwork designed as a refined, modern morning greeting with subtle deadpan visual humor for adults aged 30+.",
+    "Create a vertical 9:16 mobile-portrait artwork (aspect ratio 9:16, tall full-screen phone composition) designed as a refined, modern morning greeting with subtle deadpan visual humor for adults aged 30+.",
     "",
     `ART STYLE: ${style.artDirection}`,
     sceneLine,
@@ -102,7 +102,7 @@ ${
 Return valid JSON only with these keys:
 - "scene_title_zh": short evocative Traditional Chinese title (under 14 chars)
 - "caption_zh": one understated Traditional Chinese sentence noting today's style & where the greeting is hidden (no clichés, no boomer preachiness)
-- "image_prompt": detailed English prompt for a 1:1 square image generation model, explicitly enforcing the chosen art style, the physical text carrier, imaginative material-born or handcrafted Traditional Chinese typography as part of the Creative DNA (freely inventing any expressive form that fits the scene — brush calligraphy, fountain-pen script, paint-brush strokes, sculpted/chiseled/stitched/collage/food/steam/signboard/3D letters, etc. — STRICTLY FORBID stiff computer Ming/Songti/細明體 or uniform printed system fonts!), exact Traditional Chinese characters 「${greetingText}」, zero floating overlay text, and refined 30+ adult aesthetics.`;
+- "image_prompt": detailed English prompt for a vertical 9:16 mobile-portrait image generation model, explicitly enforcing the chosen art style, the physical text carrier, imaginative material-born or handcrafted Traditional Chinese typography as part of the Creative DNA (freely inventing any expressive form that fits the scene — brush calligraphy, fountain-pen script, paint-brush strokes, sculpted/chiseled/stitched/collage/food/steam/signboard/3D letters, etc. — STRICTLY FORBID stiff computer Ming/Songti/細明體 or uniform printed system fonts!), exact Traditional Chinese characters 「${greetingText}」, zero floating overlay text, and refined 30+ adult aesthetics.`;
 
   const occasionLine = occasion
     ? `SPECIAL HOLIDAY / SOLAR TERM TODAY: ${occasion.nameZh} (${occasion.kindZh}) — Visual Direction: ${occasion.visualCue}`
@@ -117,7 +117,7 @@ Required Physical Text Carrier (${carrier.id}): ${carrier.promptInstruction}
 Exact Traditional Chinese Text to Embed: 「${greetingText}」
 Past 30 days history (MUST create a fresh visual variation, different subject/details from these): ${recentSummaries.length ? recentSummaries.join(" | ") : "None"}
 
-Write a vivid, cohesive, tactile 1:1 image prompt where 「${greetingText}」 looks 100% physically part of the scene and is completely accurate and legible.`;
+Write a vivid, cohesive, tactile vertical 9:16 mobile-portrait image prompt where 「${greetingText}」 looks 100% physically part of the scene and is completely accurate and legible.`;
 
   try {
     const data = await callGemini(config.geminiApiKey, config.geminiTextModel, {
@@ -178,7 +178,7 @@ Return valid JSON only with these exact keys:
 - "carrier_name_zh": concise Traditional Chinese description of where 「${greetingText}」 is hidden
 - "scene_title_zh": short poetic or witty Traditional Chinese title (under 14 chars)
 - "caption_zh": one understated Traditional Chinese sentence describing today's surprise style & text placement
-- "image_prompt": detailed English prompt for a 1:1 square image generation model with strict diegetic text rules for 「${greetingText}」 and anti-cliché guardrails.`;
+- "image_prompt": detailed English prompt for a vertical 9:16 mobile-portrait image generation model with strict diegetic text rules for 「${greetingText}」 and anti-cliché guardrails.`;
 
   const userPrompt = `Today: ${dateInfo.dateStr} (${dateInfo.weekdayZh}, ${dateInfo.season})
 Mood: ${dateInfo.weekdayMood}
@@ -187,7 +187,7 @@ Exact Traditional Chinese Text to Embed: 「${greetingText}」
 Past 30 days history to STRICTLY AVOID repeating:
 ${recentSummaries.length ? recentSummaries.join("\n") : "None yet"}
 
-Invent a fresh, delightful, museum-or-magazine-worthy 1:1 concept for today!`;
+Invent a fresh, delightful, museum-or-magazine-worthy vertical 9:16 mobile-portrait concept for today!`;
 
   const data = await callGemini(config.geminiApiKey, config.geminiTextModel, {
     systemInstruction: { parts: [{ text: systemPrompt }] },
@@ -243,7 +243,7 @@ export async function generateImage(config, prompt) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         instances: [{ prompt }],
-        parameters: { sampleCount: 1, aspectRatio: "1:1", outputMimeType: "image/jpeg" },
+        parameters: { sampleCount: 1, aspectRatio: "9:16", outputMimeType: "image/jpeg" },
       }),
       signal: AbortSignal.timeout(90000),
     });
@@ -267,7 +267,7 @@ export async function generateImage(config, prompt) {
     contents: [{ role: "user", parts: [{ text: prompt }] }],
     generationConfig: {
       responseModalities: ["TEXT", "IMAGE"],
-      imageConfig: { aspectRatio: "1:1" },
+      imageConfig: { aspectRatio: "9:16" },
     },
   });
 
