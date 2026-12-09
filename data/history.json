@@ -164,6 +164,19 @@
       "greetingText": "早安",
       "sceneTitleZh": "復古彩繪玻璃 × 晨光馬賽克拼貼",
       "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/2026-12-08_stained_glass_mosaic.jpg"
+    },
+    {
+      "date": "2026-12-09",
+      "mode": "image",
+      "source": "desktop_local",
+      "isWildcard": false,
+      "medium": "brick_build",
+      "theme": "everyday_humor",
+      "styleId": "brick_miniature",
+      "carrierId": "brick_tile_sign",
+      "greetingText": "早安",
+      "sceneTitleZh": "精緻大人系積木微縮建築場景",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/2026-12-09_brick_miniature.jpg"
     }
   ]
 }
