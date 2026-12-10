@@ -80,7 +80,7 @@ export function getConfig() {
     botMode: (process.env.BOT_MODE || "prompt").toLowerCase(),
     geminiApiKey: process.env.GEMINI_API_KEY || "",
     geminiTextModel: process.env.GEMINI_TEXT_MODEL || "gemini-2.5-flash",
-    geminiImageModel: process.env.GEMINI_IMAGE_MODEL || "gemini-2.5-flash-image",
+    geminiImageModel: process.env.GEMINI_IMAGE_MODEL || "gemini-nano-banana-3",
     vlmQcEnabled: (process.env.VLM_QC_ENABLED || "true").toLowerCase() !== "false",
     maxRetries: Math.max(0, Number.parseInt(process.env.MAX_RETRIES || "2", 10) || 2),
 
