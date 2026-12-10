@@ -2,18 +2,6 @@
   "targetSize": 5,
   "items": [
     {
-      "id": "buf_20261206_s2_kaiju_market",
-      "createdAt": "2026-12-06",
-      "medium": "film_photo",
-      "theme": "everyday_humor",
-      "styleId": "editorial_film_cafe",
-      "styleNameZh": "35mm 底片街拍 × 台灣早市芭蕾巨獸",
-      "carrierId": "wooden_shop_sign",
-      "carrierNameZh": "溫潤木頭小招牌／木牌",
-      "greetingText": "早安",
-      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_20261206_s2_kaiju_market.jpg"
-    },
-    {
       "id": "buf_20261206_s3_stained_glass_coffee",
       "createdAt": "2026-12-06",
       "medium": "stained_glass",
