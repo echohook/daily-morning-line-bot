@@ -177,6 +177,19 @@
       "greetingText": "早安",
       "sceneTitleZh": "精緻大人系積木微縮建築場景",
       "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/2026-12-09_brick_miniature.jpg"
+    },
+    {
+      "date": "2026-12-10",
+      "mode": "image",
+      "source": "cloud_buffer",
+      "isWildcard": false,
+      "medium": "film_photo",
+      "theme": "everyday_humor",
+      "styleId": "editorial_film_cafe",
+      "carrierId": "wooden_shop_sign",
+      "greetingText": "早安",
+      "sceneTitleZh": "35mm 底片街拍 × 台灣早市芭蕾巨獸",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_20261206_s2_kaiju_market.jpg"
     }
   ]
 }
