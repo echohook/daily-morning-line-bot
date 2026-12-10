@@ -29,19 +29,19 @@ export const ADULT_STYLES = [
       {
         theme: "everyday_humor",
         scene:
-          "right down the center of a lively sunlit Taiwanese traditional morning vegetable market lined with leafy greens, tomatoes, and citrus, a towering dark-scaly movie-style giant reptile kaiju monster wearing a crisp fluffy white ballet tutu and pink satin pointe shoes gracefully strikes a proud tiptoe ballet pose while smiling local aunties applaud warmly along both sides beneath a hanging wooden stall sign",
+          "right down the center of a sunlit Taiwanese traditional morning vegetable market lined with bok choy, tomatoes, and hanging red plastic bags, a solemn medieval knight in full polished silver plate armor carefully squeezes a cantaloupe with armored gauntlets while a smiling local fruit vendor hands over a paper bag beside a hanging wooden stall sign",
         carriers: ["wooden_shop_sign", "street_signpost"],
       },
       {
         theme: "animal_wit",
         scene:
-          "sunlit golden-hour 35mm street photograph of a majestic Bengal tiger lounging lazily belly-down across the polished hood of a parked vintage 1970s silver-grey European sedan under leafy morning trees, yawning peacefully right above the car's front vintage license plate",
+          "sunlit golden-hour 35mm street photograph of a stately snow-white alpaca wearing vintage tortoiseshell reading glasses sitting calmly in the passenger seat of a parked 1970s mint-green European station wagon under leafy morning trees, politely waiting right above the car's front vintage license plate",
         carriers: ["vintage_license_plate", "street_signpost"],
       },
       {
         theme: "food_craft",
         scene:
-          "elevated 45-degree editorial surrealist macro photograph of a thick white porcelain coffee cup and saucer with a silver spoon on a weathered oak table in golden morning window light; inside the dark glossy coffee, a miniature stormy ocean vortex swirls around a tiny vintage wooden sailboat while a miniature floating thundercloud crackles with a delicate fork of lightning right above the cup",
+          "elevated 45-degree editorial surrealist macro photograph of a thick white porcelain breakfast bowl on a weathered oak table in golden morning window light; inside the swirling golden miso soup, a miniature wooden gondolier calmly paddles a tiny gondola past floating tofu icebergs and green-onion lily pads",
         carriers: ["ceramic_plate_glaze", "curved_ceramic_mug"],
       },
       {
@@ -270,13 +270,13 @@ export const ADULT_STYLES = [
       {
         theme: "everyday_humor",
         scene:
-          "a sunlit rooftop hotel swimming pool overlooking a shimmering morning skyline, where a towering scaly kaiju monster sits casually on the poolside tiles strumming an acoustic guitar while a flock of curious penguins listen politely beside a small poolside wooden plaque",
+          "a sunlit rooftop hotel swimming pool overlooking a shimmering morning skyline, where a solemn 18th-century powdered-wig classical orchestra violinist floats serenely on a giant inflatable pink flamingo playing a morning sonata while two pelicans listen attentively beside a poolside wooden plaque",
         carriers: ["wooden_shop_sign", "tabletop_chalkboard"],
       },
       {
         theme: "urban_architecture",
         scene:
-          "a colossal weathered retro-futuristic clockwork giant robot standing majestically atop a misty green mountain ridge at glowing golden sunrise, gently watering a single tiny potted morning glory with a microscopic watering can beside a small trail wooden sign",
+          "a colossal weathered vintage brass diving-bell submarine resting improbably atop a misty green mountain ridge at glowing golden sunrise, its top hatch open as a sleepy lighthouse keeper leans out holding a steaming tin mug beside a wooden trail signpost",
         carriers: ["wooden_shop_sign", "street_signpost"],
       },
       {
@@ -400,7 +400,7 @@ export const ADULT_STYLES = [
       {
         theme: "animal_wit",
         scene:
-          "overhead editorial photograph of an open textured spiral sketchbook on a sunlit studio desk where a hand-drawn graphite-and-ink giant blue whale bursts out in dramatic 3D swirling ocean mist straight off the paper page toward a tiny awestruck sketched figure standing at the margin",
+          "overhead editorial photograph of an open textured spiral sketchbook on a sunlit studio desk where a flock of hand-sketched graphite-and-ink origami cranes lift off the flat paper page in three-dimensional flight carrying a tiny steaming porcelain teacup toward the golden window light",
         carriers: ["sketchbook_page_corner"],
       },
     ],
@@ -547,7 +547,7 @@ export const ADULT_STYLES = [
       {
         theme: "animal_wit",
         scene:
-          "a razor-sharp studio flat-lay craft artwork arranged on matte charcoal paper where dozens of sharpened rainbow wooden colored pencils radiate seamlessly to form the spiky back of a charming wide-eyed little hedgehog waking up in warm morning side-light beside a tactile cut-paper note",
+          "a razor-sharp studio flat-lay craft artwork arranged on matte charcoal paper where dozens of vintage brass keys, pocket-watch gears, and dried autumn leaves align seamlessly into the silhouette of a dignified morning rooster crowing in warm golden side-light beside a tactile cut-paper note",
         carriers: ["papercut_cutout_letters", "miniature_sticky_note"],
       },
       {
@@ -610,7 +610,7 @@ export const ADULT_STYLES = [
       {
         theme: "everyday_humor",
         scene:
-          "cinematic sunlit downtown street scene photographed in crisp architectural realism where a crystal-clear life-sized carved ice sculpture of a polar bear striding calmly on a frosted ice pedestal glides down the middle of a quiet morning crosswalk while warm sunrise light gleams through the translucent ice",
+          "cinematic sunlit downtown street scene photographed in crisp architectural realism where a crystal-clear life-sized carved ice sculpture of a vintage commuter bicycle with a steaming coffee cup in its wire basket rests calmly on a frosted ice pedestal at a quiet morning crosswalk while warm sunrise light gleams through the translucent ice",
         carriers: ["ice_sculpted_pedestal", "street_signpost"],
       },
       {

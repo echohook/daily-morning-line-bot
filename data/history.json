@@ -181,15 +181,15 @@
     {
       "date": "2026-12-10",
       "mode": "image",
-      "source": "cloud_buffer",
+      "source": "desktop_local",
       "isWildcard": false,
-      "medium": "film_photo",
+      "medium": "oil_painting",
       "theme": "everyday_humor",
-      "styleId": "editorial_film_cafe",
-      "carrierId": "wooden_shop_sign",
+      "styleId": "classical_oil_humor",
+      "carrierId": "vintage_handwritten_note",
       "greetingText": "早安",
-      "sceneTitleZh": "35mm 底片街拍 × 台灣早市芭蕾巨獸",
-      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_20261206_s2_kaiju_market.jpg"
+      "sceneTitleZh": "17 世紀古典油畫 × 深海潛水員茶匙澆多肉",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/2026-12-10_classical_oil_humor.jpg"
     }
   ]
 }
