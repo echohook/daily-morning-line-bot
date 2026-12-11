@@ -190,6 +190,19 @@
       "greetingText": "早安",
       "sceneTitleZh": "17 世紀古典油畫 × 深海潛水員茶匙澆多肉",
       "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/2026-12-10_classical_oil_humor.jpg"
+    },
+    {
+      "date": "2026-12-11",
+      "mode": "image",
+      "source": "desktop_local",
+      "isWildcard": false,
+      "medium": "claymation",
+      "theme": "food_craft",
+      "styleId": "claymation_miniature",
+      "carrierId": "toast_strawberry_jam",
+      "greetingText": "早安",
+      "sceneTitleZh": "手工黏土微縮定格攝影",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/2026-12-11_claymation_miniature.jpg"
     }
   ]
 }
