@@ -2,18 +2,6 @@
   "targetSize": 5,
   "items": [
     {
-      "id": "buf_1796949230748_s1_editorial_film_cafe",
-      "createdAt": "2026-12-11",
-      "medium": "film_photo",
-      "theme": "animal_wit",
-      "styleId": "editorial_film_cafe",
-      "styleNameZh": "35mm 底片街角晨光攝影",
-      "carrierId": "vintage_license_plate",
-      "carrierNameZh": "復古老車金屬車牌",
-      "greetingText": "早安",
-      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1796949230748_s1_editorial_film_cafe.jpg"
-    },
-    {
       "id": "buf_1796949241808_s2_tilt_shift_city",
       "createdAt": "2026-12-11",
       "medium": "tilt_shift",
