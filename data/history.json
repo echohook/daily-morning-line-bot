@@ -203,6 +203,19 @@
       "greetingText": "早安",
       "sceneTitleZh": "手工黏土微縮定格攝影",
       "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/2026-12-11_claymation_miniature.jpg"
+    },
+    {
+      "date": "2026-12-12",
+      "mode": "image",
+      "source": "cloud_buffer",
+      "isWildcard": false,
+      "medium": "film_photo",
+      "theme": "animal_wit",
+      "styleId": "editorial_film_cafe",
+      "carrierId": "vintage_license_plate",
+      "greetingText": "早安",
+      "sceneTitleZh": "35mm 底片街角晨光攝影",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1796949230748_s1_editorial_film_cafe.jpg"
     }
   ]
 }
