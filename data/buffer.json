@@ -1,17 +1,4 @@
 {
   "targetSize": 5,
-  "items": [
-    {
-      "id": "buf_1796949241808_s2_tilt_shift_city",
-      "createdAt": "2026-12-11",
-      "medium": "tilt_shift",
-      "theme": "commute_city",
-      "styleId": "tilt_shift_city",
-      "styleNameZh": "移軸微縮城市攝影（Tilt-Shift Miniature）",
-      "carrierId": "rooftop_painted_sign",
-      "carrierNameZh": "微縮建築屋頂／街角復古塗漆看板",
-      "greetingText": "早安",
-      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1796949241808_s2_tilt_shift_city.jpg"
-    }
-  ]
+  "items": []
 }
