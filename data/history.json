@@ -216,6 +216,19 @@
       "greetingText": "早安",
       "sceneTitleZh": "35mm 底片街角晨光攝影",
       "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1796949230748_s1_editorial_film_cafe.jpg"
+    },
+    {
+      "date": "2026-12-13",
+      "mode": "image",
+      "source": "cloud_buffer",
+      "isWildcard": false,
+      "medium": "tilt_shift",
+      "theme": "commute_city",
+      "styleId": "tilt_shift_city",
+      "carrierId": "rooftop_painted_sign",
+      "greetingText": "早安",
+      "sceneTitleZh": "移軸微縮城市攝影（Tilt-Shift Miniature）",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1796949241808_s2_tilt_shift_city.jpg"
     }
   ]
 }
