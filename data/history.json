@@ -229,6 +229,19 @@
       "greetingText": "早安",
       "sceneTitleZh": "移軸微縮城市攝影（Tilt-Shift Miniature）",
       "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1796949241808_s2_tilt_shift_city.jpg"
+    },
+    {
+      "date": "2026-12-14",
+      "mode": "image",
+      "source": "desktop_local",
+      "isWildcard": false,
+      "medium": "textile_papercut",
+      "theme": "plants_home",
+      "styleId": "embroidery_papercut",
+      "carrierId": "papercut_cutout_letters",
+      "greetingText": "早安",
+      "sceneTitleZh": "手工亞麻刺繡／立體紙雕光影盒",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/2026-12-14_embroidery_papercut.jpg"
     }
   ]
 }
