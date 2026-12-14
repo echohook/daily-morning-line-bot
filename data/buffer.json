@@ -24,6 +24,42 @@
       "carrierNameZh": "溫潤木頭小招牌／木牌",
       "greetingText": "早安",
       "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1797205647378_s2_needle_felt_crochet.jpg"
+    },
+    {
+      "id": "buf_1797208677553_s1_woodblock_modern_ukiyo",
+      "createdAt": "2026-12-14",
+      "medium": "woodblock_print",
+      "theme": "commute_city",
+      "styleId": "woodblock_modern_ukiyo",
+      "styleNameZh": "現代浮世繪木刻版畫 × 都市晨間",
+      "carrierId": "linen_noren_curtain",
+      "carrierNameZh": "門口亞麻暖簾布面印字",
+      "greetingText": "早安",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1797208677553_s1_woodblock_modern_ukiyo.jpg"
+    },
+    {
+      "id": "buf_1797208688071_s2_anime_90s_cel",
+      "createdAt": "2026-12-14",
+      "medium": "anime_cel",
+      "theme": "everyday_humor",
+      "styleId": "anime_90s_cel",
+      "styleNameZh": "90 年代手繪賽璐珞動畫影格",
+      "carrierId": "tabletop_chalkboard",
+      "carrierNameZh": "復古木框迷你小黑板",
+      "greetingText": "早安",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1797208688071_s2_anime_90s_cel.jpg"
+    },
+    {
+      "id": "buf_1797208709276_s3_cozy_pixel_art",
+      "createdAt": "2026-12-14",
+      "medium": "pixel_art",
+      "theme": "plants_home",
+      "styleId": "cozy_pixel_art",
+      "styleNameZh": "精緻 16-bit 溫暖晨間像素藝術（Pixel Art）",
+      "carrierId": "foggy_window_condensation",
+      "carrierNameZh": "起霧晨間窗戶上的水霧手寫字",
+      "greetingText": "早安",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1797208709276_s3_cozy_pixel_art.jpg"
     }
   ]
 }
