@@ -242,6 +242,19 @@
       "greetingText": "早安",
       "sceneTitleZh": "手工亞麻刺繡／立體紙雕光影盒",
       "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/2026-12-14_embroidery_papercut.jpg"
+    },
+    {
+      "date": "2026-12-15",
+      "mode": "image",
+      "source": "desktop_local",
+      "isWildcard": false,
+      "medium": "wool_felt",
+      "theme": "animal_wit",
+      "styleId": "needle_felt_crochet",
+      "carrierId": "miniature_sticky_note",
+      "greetingText": "早安",
+      "sceneTitleZh": "手工羊毛氈／毛線鉤織微縮攝影",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/2026-12-15_needle_felt_crochet.jpg"
     }
   ]
 }
