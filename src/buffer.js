@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { selectStyleAndCarrier } from "./styles.js";
+import { PROHIBITED_ANIMALS_GUARDRAIL } from "./gemini.js";
 
 export const BUFFER_TARGET_SIZE = 5;
 
@@ -56,7 +57,8 @@ export function buildEvergreenBufferPrompt({
     `- Expressive typography variety: Do NOT default to stiff, generic computer Ming/Songti (細明體/新細明體) system fonts! Render 「${greetingText}」 with handcrafted, characterful Traditional Chinese lettering that authentically matches the carrier and art style (such as expressive fountain-pen handwriting, fluid Chinese brush calligraphy, retro Taiwanese hand-painted signboard script, artisan chalk lettering, or warm rounded craft lettering).`,
     `- The characters 「${greetingText}」 must strictly follow the physical perspective, material texture, lighting, and shadow of that object while remaining 100% accurate in Traditional Chinese strokes and effortlessly readable.`,
     "",
-    "ANTI-CLICHÉ GUARDRAILS:",
+    "ANTI-CLICHÉ & CONTENT GUARDRAILS:",
+    `- ${PROHIBITED_ANIMALS_GUARDRAIL}`,
     "- Strictly NO cliché scenic sunrise/lotus/flower-field greeting card backgrounds.",
     "- Strictly NO childish kawaii cartoon look, NO glowing neon bevel text, NO motivational quote overlays.",
     "- Avoid sterile stock-photo still-lifes; let the scene carry an unmistakable, deadpan visual joke or charming everyday contrast while keeping gallery-grade artistic craftsmanship.",

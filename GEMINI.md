@@ -24,7 +24,7 @@ To guarantee 100% unattended execution without `permission check failed` auto-de
 
 2. **Step 2 & 3 (Generate 9:16 Vertical Mobile Art & Verify Chinese Strokes)**:
    - Invoke `image-generator` with **vertical 9:16 mobile-portrait aspect ratio (`9:16`)** for today's `imagePrompt` (when `status === "ready"`) and for each item in `bufferPlans` (if any).
-   - Inspect every generated image via `read_file` to verify the Traditional Chinese characters 「早安」 have 100% accurate strokes, are naturally embedded in the physical object with zero floating title banners, AND use imaginative handcrafted or material-born lettering fitting the scene (e.g., brush calligraphy, fountain-pen script, paint-brush strokes, chiseled stone/ice, tossed food/steam, collage, embroidery, retro signboard, 3D craft letters, etc. — NEVER stiff computer Ming/Songti 細明體). Retry `image-generator` once if any image has garbled text, floating banners, or stiff computer Ming/Songti font.
+   - Inspect every generated image via `read_file` to verify the Traditional Chinese characters 「早安」 have 100% accurate strokes, are naturally embedded in the physical object with zero floating title banners, use imaginative handcrafted or material-born lettering fitting the scene (e.g., brush calligraphy, fountain-pen script, paint-brush strokes, chiseled stone/ice, tossed food/steam, collage, embroidery, retro signboard, 3D craft letters, etc. — NEVER stiff computer Ming/Songti 細明體), AND contain ZERO rodents or rodent-like animals. Retry `image-generator` once if any image has garbled text, floating banners, stiff computer Ming/Songti font, or a prohibited animal.
 
 3. **Step 4 (`local_publish.js`) — NEVER pass `--image` or ANY CLI flags/quotes**:
    Even if the prompt mentions `--image "<saved_image_path>"`, **do NOT pass `--image` or any arguments** to `local_publish.js`.
@@ -47,3 +47,7 @@ All future generated morning artworks should embody the 6-pillar brain-expanding
 4. **Art-History, Sci-Fi & Poetic Storybook Range** (無侵權原創轉譯的當代美術館惡搞、巨型機甲整備庫、梵谷厚塗油畫畫架、低多邊形模型工坊、單色靛藍橡皮章版畫、詩意星空屋頂繪本與濕畫法水彩)
 5. **Hyper-Tactile Craft & Cinematic Realism** (厚塗油畫刮刀肌理、瓦楞紙板手作、木桌抓刻痕跡、熾熱鍋氣、工業機甲裝甲、木刻／橡皮章印紋、35mm 底片、彩繪玻璃等極致物理觸感)
 6. **Inventive Diegetic「早安」Carriers & Material-Born Typography** (把字體本身也當成腦洞 DNA：不限於固定幾種字體，自由依場景材質發想各種態樣——厚塗油畫立體顏料、機甲裝甲噴漆軍規字、木桌爪痕鑿刻、單色橡皮章手刻字、水彩暈染手繪、毛筆、鋼筆、油漆刷、空中翻炒食材、蒸氣雲霧、鑿刻石冰、撕紙拼貼、刺繡、陶瓷釉繪、復古招牌、立體展間字等，唯獨禁用死板細明體)
+
+## Prohibited Subjects (禁止出現的主角)
+
+- **Strictly NO rodents or rodent-like animals** (嚴禁任何鼠類或外型似鼠的動物擔任早安圖主角或角色): capybara (水豚／水豚君), hamster (倉鼠), mouse / rat (老鼠), guinea pig (天竺鼠), chinchilla (龍貓／絨鼠), squirrel / chipmunk (松鼠／花栗鼠), beaver (河狸), marmot / prairie dog / gopher (土撥鼠／旱獺), gerbil (沙鼠), mole / shrew (鼴鼠／鼩鼱), hedgehog (刺蝟), or any visually similar rodent-like creature.

@@ -160,7 +160,7 @@ export const ADULT_STYLES = [
       {
         theme: "food_craft",
         scene:
-          "a bustling stop-motion claymation breakfast construction site bathed in golden sunlight where tiny hard-hat clay hamsters operate miniature yellow tower cranes and wooden scaffolding to hoist a giant pat of melting butter onto a ten-story pancake skyscraper beside a vintage glass syrup bottle",
+          "a bustling stop-motion claymation breakfast construction site bathed in golden sunlight where tiny hard-hat clay calico cats operate miniature yellow tower cranes and wooden scaffolding to hoist a giant pat of melting butter onto a ten-story pancake skyscraper beside a vintage glass syrup bottle",
         carriers: ["beverage_bottle_label", "miniature_sticky_note"],
       },
     ],
@@ -314,7 +314,7 @@ export const ADULT_STYLES = [
       {
         theme: "animal_wit",
         scene:
-          "a handmade needle-felted wool capybara with messy bedhead fluff wearing a tiny crooked office shirt and loosened knit necktie, hugging a steaming miniature espresso cup nearly as big as its own face with utterly blank half-asleep eyes beside a small wooden plaque",
+          "a handmade needle-felted wool chubby polar bear with messy bedhead fluff wearing a tiny crooked office shirt and loosened knit necktie, hugging a steaming miniature espresso cup nearly as big as its own face with utterly blank half-asleep eyes beside a small wooden plaque",
         carriers: ["wooden_shop_sign", "miniature_sticky_note"],
       },
       {
@@ -456,7 +456,7 @@ export const ADULT_STYLES = [
       {
         theme: "animal_wit",
         scene:
-          "a serene open-air cedar hot spring at sunrise in crisp mountain mist rendered in modern woodblock print, where a deadpan capybara effortlessly balances both a folded white towel and a steaming miniature coffee cup stacked on top of its head while two startled macaques stare in awe beside a small wooden bathhouse plaque",
+          "a serene open-air cedar hot spring at sunrise in crisp mountain mist rendered in modern woodblock print, where a deadpan chubby Shiba Inu effortlessly balances both a folded white towel and a steaming miniature coffee cup stacked on top of its head while two startled macaques stare in awe beside a small wooden bathhouse plaque",
         carriers: ["wooden_shop_sign"],
       },
       {

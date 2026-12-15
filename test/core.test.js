@@ -8,6 +8,7 @@ import {
 } from "../src/styles.js";
 import { describeWeatherCode, getTaipeiDateInfo, resolveGreetingText } from "../src/context.js";
 import { buildBaseImagePrompt } from "../src/gemini.js";
+import { buildEvergreenBufferPrompt } from "../src/buffer.js";
 import { buildLinePushPayload, buildPromptPushPayload } from "../src/line.js";
 import { parseCliArgs } from "../src/config.js";
 import { detectSpecialOccasion } from "../src/holidays.js";
@@ -140,6 +141,33 @@ test("base prompt enforces diegetic text and anti-cliche guardrails", () => {
   assert.match(prompt, /「早安」/);
   assert.match(prompt, /Do NOT place any floating title/i);
   assert.match(prompt, /30\+/);
+  assert.match(prompt, /Strictly NO rodents or rodent-like animals/i);
+});
+
+test("preset scene seeds and prompt builders strictly ban rodents and rodent-like animals", () => {
+  const bannedPattern =
+    /\b(capybara|hamster|mouse|mice|rat|rats|rodent|squirrel|chipmunk|beaver|marmot|guinea pig|chinchilla|gerbil|mole|gopher|prairie dog|shrew|hedgehog)s?\b/i;
+
+  for (const style of ADULT_STYLES) {
+    for (const seedObj of style.sceneSeeds) {
+      assert.doesNotMatch(
+        seedObj.scene,
+        bannedPattern,
+        `Found prohibited rodent-like animal in ${style.id}: ${seedObj.scene}`
+      );
+    }
+  }
+
+  const style = ADULT_STYLES[0];
+  const carrier = DIEGETIC_CARRIERS[style.compatibleCarriers[0]];
+  const bufferPrompt = buildEvergreenBufferPrompt({
+    style,
+    carrier,
+    sceneSeed: style.sceneSeeds[0].scene,
+    season: "winter",
+    greetingText: "早安",
+  });
+  assert.match(bufferPrompt, /Strictly NO rodents or rodent-like animals/i);
 });
 
 test("LINE payload builder formats image-only and image+caption payloads", () => {

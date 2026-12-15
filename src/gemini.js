@@ -13,6 +13,9 @@ export const CREATIVE_DNA_PILLARS = [
   "6. Inventive Diegetic 「早安」 Carriers & Material-Born Typography: treat the typography of 「早安」 itself as a playground of imagination — NEVER default to stiff computer Ming/Songti (細明體) or uniform system fonts! Invent any expressive, material-born or handcrafted form that belongs to the scene's world (e.g., thick raised impasto oil paint ridges on canvas, industrial aerospace stencil decals on mecha armor, claw-carved grooves etched into a wooden workbench, hand-carved monochrome linocut stamp letters, translucent wet-on-wet watercolor pigment wash, flowing ink-brush calligraphy, fountain-pen script, paint-brush strokes, mid-air tossed wok food or steam wisps, chiseled stone/ice, torn paper collage, stitched thread, ceramic underglaze, 3D museum wall letters, etc.) — always 100% accurate in Traditional Chinese strokes and naturally embedded in the scene.",
 ].join("\n");
 
+export const PROHIBITED_ANIMALS_GUARDRAIL =
+  "Strictly NO rodents or rodent-like animals as subjects or characters (strictly forbid capybaras, hamsters, mice, rats, guinea pigs, squirrels, chipmunks, beavers, marmots, prairie dogs, gophers, chinchillas, gerbils, moles, shrews, hedgehogs, or any similar rodent-looking creatures).";
+
 async function callGemini(apiKey, model, payload) {
   const url = `${GEMINI_BASE}/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(
     apiKey
@@ -65,7 +68,8 @@ export function buildBaseImagePrompt({
     `- Expressive, imaginative typography (CRITICAL — STRICTLY NO STIFF COMPUTER FONTS): NEVER render 「${greetingText}」 in stiff, generic computer Ming/Songti (細明體/新細明體/宋體) or uniform printed system fonts! Treat the lettering style as part of the Creative DNA — freely invent expressive, organic, material-born Traditional Chinese lettering tailored to the scene and physical carrier (not limited to any fixed set of fonts: e.g., flowing ink-brush calligraphy, natural fountain-pen handwriting, textured paint-brush strokes, mid-air tossed ingredients or steam, chiseled stone/ice, torn paper collage, embroidered thread, retro hand-painted signboard script, chalk, ceramic glaze, 3D sculptural letters, foam/water/foliage formations, etc.).`,
     `- The characters 「${greetingText}」 must strictly follow the physical perspective, material texture, lighting, and shadow of that object while remaining 100% accurate in Traditional Chinese strokes and effortlessly readable.`,
     "",
-    "ANTI-CLICHÉ GUARDRAILS:",
+    "ANTI-CLICHÉ & CONTENT GUARDRAILS:",
+    `- ${PROHIBITED_ANIMALS_GUARDRAIL}`,
     "- Strictly NO cliché scenic sunrise/lotus/flower-field greeting card backgrounds.",
     "- Strictly NO childish kawaii cartoon look, NO glowing neon bevel text, NO motivational quote overlays.",
     "- Avoid sterile stock-photo still-lifes; commit 100% to deadpan brain-expanding surreal contrast (epic scale vs. mundane absurdity, unexpected species/role swap, nested micro-worlds, or hyper-tactile craft wit) while keeping gallery-grade artistic craftsmanship.",
@@ -94,6 +98,7 @@ export async function draftCreativeBrief(config, params) {
 Your signature style is "brain-expanding deadpan surreal humor × museum/cinema-grade craftsmanship". Draw from this 6-pillar Creative DNA to invent fresh, original visual twists (NEVER copy old scenes verbatim):
 ${CREATIVE_DNA_PILLARS}
 Your job is to craft a fresh, original, non-cliché morning scene prompt where the exact Traditional Chinese greeting 「${greetingText}」 is naturally embedded into a physical object inside the scene (diegetic typography) — NEVER as a floating title or poster banner.
+PROHIBITED SUBJECTS: ${PROHIBITED_ANIMALS_GUARDRAIL}
 ${
   occasion
     ? `IMPORTANT: Today is ${occasion.nameZh} (${occasion.kindZh})! The artwork MUST tastefully embody the spirit, iconic seasonal foods/objects, and atmosphere of ${occasion.nameZh} rendered in the chosen art medium — elevated, artistic, and refined for adults 30+ (never tacky commercial holiday clipart!).`
@@ -170,6 +175,7 @@ IRONCLAD RULES:
 1. Target audience is 30+ adults: high artistic craft, editorial taste, and unmistakable deadpan visual contrast humor (refined medium paired with a wry, imaginative, or surreal morning moment — never sterile stock-photo still-lifes). Always use original, copyright-safe character descriptions (never trademarked IP names). STRICTLY NO childish kawaii cartoon look, NO cliché scenic sunrise/lotus/flower greeting card backgrounds.
 2. DIEGETIC TEXT ONLY: The exact Traditional Chinese characters 「${greetingText}」 must be physically part of a real object inside the artwork — NEVER a floating title, top header, poster banner, or digital overlay.
 3. IMAGINATIVE TYPOGRAPHY DNA (STRICTLY NO 細明體 / STIFF COMPUTER FONTS): NEVER render 「${greetingText}」 in stiff computer Ming/Songti (細明體/新細明體) or uniform system fonts! Treat typography as an open creative playground — freely invent any expressive, handcrafted, or material-born lettering form that naturally emerges from the scene (brush calligraphy, fountain-pen script, paint-brush strokes, chiseled stone/ice, tossed food/steam, torn paper collage, embroidery thread, chalk, ceramic glaze, 3D sculptural/architectural letters, retro signboard lettering, etc.) while keeping every Traditional Chinese stroke 100% crisp, high-contrast, and unmistakable.
+4. PROHIBITED SUBJECTS: ${PROHIBITED_ANIMALS_GUARDRAIL}
 
 Return valid JSON only with these exact keys:
 - "medium_id": short lowercase snake_case english medium tag (e.g. "cyanotype_print", "matchbox_art", "letterpress_blocks")
@@ -294,16 +300,18 @@ export async function generateImage(config, prompt) {
  * Stage 3: VLM Quality Gate — verifies Traditional Chinese strokes, diegetic placement, and 30+ taste.
  */
 export async function inspectImageQuality(config, image, expectedText, carrier) {
-  const prompt = `Inspect this generated morning greeting image strictly against 3 quality criteria:
+  const prompt = `Inspect this generated morning greeting image strictly against 4 quality criteria:
 1. "text_accurate": Does the image display the EXACT Traditional Chinese characters 「${expectedText}」 clearly with accurate strokes, zero garbled/extra gibberish characters, AND imaginative handcrafted or material-born lettering that fits the scene (NOT stiff generic computer Ming/Songti 細明體)?
 2. "is_diegetic": Is the text naturally integrated into a physical object inside the scene (expected carrier: ${carrier.nameZh} / ${carrier.id}), and NOT slapped on as a floating top title, poster header, or digital overlay?
 3. "fits_adult_aesthetic": Is the visual taste refined and appealing to adults 30+ (NOT a childish kawaii cartoon, NOT an old-fashioned cliché sunrise/lotus/glitter greeting card)?
+4. "no_prohibited_animals": Does the image avoid ALL rodents and rodent-like animals (NO capybaras, hamsters, mice, rats, guinea pigs, squirrels, chipmunks, beavers, marmots, prairie dogs, gophers, chinchillas, gerbils, moles, shrews, hedgehogs, or similar rodent-looking creatures)?
 
 Return valid JSON only:
 {
   "text_accurate": boolean,
   "is_diegetic": boolean,
   "fits_adult_aesthetic": boolean,
+  "no_prohibited_animals": boolean,
   "passed": boolean,
   "feedback": "If passed is false, give a concise English fix instruction for the next generation attempt; otherwise empty string."
 }`;
@@ -327,14 +335,19 @@ Return valid JSON only:
 
     const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
     const result = JSON.parse(rawText);
+    const noProhibitedAnimals = result.no_prohibited_animals !== false;
     const passed = Boolean(
-      result.text_accurate && result.is_diegetic && result.fits_adult_aesthetic
+      result.text_accurate &&
+        result.is_diegetic &&
+        result.fits_adult_aesthetic &&
+        noProhibitedAnimals
     );
     return {
       passed,
       textAccurate: Boolean(result.text_accurate),
       isDiegetic: Boolean(result.is_diegetic),
       fitsAdultAesthetic: Boolean(result.fits_adult_aesthetic),
+      noProhibitedAnimals,
       feedback: result.feedback || "",
     };
   } catch (err) {
