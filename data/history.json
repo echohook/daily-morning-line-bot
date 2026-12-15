@@ -255,6 +255,19 @@
       "greetingText": "早安",
       "sceneTitleZh": "手工羊毛氈／毛線鉤織微縮攝影",
       "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/2026-12-15_needle_felt_crochet.jpg"
+    },
+    {
+      "date": "2026-12-15",
+      "mode": "image",
+      "source": "desktop_local",
+      "isWildcard": false,
+      "medium": "woodblock_print",
+      "theme": "commute_city",
+      "styleId": "woodblock_modern_ukiyo",
+      "carrierId": "wooden_shop_sign",
+      "greetingText": "早安",
+      "sceneTitleZh": "現代浮世繪木刻版畫 × 都市晨間",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/2026-12-15_woodblock_modern_ukiyo.jpg"
     }
   ]
 }
