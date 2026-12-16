@@ -176,6 +176,12 @@ export const ADULT_STYLES = [
           "a bustling stop-motion claymation breakfast construction site bathed in golden sunlight where tiny hard-hat clay calico cats operate miniature yellow tower cranes and wooden scaffolding to hoist a giant pat of melting butter onto a ten-story pancake skyscraper beside a vintage glass syrup bottle",
         carriers: ["beverage_bottle_label", "miniature_sticky_note"],
       },
+      {
+        theme: "plants_home",
+        scene:
+          "a poetic museum-grade 3D bas-relief mixed-media clay art panel photographed straight-on in warm raking side-light, featuring thick finger-smeared slate-teal clay sky swirls and a concentric marigold-amber rising sun behind a giant gnarled driftwood-clay mountain turtle blooming with hand-pinched terracotta clay blossoms, while a tiny vivid vermilion crocheted-yarn cat sits serenely on a curling sculpted branch gazing up at the sunrise",
+        carriers: ["clay_bas_relief_sculpture"],
+      },
     ],
     compatibleCarriers: [
       "toast_strawberry_jam",
@@ -183,6 +189,7 @@ export const ADULT_STYLES = [
       "miniature_sticky_note",
       "wooden_shop_sign",
       "beverage_bottle_label",
+      "clay_bas_relief_sculpture",
     ],
   },
   {
@@ -342,12 +349,19 @@ export const ADULT_STYLES = [
           "a handcrafted sunrise pasture diorama where a cheerful felted border collie and a whole crowd of fluffy merino-wool sheep lean eagerly over a miniature rustic wooden fence peering straight at the camera with wide curious eyes",
         carriers: ["wooden_fence_plank", "wooden_shop_sign"],
       },
+      {
+        theme: "plants_home",
+        scene:
+          "a tactile mixed-media bas-relief wall sculpture combining thick smeared ocean-teal clay waves, concentric glowing amber sun ridges, and gnarled sculpted clay branches blooming with pressed orange flowers, where a vivid hand-crocheted crimson-yarn barn owl perches quietly on a curved branch watching the dawn",
+        carriers: ["clay_bas_relief_sculpture", "linen_embroidery_stitch"],
+      },
     ],
     compatibleCarriers: [
       "wooden_shop_sign",
       "miniature_sticky_note",
       "linen_embroidery_stitch",
       "wooden_fence_plank",
+      "clay_bas_relief_sculpture",
     ],
   },
   {
@@ -910,6 +924,12 @@ export const DIEGETIC_CARRIERS = {
     nameZh: "生物機甲甲殼工業水貼塗裝字",
     promptInstruction:
       "applied crisply as a miniature weathered industrial aerospace/racing waterslide livery decal (clean bold stencil or retro racing-team lettering with tiny realistic paint chips and dew reflections — strictly NOT stiff computer Ming/Songti font) curving naturally across the painted armor shell or carapace paneling",
+  },
+  clay_bas_relief_sculpture: {
+    id: "clay_bas_relief_sculpture",
+    nameZh: "手捏立體浮雕黏土／樹枝盤繞字",
+    promptInstruction:
+      "physically sculpted in raised hand-rolled marigold-amber or earthy terracotta polymer-clay relief strokes (showing authentic finger-pressed ridges, palette-knife clay texture, and organic sculptural curves casting crisp raking side-light shadows directly onto the smeared teal clay panel — strictly NOT flat printed text or stiff computer Ming/Songti font)",
   },
 };
 

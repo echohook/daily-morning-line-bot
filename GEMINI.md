@@ -40,14 +40,15 @@ To guarantee 100% unattended execution without `permission check failed` auto-de
 
 ## Creative DNA (腦洞大開大人系美學)
 
-All future generated morning artworks should embody the 7-pillar brain-expanding surreal-comedy DNA encoded in `src/styles.js` & `src/gemini.js` (original every day, never copying past works):
+All future generated morning artworks should embody the 8-pillar brain-expanding surreal-comedy & tactile art DNA encoded in `src/styles.js` & `src/gemini.js` (original every day, never copying past works):
 1. **Epic Scale × Mundane Absurdity** (史詩場景／巨物 × 日常荒謬反差)
 2. **Species & Role Swap** (動物／奇幻角色認真執行人類晨間儀式)
 3. **Nested Micro-Worlds & Scale Inversion** (世界觀嵌套與極致比例反轉)
 4. **Art-History, Sci-Fi & Poetic Storybook Range** (無侵權原創轉譯的當代美術館惡搞、巨型機甲整備庫、梵谷厚塗油畫畫架、低多邊形模型工坊、單色靛藍橡皮章版畫、詩意星空屋頂繪本與濕畫法水彩)
-5. **Hyper-Tactile Craft & Cinematic Realism** (厚塗油畫刮刀肌理、瓦楞紙板手作、木桌抓刻痕跡、熾熱鍋氣、工業機甲裝甲、木刻／橡皮章印紋、35mm 底片、彩繪玻璃等極致物理觸感)
-6. **Inventive Diegetic「早安」Carriers & Material-Born Typography** (把字體本身也當成腦洞 DNA：不限於固定幾種字體，自由依場景材質發想各種態樣——生物機甲甲殼微縮水貼塗裝字、厚塗油畫立體顏料、機甲裝甲噴漆軍規字、木桌爪痕鑿刻、單色橡皮章手刻字、水彩暈染手繪、毛筆、鋼筆、油漆刷、空中翻炒食材、蒸氣雲霧、鑿刻石冰、撕紙拼貼、刺繡、陶瓷釉繪、復古招牌、立體展間字等，唯獨禁用死板細明體)
+5. **Hyper-Tactile Craft & Cinematic Realism** (厚塗油畫刮刀肌理、立體浮雕黏土推抹紋、瓦楞紙板手作、木桌抓刻痕跡、熾熱鍋氣、工業機甲裝甲、木刻／橡皮章印紋、鉤織毛線、35mm 底片、彩繪玻璃等極致物理觸感)
+6. **Inventive Diegetic「早安」Carriers & Material-Born Typography** (把字體本身也當成腦洞 DNA：不限於固定幾種字體，自由依場景材質發想各種態樣——手捏立體浮雕黏土／樹枝盤繞字、生物機甲甲殼微縮水貼塗裝字、厚塗油畫立體顏料、機甲裝甲噴漆軍規字、木桌爪痕鑿刻、單色橡皮章手刻字、水彩暈染手繪、毛筆、鋼筆、油漆刷、空中翻炒食材、蒸氣雲霧、鑿刻石冰、撕紙拼貼、刺繡、陶瓷釉繪、復古招牌、立體展間字等，唯獨禁用死板細明體)
 7. **Bio-Mecha & Macro Wildlife × Industrial Livery** (國家地理微距生態攝影 × 工業／航太／賽車舊化機甲裝甲塗裝混種：在清晨苔蘚露珠森林實景中，將真實甲蟲、蝸牛、寄居蟹、蜻蜓、陸龜等生物外殼無縫融入原創分色裝甲刻線、舊化掉漆與工業水貼標誌，嚴守無侵權原創設計)
+8. **Sculptural Bas-Relief & Mixed-Media Poetic Surrealism** (立體浮雕黏土雕塑畫 × 異材質鉤織毛線拼貼：正視微距側光下的深青藍推抹渦旋天空與金橘同心日輪浮雕、盤結古木／自然神話雕塑與盛開陶土小花，搭配一抹鮮紅手工鉤織毛線角色停駐其間的詩意張力)
 
 ## Prohibited Subjects (禁止出現的主角)
 
