@@ -1,7 +1,7 @@
 const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
 
 /**
- * 8-Pillar "Brain-Expanding" Surreal-Comedy & Tactile Art Creative DNA (distilled from personal archive
+ * 9-Pillar "Brain-Expanding" Surreal-Comedy & Tactile Art Creative DNA (distilled from personal archive
  * and user-curated concept references — designed to inspire 100% original new scenes, never copying).
  */
 export const CREATIVE_DNA_PILLARS = [
@@ -13,6 +13,7 @@ export const CREATIVE_DNA_PILLARS = [
   "6. Inventive Diegetic 「早安」 Carriers & Material-Born Typography: treat the typography of 「早安」 itself as a playground of imagination — NEVER default to stiff computer Ming/Songti (細明體) or uniform system fonts! Invent any expressive, material-born or handcrafted form that belongs to the scene's world (e.g., raised hand-rolled polymer-clay bas-relief strokes & curling twig lettering, weathered aerospace/racing waterslide livery decals on bio-mecha carapaces, thick raised impasto oil paint ridges on canvas, industrial stencil decals on mecha armor, claw-carved grooves etched into a wooden workbench, hand-carved monochrome linocut stamp letters, translucent wet-on-wet watercolor pigment wash, flowing ink-brush calligraphy, fountain-pen script, paint-brush strokes, mid-air tossed wok food or steam wisps, chiseled stone/ice, torn paper collage, stitched thread, ceramic underglaze, 3D museum wall letters, etc.) — always 100% accurate in Traditional Chinese strokes and naturally embedded in the scene.",
   "7. Bio-Mecha & Macro Wildlife × Industrial Livery (Original & Copyright-Safe): seamlessly fuse authentic National Geographic golden-hour macro wildlife photography (dewy mossy forest floor, wet bark, shallow bokeh, sparkling droplets) with precision-weathered aerospace, vintage aviation, or motorsport armor paneling, panel seams, micro-rivets, chipped paint wear, and technical livery decals integrated directly onto living creatures' shells or exoskeletons (e.g., beetles, snails, hermit crabs, dragonflies, tortoises — strictly original copyright-safe liveries, never trademarked franchise markings).",
   "8. Sculptural Bas-Relief & Mixed-Media Poetic Surrealism: create top-down 3D bas-relief fine-art panels combining thick finger-smeared clay/impasto sky swirls (deep slate-teal contrasted with glowing concentric marigold-amber sun ridges), intricately sculpted gnarled bark/botanical nature spirits or mythical landscapes, and an unexpected tactile textile contrast (such as a vivid hand-crocheted or knitted yarn figure perched directly on a sculpted clay branch) under raking gallery side-light.",
+  "9. The Element of 'Unexpected Twist' (意外感 — 尺寸／場景／行為／邏輯反轉): every artwork should trigger an instant, delightful double-take through at least one bold unexpected twist — (a) Unexpected Scale (something massive shrunk to pocket/teacup size, or something tiny blown up to monument/skyscraper scale), (b) Unexpected Setting (dropping a subject straight-faced into a wildly mismatched environment like a deep-sea diver in a sunlit study or a tea room inside a laundromat drum), (c) Unexpected Behavior (fierce, ancient, or solemn subjects caught doing quirky, delicate, or mundane morning rituals with deadpan seriousness), or (d) Unexpected Material/Logic (subverting what an object is physically made of or how it behaves at second glance).",
 ].join("\n");
 
 export const PROHIBITED_ANIMALS_GUARDRAIL =
@@ -74,7 +75,7 @@ export function buildBaseImagePrompt({
     `- ${PROHIBITED_ANIMALS_GUARDRAIL}`,
     "- Strictly NO cliché scenic sunrise/lotus/flower-field greeting card backgrounds.",
     "- Strictly NO childish kawaii cartoon look, NO glowing neon bevel text, NO motivational quote overlays.",
-    "- Avoid sterile stock-photo still-lifes; commit 100% to deadpan brain-expanding surreal contrast (epic scale vs. mundane absurdity, unexpected species/role swap, nested micro-worlds, or hyper-tactile craft wit) while keeping gallery-grade artistic craftsmanship.",
+    "- Avoid sterile stock-photo still-lifes; commit 100% to deadpan brain-expanding surreal contrast and an unmistakable 'Unexpected Twist' (意外感 in scale, setting, behavior, or material logic — epic scale vs. mundane absurdity, unexpected species/role swap, nested micro-worlds, or hyper-tactile craft wit) while keeping gallery-grade artistic craftsmanship.",
     feedbackBlock,
   ]
     .join("\n")
@@ -97,7 +98,7 @@ export async function draftCreativeBrief(config, params) {
   } = params;
 
   const systemPrompt = `You are an award-winning art director for a modern morning art app aimed at sophisticated adults aged 30+ in Taiwan.
-Your signature style is "brain-expanding deadpan surreal humor × museum/cinema-grade craftsmanship". Draw from this 6-pillar Creative DNA to invent fresh, original visual twists (NEVER copy old scenes verbatim):
+Your signature style is "brain-expanding deadpan surreal humor × delightful unexpected twist (意外感) × museum/cinema-grade craftsmanship". Draw from this 9-pillar Creative DNA to invent fresh, original visual twists in scale, setting, behavior, or material logic (NEVER copy old scenes verbatim):
 ${CREATIVE_DNA_PILLARS}
 Your job is to craft a fresh, original, non-cliché morning scene prompt where the exact Traditional Chinese greeting 「${greetingText}」 is naturally embedded into a physical object inside the scene (diegetic typography) — NEVER as a floating title or poster banner.
 PROHIBITED SUBJECTS: ${PROHIBITED_ANIMALS_GUARDRAIL}
@@ -167,7 +168,7 @@ export async function draftWildcardBrief(config, params) {
   const systemPrompt = `You are a visionary creative director for an avant-garde yet warm morning art app made for cultured adults aged 30+ in Taiwan.
 Today is a WILDCARD SURPRISE DAY! Invent a COMPLETELY ORIGINAL visual art medium, unexpected subject/composition, and clever physical diegetic text carrier that does NOT overlap with any medium, style, or carrier from the past 30 days.
 
-Creative DNA Blueprint (combine 2-3 pillars to invent a BRAND-NEW, never-before-seen brain-expanding concept — NEVER copy examples literally, always keep it original and copyright-safe):
+Creative DNA Blueprint (combine 2-3 pillars — ALWAYS including an unmistakable 'Unexpected Twist' in scale, setting, behavior, or material logic — to invent a BRAND-NEW, never-before-seen brain-expanding concept; NEVER copy examples literally, always keep it original and copyright-safe):
 ${CREATIVE_DNA_PILLARS}
 
 Example creative sparks (for energy & wit reference only — invent something completely new today):
