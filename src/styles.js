@@ -62,6 +62,18 @@ export const ADULT_STYLES = [
           "cinematic high-speed morning street-kitchen photograph in golden steam and dramatic wok flames where a dead-serious orange-and-white cat master chef in a crisp white toque and apron tosses sizzling golden noodles, eggs, and scallions high into the air so the mid-air tossed ingredients playfully form clear Traditional Chinese characters",
         carriers: ["midair_wok_steam_food", "wooden_shop_sign"],
       },
+      {
+        theme: "animal_wit",
+        scene:
+          "National-Geographic-grade golden-hour macro wildlife photograph on a mossy, dew-drenched forest floor with warm sunlit bokeh and fallen autumn leaves, where a wild hermit crab crawls solemnly across wet bark wearing an intricate weathered white, cobalt-blue, and ochre-yellow aerospace-capsule armor shell complete with micro panel lines, chipped paint wear, and crisp technical livery markings",
+        carriers: ["bio_mecha_livery_decal"],
+      },
+      {
+        theme: "plants_home",
+        scene:
+          "razor-sharp morning macro wildlife photograph of a real garden snail gliding peacefully along a sunlit mossy cedar branch beside sparkling dewdrops, its spiral shell seamlessly styled as weathered vintage racing-car and bullet-train enameled metal paneling with micro-rivets, worn racing stripes, and crisp industrial livery decals",
+        carriers: ["bio_mecha_livery_decal"],
+      },
     ],
     compatibleCarriers: [
       "cafe_window_paint_marker",
@@ -76,6 +88,7 @@ export const ADULT_STYLES = [
       "tabletop_pennant_flag",
       "gallery_wall_3d_letters",
       "midair_wok_steam_food",
+      "bio_mecha_livery_decal",
     ],
   },
   {
@@ -891,6 +904,12 @@ export const DIEGETIC_CARRIERS = {
     nameZh: "濕畫法水彩暈染手繪字",
     promptInstruction:
       "gracefully hand-painted in expressive translucent cobalt-and-ochre wet-on-wet watercolor brush lettering directly onto the textured cold-press cotton paper, with organic pigment granulation and soft bled edges",
+  },
+  bio_mecha_livery_decal: {
+    id: "bio_mecha_livery_decal",
+    nameZh: "生物機甲甲殼工業水貼塗裝字",
+    promptInstruction:
+      "applied crisply as a miniature weathered industrial aerospace/racing waterslide livery decal (clean bold stencil or retro racing-team lettering with tiny realistic paint chips and dew reflections — strictly NOT stiff computer Ming/Songti font) curving naturally across the painted armor shell or carapace paneling",
   },
 };
 
