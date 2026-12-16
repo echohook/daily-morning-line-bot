@@ -268,6 +268,19 @@
       "greetingText": "早安",
       "sceneTitleZh": "現代浮世繪木刻版畫 × 都市晨間",
       "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/2026-12-15_woodblock_modern_ukiyo.jpg"
+    },
+    {
+      "date": "2026-12-16",
+      "mode": "image",
+      "source": "desktop_local",
+      "isWildcard": false,
+      "medium": "risograph_comic",
+      "theme": "everyday_humor",
+      "styleId": "risograph_indie_comic",
+      "carrierId": "flip_desk_calendar",
+      "greetingText": "早安",
+      "sceneTitleZh": "日系雜誌感獨立漫畫 × Risograph 孔版印刷",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/2026-12-16_risograph_indie_comic.jpg"
     }
   ]
 }
