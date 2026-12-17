@@ -48,6 +48,18 @@
       "carrierNameZh": "起霧晨間窗戶上的水霧手寫字",
       "greetingText": "早安",
       "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1797208709276_s3_cozy_pixel_art.jpg"
+    },
+    {
+      "id": "buf_1797469846663_s1_new_yorker_cartoon",
+      "createdAt": "2026-12-17",
+      "medium": "ink_cartoon",
+      "theme": "commute_city",
+      "styleId": "new_yorker_cartoon",
+      "styleNameZh": "《紐約客》雜誌風格鋼筆單格幽默漫畫",
+      "carrierId": "newspaper_corner",
+      "carrierNameZh": "晨間報紙版頭印刷",
+      "greetingText": "早安",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1797469846663_s1_new_yorker_cartoon.jpg"
     }
   ]
 }
