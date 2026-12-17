@@ -2,18 +2,6 @@
   "targetSize": 5,
   "items": [
     {
-      "id": "buf_1797205638341_s1_risograph_indie_comic",
-      "createdAt": "2026-12-14",
-      "medium": "risograph_comic",
-      "theme": "everyday_humor",
-      "styleId": "risograph_indie_comic",
-      "styleNameZh": "日系雜誌感獨立漫畫 × Risograph 孔版印刷",
-      "carrierId": "desk_sticky_note",
-      "carrierNameZh": "書桌／機器旁的柔和便利貼",
-      "greetingText": "早安",
-      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1797205638341_s1_risograph_indie_comic.jpg"
-    },
-    {
       "id": "buf_1797205647378_s2_needle_felt_crochet",
       "createdAt": "2026-12-14",
       "medium": "wool_felt",
