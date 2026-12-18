@@ -2,18 +2,6 @@
   "targetSize": 5,
   "items": [
     {
-      "id": "buf_1797205647378_s2_needle_felt_crochet",
-      "createdAt": "2026-12-14",
-      "medium": "wool_felt",
-      "theme": "animal_wit",
-      "styleId": "needle_felt_crochet",
-      "styleNameZh": "手工羊毛氈／毛線鉤織微縮攝影",
-      "carrierId": "wooden_shop_sign",
-      "carrierNameZh": "溫潤木頭小招牌／木牌",
-      "greetingText": "早安",
-      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1797205647378_s2_needle_felt_crochet.jpg"
-    },
-    {
       "id": "buf_1797208677553_s1_woodblock_modern_ukiyo",
       "createdAt": "2026-12-14",
       "medium": "woodblock_print",
