@@ -2,18 +2,6 @@
   "targetSize": 5,
   "items": [
     {
-      "id": "buf_1797208688071_s2_anime_90s_cel",
-      "createdAt": "2026-12-14",
-      "medium": "anime_cel",
-      "theme": "everyday_humor",
-      "styleId": "anime_90s_cel",
-      "styleNameZh": "90 年代手繪賽璐珞動畫影格",
-      "carrierId": "tabletop_chalkboard",
-      "carrierNameZh": "復古木框迷你小黑板",
-      "greetingText": "早安",
-      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1797208688071_s2_anime_90s_cel.jpg"
-    },
-    {
       "id": "buf_1797208709276_s3_cozy_pixel_art",
       "createdAt": "2026-12-14",
       "medium": "pixel_art",
