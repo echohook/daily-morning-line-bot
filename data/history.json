@@ -320,6 +320,19 @@
       "greetingText": "早安",
       "sceneTitleZh": "現代浮世繪木刻版畫 × 都市晨間",
       "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1797208677553_s1_woodblock_modern_ukiyo.jpg"
+    },
+    {
+      "date": "2026-12-20",
+      "mode": "image",
+      "source": "cloud_buffer",
+      "isWildcard": false,
+      "medium": "anime_cel",
+      "theme": "everyday_humor",
+      "styleId": "anime_90s_cel",
+      "carrierId": "tabletop_chalkboard",
+      "greetingText": "早安",
+      "sceneTitleZh": "90 年代手繪賽璐珞動畫影格",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1797208688071_s2_anime_90s_cel.jpg"
     }
   ]
 }
