@@ -333,6 +333,19 @@
       "greetingText": "早安",
       "sceneTitleZh": "90 年代手繪賽璐珞動畫影格",
       "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1797208688071_s2_anime_90s_cel.jpg"
+    },
+    {
+      "date": "2026-12-21",
+      "mode": "image",
+      "source": "desktop_local",
+      "isWildcard": false,
+      "medium": "stained_glass",
+      "theme": "plants_home",
+      "styleId": "stained_glass_mosaic",
+      "carrierId": "mosaic_tile_inlay",
+      "greetingText": "早安",
+      "sceneTitleZh": "復古彩繪玻璃 × 晨光馬賽克拼貼",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/2026-12-21_stained_glass_mosaic.jpg"
     }
   ]
 }
