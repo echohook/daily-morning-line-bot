@@ -24,6 +24,18 @@
       "carrierNameZh": "晨間報紙版頭印刷",
       "greetingText": "早安",
       "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1797469846663_s1_new_yorker_cartoon.jpg"
+    },
+    {
+      "id": "buf_1797814352185_s1_claymation_miniature",
+      "createdAt": "2026-12-21",
+      "medium": "claymation",
+      "theme": "food_craft",
+      "styleId": "claymation_miniature",
+      "styleNameZh": "手工黏土微縮定格攝影",
+      "carrierId": "toast_scorch_mark",
+      "carrierNameZh": "現烤吐司的微焦壓紋",
+      "greetingText": "早安",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1797814352185_s1_claymation_miniature.jpg"
     }
   ]
 }
