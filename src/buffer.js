@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { selectStyleAndCarrier } from "./styles.js";
-import { PROHIBITED_ANIMALS_GUARDRAIL } from "./gemini.js";
+import { ANTI_AI_AND_COMIC_GUARDRAIL, PROHIBITED_ANIMALS_GUARDRAIL } from "./gemini.js";
 
 export const BUFFER_TARGET_SIZE = 5;
 
@@ -59,9 +59,10 @@ export function buildEvergreenBufferPrompt({
     "",
     "ANTI-CLICHÉ & CONTENT GUARDRAILS:",
     `- ${PROHIBITED_ANIMALS_GUARDRAIL}`,
+    `- ${ANTI_AI_AND_COMIC_GUARDRAIL}`,
     "- Strictly NO cliché scenic sunrise/lotus/flower-field greeting card backgrounds.",
-    "- Strictly NO childish kawaii cartoon look, NO glowing neon bevel text, NO motivational quote overlays.",
-    "- Avoid sterile stock-photo still-lifes; let the scene carry an unmistakable, deadpan visual joke or charming everyday contrast while keeping gallery-grade artistic craftsmanship.",
+    "- Strictly NO glowing neon bevel text, NO motivational quote overlays.",
+    "- Avoid sterile stock-photo still-lifes; let the scene carry an unmistakable deadpan visual twist (in scale, setting, behavior, or material logic) while keeping authentic unpolished photography, museum fine-art patina, or real handmade physical craft.",
   ].join("\n");
 }
 

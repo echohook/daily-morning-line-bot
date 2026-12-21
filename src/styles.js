@@ -95,9 +95,9 @@ export const ADULT_STYLES = [
     id: "classical_oil_humor",
     medium: "oil_painting",
     mediumZh: "古典油畫",
-    nameZh: "17 世紀古典油畫 × 擬人化動物反差幽默",
+    nameZh: "17 世紀古典美術館油畫 × 現代穿越／荒謬日常",
     artDirection:
-      "Authentic 17th-century Dutch Golden Age classical oil painting on canvas (inspired by Rembrandt and Vermeer), rich visible impasto brushstrokes, subtle aged canvas weave, dramatic warm morning chiaroscuro window lighting, deep olive-umber and warm ochre museum palette. Zero cartoon elements; deadpan fine-art wit for adults 30+.",
+      "Authentic 17th-century Dutch Golden Age museum oil painting on aged linen canvas (inspired by Rembrandt, Vermeer, and Bruegel), dusty darkened museum varnish, subtle fine craquelure, loose organic brushwork with muted umber, ochre, charcoal, and warm window chiaroscuro. STRICTLY NO digital AI gloss, NO smooth airbrushed skin, NO comic-book black outlines — looks 100% like a centuries-old museum canvas photographed in natural gallery light.",
     sceneSeeds: [
       {
         theme: "animal_wit",
@@ -106,27 +106,21 @@ export const ADULT_STYLES = [
         carriers: ["curved_ceramic_mug"],
       },
       {
-        theme: "animal_wit",
+        theme: "everyday_humor",
         scene:
-          "a solemn 17th-century nobleman Shiba Inu in a tailored wool coat and brass spectacles sitting dramatically at an antique wooden desk in Rembrandt window light, resting its chin heavily on a stack of unopened morning letters beside a small aged cream card as if contemplating the meaning of waking up early",
+          "a dusty 17th-century Dutch Golden Age museum oil painting inside a dimly lit wooden convenience store where three solemn bearded men in black Pilgrim hats and white linen collars huddle anxiously around a glowing modern stainless-steel self-serve coffee machine holding paper cups, while a grinning period-dressed boy in a cobalt wool coat struggles to carry a comically giant cello-sized golden croissant past the checkout counter",
+        carriers: ["vintage_handwritten_note", "wooden_shop_sign"],
+      },
+      {
+        theme: "everyday_humor",
+        scene:
+          "a dark-varnished Rembrandt-lit 1650s oil painting of a stern ruff-collared Dutch merchant and his wide-eyed daughter standing solemnly inside a quiet modern coin laundromat, watching a single gigantic yellow rubber ducky tumble behind the round glass door of a stainless-steel washing machine beside an aged cream card on the wooden folding table",
         carriers: ["vintage_handwritten_note", "antique_book_cover"],
       },
       {
         theme: "everyday_humor",
         scene:
-          "a dramatic chiaroscuro museum oil portrait of a deeply exhausted raccoon covering one half of its face with its paw in sheer morning despair while gripping a steaming dark ceramic coffee mug with the other paw",
-        carriers: ["curved_ceramic_mug", "vintage_handwritten_note"],
-      },
-      {
-        theme: "animal_wit",
-        scene:
-          "a richly textured Rembrandt-lit antique wooden library where a solemn spectacled owl sits behind a massive leather-bound hardcover book propped open on a study desk beside an amber reading lamp and a steaming porcelain cup",
-        carriers: ["antique_book_cover", "vintage_handwritten_note"],
-      },
-      {
-        theme: "everyday_humor",
-        scene:
-          "a dramatic chiaroscuro 17th-century Dutch oil painting of a solemn antique brass-helmet deep-sea diver sitting quietly at a sunlit oak breakfast table delicately watering a single tiny potted succulent with a silver teaspoon beside a miniature embroidered tabletop pennant",
+          "a dramatic chiaroscuro 17th-century Dutch oil painting of a solemn antique brass-helmet deep-sea diver sitting quietly at a sunlit oak breakfast table delicately watering a single tiny potted succulent with a silver teaspoon beside a miniature hand-brushed tabletop pennant",
         carriers: ["tabletop_pennant_flag", "vintage_handwritten_note"],
       },
       {
@@ -142,6 +136,7 @@ export const ADULT_STYLES = [
       "antique_book_cover",
       "tabletop_pennant_flag",
       "impasto_oil_paint_strokes",
+      "wooden_shop_sign",
     ],
   },
   {
@@ -195,60 +190,57 @@ export const ADULT_STYLES = [
   {
     id: "risograph_indie_comic",
     medium: "risograph_comic",
-    mediumZh: "孔版印刷漫畫",
-    nameZh: "日系雜誌感獨立漫畫 × Risograph 孔版印刷",
+    mediumZh: "台味紀實抓拍底片",
+    nameZh: "台味日常紀實抓拍 × 荒謬跨界現場（35mm Candid）",
     artDirection:
-      "Stylish modern Japanese indie comic / magazine column illustration with authentic Risograph print texture, crisp expressive ink linework, slight halftone grain, tasteful muted mid-century palette (warm cream, sage teal, ochre yellow, terracotta). Relatable witty everyday adult humor — zero childish kawaii clichés.",
+      "Unpolished, raw handheld 35mm candid documentary snapshot photography (shot on Kodak Ultramax 400 / Cinestill 400D with natural mixed fluorescent-and-tungsten ambient lighting, authentic local Taiwanese neighborhood diner imperfections — corrugated tin walls, spinning wall-mounted fan, red plastic chopstick cylinder, cheap tissue box, scratched stainless-steel tables, natural skin texture, slight candid motion blur in background diners). STRICTLY NO AI studio gloss, NO comic-book outlines, NO cartoon style — looks 100% like a real unedited photo snapped at a Taiwanese breakfast shop.",
     sceneSeeds: [
       {
         theme: "everyday_humor",
         scene:
-          "a cozy slightly messy apartment bedroom where a sleepy adult is rolled tightly like a sushi burrito in a duvet reaching one dramatic arm toward a ringing vintage alarm clock while a smug tuxedo cat watches judgmentally from the misty sunlit window",
-        carriers: ["foggy_window_condensation", "desk_sticky_note"],
+          "raw candid 35mm snapshot inside a lively cramped Taiwanese neighborhood traditional soy-milk breakfast shop with corrugated tin walls, overhead fluorescent lights, wall-mounted electric fan, red plastic chopstick holder, and squeeze sauce bottles on a scratched stainless-steel table; sitting right at the front table wearing weathered Roman bronze armor and a red wool cloak, a cheerful middle-aged Roman centurion gives an enthusiastic thumbs-up while lifting a steaming bowl of hot salty soy milk and flaky fried breadstick, while ordinary Taiwanese patrons in jackets eat unbothered in the softly blurred background",
+        carriers: ["wooden_shop_sign", "desk_sticky_note"],
       },
       {
-        theme: "everyday_humor",
+        theme: "food_craft",
         scene:
-          "a quiet morning home-office desk bathed in golden diagonal light where a half-awake adult absent-mindedly starts pouring steaming coffee onto the bottom of an upside-down ceramic mug while a deadpan potted cactus and a vintage wooden flip desk calendar witness the tragedy",
-        carriers: ["flip_desk_calendar", "desk_sticky_note"],
+          "authentic candid handheld snapshot at an old-school Taiwanese alleyway morning noodle stall under buzzing fluorescent tubes and a dusty oscillating wall fan, where a solemn 19th-century Victorian polar explorer in a heavy fur-trimmed expedition parka sits on a red plastic stool happily blowing on a metal spoonful of steaming hot morning wonton soup beside a tissue box and soy-sauce bottle",
+        carriers: ["wooden_shop_sign", "cafe_window_paint_marker"],
       },
       {
         theme: "commute_city",
         scene:
-          "inside the front cabin of a sunlit morning commuter car, a remarkably focused tabby cat sits upright in the driver's seat gripping the steering wheel with one paw while casually holding a chilled morning coffee can in the other, beside a small note stuck to the dashboard",
-        carriers: ["desk_sticky_note", "foggy_window_condensation"],
+          "unpolished candid morning snapshot inside a sunlit local Taiwanese neighborhood breakfast diner where a real-looking vintage EVA-suit astronaut (heavy scratched helmet resting casually on the stool beside them) calmly eats a hot crispy scallion egg pancake with a plastic fork at a worn stainless-steel counter while local office commuters line up behind them",
+        carriers: ["cafe_window_paint_marker", "tabletop_chalkboard"],
       },
     ],
     compatibleCarriers: [
-      "foggy_window_condensation",
+      "wooden_shop_sign",
       "desk_sticky_note",
+      "cafe_window_paint_marker",
+      "tabletop_chalkboard",
+      "foggy_window_condensation",
       "flip_desk_calendar",
     ],
   },
   {
     id: "new_yorker_cartoon",
     medium: "ink_cartoon",
-    mediumZh: "鋼筆淡彩諷刺漫畫",
-    nameZh: "《紐約客》雜誌風格鋼筆單格幽默漫畫",
+    mediumZh: "美術館紙本水彩",
+    nameZh: "美術館紙本手繪水彩 × 幽默日常觀察",
     artDirection:
-      "Sophisticated New Yorker magazine editorial single-panel cartoon, loose expressive fountain-pen ink hatching with subtle warm sepia and muted watercolor wash on textured cream cotton paper. Dry, intelligent 30+ urban wit — never cartoonish or juvenile.",
+      "Authentic museum-grade wet-on-wet botanical and observational watercolor painted by hand on heavy 300gsm rough cold-press cotton rag paper, genuine translucent pigment granulation, natural water blooms, soft delicate graphite underdrawing, unpainted cream paper highlights. STRICTLY NO black comic-book ink outlines, NO cartoon exaggeration, NO flat digital illustration or AI gloss.",
     sceneSeeds: [
       {
         theme: "commute_city",
         scene:
-          "an elevated city commuter platform at 7:45 AM where a dignified gentleman-dog in a trench coat checks his wristwatch with raised eyebrows while holding a folded morning newspaper, surrounded by equally groggy commuters clutching oversized coffee cups",
-        carriers: ["newspaper_corner", "station_led_sign"],
-      },
-      {
-        theme: "everyday_humor",
-        scene:
-          "two sleepy office coworkers in smart-casual attire standing silently in front of a vintage office espresso machine like pilgrims awaiting sunrise, with a small note stuck to the machine",
-        carriers: ["desk_sticky_note", "tabletop_chalkboard"],
+          "delicate wet-on-wet fine-art watercolor study on rough cotton paper depicting a misty morning coastal train platform where a dignified greyhound in a tailored herringbone trench coat calmly checks a brass pocket watch beside a folded morning newspaper and steaming travel cup",
+        carriers: ["newspaper_corner", "watercolor_pigment_wash"],
       },
       {
         theme: "animal_wit",
         scene:
-          "an underwater editorial ink-and-watercolor cartoon where a colossal great white shark opens its jaw wide in a dramatic morning yawn, while a tiny deadpan clownfish hovers calmly right inside the shark's mouth holding a minuscule morning newspaper",
+          "translucent museum-grade watercolor wash on textured cotton paper depicting a tranquil sunlit underwater reef where a massive great white shark opens its jaw in a slow morning yawn while a tiny calm clownfish hovers inside reading a miniature folded newspaper",
         carriers: ["newspaper_corner", "sketchbook_page_corner"],
       },
       {
@@ -270,45 +262,39 @@ export const ADULT_STYLES = [
   {
     id: "anime_90s_cel",
     medium: "anime_cel",
-    mediumZh: "90年代賽璐珞動畫",
-    nameZh: "90 年代手繪賽璐珞動畫影格",
+    mediumZh: "35mm電影實拍劇照",
+    nameZh: "35mm 電影實拍劇照 × 奇幻日常反差",
     artDirection:
-      "Nostalgic 1990s theatrical Japanese hand-painted cel animation film still (Studio Ghibli / Makoto Shinkai painterly gouache backgrounds, subtle 35mm cel halation glow, crisp delicate hand-inked lines), epic golden-hour morning cinema lighting juxtaposed with deadpan everyday morning comedy for adults.",
+      "Authentic 35mm anamorphic live-action cinema film still shot on Kodak Vision3 500T film stock with vintage anamorphic lenses (practical real-world sets, tactile costumes and physical props, subtle natural film grain and halation, understated live-action cinematography inspired by A24 / Wes Anderson / Hirokazu Kore-eda). STRICTLY NO anime, NO manga, NO cel shading, NO black outlines, NO glossy CGI AI sheen.",
     sceneSeeds: [
       {
         theme: "commute_city",
         scene:
-          "interior of a retro coastal commuter train bathed in dramatic golden morning sunlight streaming across plush green seats, where a solemnly suited office worker and a plump orange tabby cat sitting side-by-side both stare out the misty train windowpane with identically blank, half-asleep expressions",
+          "live-action 35mm cinema still inside an old coastal commuter train bathed in pale real morning window light across worn green velvet seats, where a deadpan suited office worker and a real plump orange tabby cat sitting upright side-by-side both stare blankly out the fogged glass window",
         carriers: ["foggy_window_condensation", "station_led_sign"],
-      },
-      {
-        theme: "food_craft",
-        scene:
-          "a sunlit apartment kitchen counter lit like an epic anime showdown at dawn, where a groggy adult in rumpled pajamas and a wide-eyed cat both crouch tensely in deadpan focus staring down a vintage pop-up toaster waiting for the toast to spring up beside a small kitchen chalkboard",
-        carriers: ["tabletop_chalkboard", "toast_scorch_mark"],
       },
       {
         theme: "everyday_humor",
         scene:
-          "a sunlit rooftop hotel swimming pool overlooking a shimmering morning skyline, where a solemn 18th-century powdered-wig classical orchestra violinist floats serenely on a giant inflatable pink flamingo playing a morning sonata while two pelicans listen attentively beside a poolside wooden plaque",
+          "35mm live-action cinema wide shot of a misty sunlit hotel rooftop swimming pool overlooking a quiet morning skyline, where a deadpan 18th-century powdered-wig classical violinist floats calmly on a giant inflatable pink flamingo playing a morning sonata while two real pelicans watch from the wet tiles beside a weathered poolside wooden sign",
         carriers: ["wooden_shop_sign", "tabletop_chalkboard"],
       },
       {
         theme: "urban_architecture",
         scene:
-          "a colossal weathered vintage brass diving-bell submarine resting improbably atop a misty green mountain ridge at glowing golden sunrise, its top hatch open as a sleepy lighthouse keeper leans out holding a steaming tin mug beside a wooden trail signpost",
+          "cinematic 35mm location photograph of a weathered vintage iron-and-brass deep-sea diving-bell submarine resting improbably on a mossy misty mountain ridge at pale dawn, its top hatch open as a sleepy lighthouse keeper in a knit sweater leans out sipping from a chipped enamel mug beside a trail wooden signpost",
         carriers: ["wooden_shop_sign", "street_signpost"],
       },
       {
         theme: "urban_architecture",
         scene:
-          "an epic golden-hour steampunk theatrical cel-animation wide shot of a majestic brass-and-canvas airship gliding serenely over a sunlit misty harbor city with flocks of seagulls and dramatic warm sunbeams illuminating bold calligraphy painted along its curved hull",
+          "live-action 35mm cinema wide shot of a colossal weathered canvas-and-brass Zeppelin airship gliding slowly through low morning fog over a quiet harbor town with bold ink-brushed hull markings catching soft dawn light",
         carriers: ["airship_hull_calligraphy", "station_led_sign"],
       },
       {
         theme: "urban_architecture",
         scene:
-          "a monumental sunlit industrial sci-fi hangar bay packed with steel catwalks, overhead yellow cranes, and tiny engineers sipping morning coffee on a maintenance gantry beside an original towering cobalt-and-white articulated giant mecha undergoing morning pre-flight checks with crisp aerospace markings stenciled on its shoulder armor",
+          "monumental live-action practical-effects 35mm film still inside a cavernous steel industrial hangar bay with yellow safety catwalks, overhead cranes, and real hard-hat technicians sipping morning paper-cup coffee beside a towering weathered cobalt-and-white original bipedal mecha with stenciled aerospace markings on its curved shoulder armor",
         carriers: ["mecha_armor_stencil", "station_led_sign"],
       },
     ],
@@ -515,33 +501,27 @@ export const ADULT_STYLES = [
   {
     id: "cozy_pixel_art",
     medium: "pixel_art",
-    mediumZh: "16-bit 像素藝術",
-    nameZh: "精緻 16-bit 溫暖晨間像素藝術（Pixel Art）",
+    mediumZh: "實體手作微縮模型",
+    nameZh: "實體手作建築微縮模型攝影（Museum Diorama）",
     artDirection:
-      "Masterful high-resolution 16-bit / 32-bit retro Japanese pixel art illustration (inspired by studio-grade cozy indie game backgrounds like Coffee Talk or A Short Hike), crisp intentional pixel clusters, glowing dithered golden sunrise gradients, nostalgic atmospheric lighting with dry playful RPG-life humor.",
+      "Authentic macro studio photograph of a physical handmade museum-grade miniature scale-model diorama crafted from real balsa wood, weathered painted styrene, soldered brass wire, miniature acrylic glass, and fine scale dust — shot on a real 90mm macro lens with realistic tungsten-and-daylight mixed lighting and shallow optical depth of field. STRICTLY NO cartoon outlines, NO comic-book art, NO digital 2D illustration, NO glossy CGI AI sheen.",
     sceneSeeds: [
       {
         theme: "commute_city",
         scene:
-          "a nostalgic pixel-art morning train carriage interior looking out wide windows over glowing sunlit city rooftops, where every commuter seated in the car is a different groggy animal in office attire (a suited Shiba Inu, a trench-coat cat, a spectacled bear) clutching steaming coffee cups beneath a warm glowing amber LED destination banner above the train door",
+          "real macro photograph of an intricate handcrafted 1:35 scale miniature commuter train car interior crafted from balsa wood, brass handrails, and weathered painted plastic, where tiny hand-painted animal-head commuters in wool coats hold minuscule paper coffee cups beneath a real glowing miniature amber LED destination sign above the sliding door",
         carriers: ["station_led_sign"],
-      },
-      {
-        theme: "plants_home",
-        scene:
-          "a cozy pixel-art sunlit bedroom desk at sunrise where a tiny orange cat wearing a crooked necktie holds up a glowing steaming coffee mug like a legendary RPG healing potion while bravely facing off against a giant ringing vintage twin-bell alarm clock on the wooden desk beside a retro wooden plaque and misty window",
-        carriers: ["wooden_shop_sign", "foggy_window_condensation"],
       },
       {
         theme: "urban_architecture",
         scene:
-          "a luminous 16-bit pixel-art industrial warehouse interior bathed in dramatic shafts of morning sunlight from high skylights, where a colossal 30-foot glowing beckoning lucky cat mech stands solemnly raising one giant paw while a tiny human worker looks up holding a coffee cup beneath an amber LED overhead sign",
+          "museum-grade physical scale-model photograph of a weathered industrial steel warehouse diorama with rusty miniature shipping containers, real hanging chains, and a towering weathered cast-iron lucky-cat automaton undergoing inspection while a tiny painted 1:48 scale technician sips coffee below a hanging warm amber LED sign",
         carriers: ["station_led_sign", "wooden_shop_sign"],
       },
       {
         theme: "everyday_humor",
         scene:
-          "an illuminated cozy pixel-art arcade claw machine whose glass cabinet miraculously contains a tranquil sunlit Japanese koi pond and mossy waterfall, while the descending steel claw gently hoists a deadpan straw-hat frog who calmly keeps reading a tiny folded morning newspaper beside a wooden dock plaque",
+          "hyper-tactile macro photograph of a physical miniature arcade claw-machine diorama built from real acrylic panes, tiny warm tungsten bulbs, real moss, resin water, and miniature koi fish, where a machined steel claw gently lifts a tiny hand-painted ceramic frog calmly reading a folded paper newspaper beside a balsa-wood dock plaque",
         carriers: ["wooden_shop_sign", "station_led_sign"],
       },
     ],
