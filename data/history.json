@@ -346,6 +346,19 @@
       "greetingText": "早安",
       "sceneTitleZh": "復古彩繪玻璃 × 晨光馬賽克拼貼",
       "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/2026-12-21_stained_glass_mosaic.jpg"
+    },
+    {
+      "date": "2026-12-22",
+      "mode": "image",
+      "source": "desktop_local",
+      "isWildcard": false,
+      "medium": "ceramic_craft",
+      "theme": "occasion_冬至",
+      "styleId": "ceramic_pottery_art",
+      "carrierId": "ceramic_plate_glaze",
+      "greetingText": "早安",
+      "sceneTitleZh": "冬至・手工陶藝／青花釉下彩微距美學",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/2026-12-22_ceramic_pottery_art.jpg"
     }
   ]
 }
