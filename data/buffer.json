@@ -2,6 +2,30 @@
   "targetSize": 5,
   "items": [
     {
+      "id": "buf_20261222_s1_taiwan_diner_centurion",
+      "createdAt": "2026-12-22",
+      "medium": "risograph_comic",
+      "theme": "everyday_humor",
+      "styleId": "risograph_indie_comic",
+      "styleNameZh": "台味日常紀實抓拍 × 豆漿店古羅馬百夫長",
+      "carrierId": "wooden_shop_sign",
+      "carrierNameZh": "鐵皮牆手刷紅漆舊木牌",
+      "greetingText": "早安",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_20261222_s1_taiwan_diner_centurion.jpg"
+    },
+    {
+      "id": "buf_20261222_s2_dutch_oil_coffee_croissant",
+      "createdAt": "2026-12-22",
+      "medium": "oil_painting",
+      "theme": "everyday_humor",
+      "styleId": "classical_oil_humor",
+      "styleNameZh": "17 世紀古典美術館油畫 × 超商咖啡機與巨型可頌",
+      "carrierId": "vintage_handwritten_note",
+      "carrierNameZh": "櫃檯手作舊棉紙毛筆立卡",
+      "greetingText": "早安",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_20261222_s2_dutch_oil_coffee_croissant.jpg"
+    },
+    {
       "id": "buf_1797814352185_s1_claymation_miniature",
       "createdAt": "2026-12-21",
       "medium": "claymation",
