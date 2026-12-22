@@ -48,6 +48,18 @@
       "carrierNameZh": "手工陶瓷杯釉下彩字",
       "greetingText": "早安",
       "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1797814513338_s3_ceramic_pottery_art.jpg"
+    },
+    {
+      "id": "buf_1797899643491_s1_cozy_pixel_art",
+      "createdAt": "2026-12-22",
+      "medium": "pixel_art",
+      "theme": "everyday_humor",
+      "styleId": "cozy_pixel_art",
+      "styleNameZh": "實體手作建築微縮模型攝影（Museum Diorama）",
+      "carrierId": "station_led_sign",
+      "carrierNameZh": "電車／車站復古橘光 LED 跑馬燈",
+      "greetingText": "早安",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_1797899643491_s1_cozy_pixel_art.jpg"
     }
   ]
 }
