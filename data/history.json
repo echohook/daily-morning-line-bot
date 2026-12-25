@@ -385,6 +385,19 @@
       "greetingText": "早安",
       "sceneTitleZh": "平安夜・精緻大人系積木微縮建築場景",
       "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/2026-12-24_brick_miniature.jpg"
+    },
+    {
+      "date": "2026-12-25",
+      "mode": "image",
+      "source": "cloud_buffer",
+      "isWildcard": false,
+      "medium": "risograph_comic",
+      "theme": "everyday_humor",
+      "styleId": "risograph_indie_comic",
+      "carrierId": "wooden_shop_sign",
+      "greetingText": "早安",
+      "sceneTitleZh": "台味日常紀實抓拍 × 豆漿店古羅馬百夫長",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_20261222_s1_taiwan_diner_centurion.jpg"
     }
   ]
 }
