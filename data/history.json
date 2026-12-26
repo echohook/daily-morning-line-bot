@@ -398,6 +398,19 @@
       "greetingText": "早安",
       "sceneTitleZh": "台味日常紀實抓拍 × 豆漿店古羅馬百夫長",
       "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_20261222_s1_taiwan_diner_centurion.jpg"
+    },
+    {
+      "date": "2026-12-26",
+      "mode": "image",
+      "source": "cloud_buffer",
+      "isWildcard": false,
+      "medium": "oil_painting",
+      "theme": "everyday_humor",
+      "styleId": "classical_oil_humor",
+      "carrierId": "vintage_handwritten_note",
+      "greetingText": "早安",
+      "sceneTitleZh": "17 世紀古典美術館油畫 × 超商咖啡機與巨型可頌",
+      "imageUrl": "https://raw.githubusercontent.com/echohook/daily-morning-line-bot/main/generated/buffer/buf_20261222_s2_dutch_oil_coffee_croissant.jpg"
     }
   ]
 }
